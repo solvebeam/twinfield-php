@@ -30607,10 +30607,10 @@
           "type": "string",
           "example": "00000000-0000-0000-0000-000000000000"
         },
-        "description": {
+        "code": {
           "type": "string"
         },
-        "code": {
+        "description": {
           "type": "string"
         }
       }
