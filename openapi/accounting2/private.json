@@ -27176,15 +27176,15 @@
     "Twinfield.FixedAssets.Views.FixedAssetClassCatalogItem": {
       "type": "object",
       "properties": {
+        "code": {
+          "type": "string"
+        },
         "id": {
           "format": "uuid",
           "type": "string",
           "example": "00000000-0000-0000-0000-000000000000"
         },
         "name": {
-          "type": "string"
-        },
-        "code": {
           "type": "string"
         },
         "activationStatus": {
@@ -30502,15 +30502,15 @@
     "Twinfield.FixedAssets.Views.FixedAssetCatalogItem": {
       "type": "object",
       "properties": {
+        "assetDescription": {
+          "type": "string"
+        },
         "id": {
           "format": "uuid",
           "type": "string",
           "example": "00000000-0000-0000-0000-000000000000"
         },
         "assetCode": {
-          "type": "string"
-        },
-        "assetDescription": {
           "type": "string"
         },
         "purchasePrice": {
@@ -30607,10 +30607,10 @@
           "type": "string",
           "example": "00000000-0000-0000-0000-000000000000"
         },
-        "description": {
+        "code": {
           "type": "string"
         },
-        "code": {
+        "description": {
           "type": "string"
         }
       }
@@ -30660,15 +30660,15 @@
     "Twinfield.Suppliers.SupplierCatalogItem": {
       "type": "object",
       "properties": {
+        "name": {
+          "type": "string"
+        },
         "id": {
           "format": "uuid",
           "type": "string",
           "example": "00000000-0000-0000-0000-000000000000"
         },
         "number": {
-          "type": "string"
-        },
-        "name": {
           "type": "string"
         }
       }
