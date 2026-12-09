@@ -17,7 +17,7 @@ use SolveBeam\Twinfield\UnexpectedResponseException;
  *       echo $column->field, ' ', $column->operator->value, PHP_EOL;
  *   }
  *
- * Read it once to design a query; the definitions are also in `browse-definitions/` in the
+ * Read it once to design a query; the definitions are also in solvebeam/twinfield-browse-definitions in the
  * repository. Labels and names are in the language of the user.
  *
  * @see https://developers.twinfield.com/documentation/api/request-data/browse-data/#read-the-browse-definition

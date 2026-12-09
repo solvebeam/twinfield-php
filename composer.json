@@ -37,6 +37,12 @@
       "SolveBeam\\Twinfield\\": "src/"
     }
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/solvebeam/twinfield-browse-definitions"
+    }
+  ],
   "require": {
     "php": ">=8.3",
     "ext-bcmath": "*",
@@ -60,6 +66,7 @@
     "phpstan/phpstan": "^2.3",
     "phpunit/phpunit": "^12",
     "rector/rector": "^2.3",
+    "solvebeam/twinfield-browse-definitions": "dev-main",
     "solvebeam/twinfield-connect": "^0.1.1",
     "squizlabs/php_codesniffer": "^3.10",
     "symfony/cache": "^7.0",
@@ -128,7 +135,7 @@
     "twinfield:login": "Log in to Twinfield once and store the refresh token",
     "twinfield:anonymize": "Turn recorded responses into anonymized fixtures",
     "twinfield:setup": "Guided setup: credentials, login and default company",
-    "twinfield:browse-definitions": "Save the browse definitions and browse fields in browse-definitions/",
+    "twinfield:browse-definitions": "Save the browse definitions and browse fields in ../twinfield-browse-definitions",
     "docs:xml": "Write the request and response XML into the example READMEs"
   }
 }

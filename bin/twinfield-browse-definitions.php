@@ -1,11 +1,13 @@
 <?php
 
 /**
- * Saves the browse definition of every browse code, and the browse fields, in browse-definitions/.
+ * Saves the browse definition of every browse code, and the browse fields, in a checkout of
+ * solvebeam/twinfield-browse-definitions (default: ../twinfield-browse-definitions next to this repository).
  *
  * Usage:
- *   composer twinfield:browse-definitions                     # default company (TWINFIELD_COMPANY)
- *   composer twinfield:browse-definitions -- --company=1000   # another company
+ *   composer twinfield:browse-definitions                                         # default company (TWINFIELD_COMPANY)
+ *   composer twinfield:browse-definitions -- --company=1000                       # another company
+ *   composer twinfield:browse-definitions -- --output=/path/to/browse-definitions # another directory
  *
  * The definitions are read-only requests. Company data is replaced: the company code and name by
  * those of an example company, and the options of fin.trs.head.bankcode (the bank and cash day
@@ -24,8 +26,15 @@ use SolveBeam\Twinfield\Twinfield;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-$targetDir = dirname(__DIR__) . '/browse-definitions';
-$options = getopt('', ['company:']);
+$options = getopt('', ['company:', 'output:']);
+$targetDir = isset($options['output']) && is_string($options['output'])
+    ? rtrim($options['output'], '/')
+    : dirname(__DIR__, 2) . '/twinfield-browse-definitions';
+
+if (!is_dir($targetDir)) {
+    fwrite(STDERR, sprintf('Directory %s does not exist: clone %s there, or pass --output.', $targetDir, 'https://github.com/solvebeam/twinfield-browse-definitions') . PHP_EOL);
+    exit(1);
+}
 $twinfield = Environment::fromConfig()->client();
 
 if (isset($options['company']) && is_string($options['company'])) {
@@ -145,7 +154,7 @@ try {
 }
 
 echo PHP_EOL, sprintf(
-    'Done: %d saved, %d unchanged, %d failed. Review with: git diff browse-definitions',
+    'Done: %d saved, %d unchanged, %d failed. Review with: git -C ' . $targetDir . ' diff',
     $counts['saved'],
     $counts['unchanged'],
     $counts['failed'],

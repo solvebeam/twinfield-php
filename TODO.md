@@ -95,7 +95,7 @@ Collect section of the documentation differences.
 ## Browse data: the other browse codes
 
 Every browse code has an example (`examples/browse-data/`) with request and response XML and a
-generated "Fields" section from `browse-definitions/`. The examples were run live on 10 November
+generated "Fields" section from solvebeam/twinfield-browse-definitions. The examples were run live on 10 November
 2026; the test company has no data for 031, 031_2, 690 and the Time & Expenses codes (610_1, 650_1,
 651_1, 652_1, 660_1, 661_1, 662_1), so their fixtures are made from the definitions.
 
@@ -542,7 +542,7 @@ Then run `examples/sales-invoices/create-sales-invoice` with `--calculate` and `
 the real output.
 
 Articles (items) themselves are `articles()`: see "Articles: verify writing live". The old manual
-(`manuals/Webservices-Manual-Sales-Invoices.pdf`) is not read yet: it needs `pdftotext`
+(`Webservices-Manual-Sales-Invoices.pdf` in twinfield-manuals) is not read yet: it needs `pdftotext`
 (`brew install poppler`).
 
 ## Reversal transactions: verify writing live

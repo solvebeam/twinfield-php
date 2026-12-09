@@ -5,7 +5,7 @@ description: Where live Twinfield responses differ from the API documentation, h
 
 The [Twinfield API documentation](https://developers.twinfield.com/documentation/api/) shows how requests and responses should look. Live responses don't always match it: elements are missing or extra, values are empty where the documentation shows a value, and some examples have mistakes. The SDK follows the live responses. This page records what was found, how it was checked, and how the SDK handles it, so you know why the code does what it does and what is still unverified.
 
-Besides the online documentation, the repository has the SOAP service definitions in [`wsdl/`](https://github.com/solvebeam/twinfield-php/tree/main/wsdl), the REST API definitions (Swagger) in [`openapi/`](https://github.com/solvebeam/twinfield-php/tree/main/openapi) and [old Twinfield web services manuals](/reference/manuals/) (PDF) in `manuals/`. The manuals can be outdated, but sometimes explain an element that the online documentation leaves out.
+Besides the online documentation, the repository has the SOAP service definitions in [`twinfield-wsdl`](https://github.com/solvebeam/twinfield-wsdl), the REST API definitions (Swagger) in [`twinfield-openapi`](https://github.com/solvebeam/twinfield-openapi) and [old Twinfield web services manuals](/reference/manuals/) (PDF) in `manuals/`. The manuals can be outdated, but sometimes explain an element that the online documentation leaves out.
 
 The SDK never hides an unexpected response behind a default value. When a response doesn't match what is known, it throws an `UnexpectedResponseException` with the path of the element, e.g. `dimension/financials/meansofpayment is "creditcard", expected one of none, paymentfile, cheques.` Only behaviour that was seen in live responses is accepted.
 
@@ -69,7 +69,7 @@ Checked live (November 2026) on two test companies, one with 19 and one with 381
 
 ## Transaction blocked value
 
-Checked against the [documentation](https://developers.twinfield.com/documentation/api/transaction-data/transaction-blocked-value/) and the WSDL (`wsdl/accounting/TransactionBlockedValueService.svc.wsdl.xml` and its `?xsd=xsd1`), not yet live. The fields, types and fault codes match.
+Checked against the [documentation](https://developers.twinfield.com/documentation/api/transaction-data/transaction-blocked-value/) and the WSDL (`accounting/TransactionBlockedValueService.svc.wsdl.xml` in [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl) and its `?xsd=xsd1`), not yet live. The fields, types and fault codes match.
 
 - **Field order.** The WSDL has the fields in alphabetical order: `BlockedValue`, `CompanyCode`, `TransactionCode`, `TransactionLineId`, `TransactionNumber`. The raw envelope of `RegisterBlockedAmountForTransaction` in the documentation sends them in another order (`TransactionNumber` before `TransactionLineId`, `BlockedValue` last); the one of `UnregisterBlockedAmountForTransaction` follows the WSDL. WCF services refuse fields out of order, so the SDK sends the WSDL order.
 - **Types.** `TransactionNumber` and `BlockedValue` are `xs:decimal`, `TransactionLineId` is `xs:int`. The SDK takes the number as `int` (transaction numbers have no fraction) and the value as `Amount`.
@@ -418,7 +418,7 @@ Checked live (November 2026) on a company with bank statements downloaded by Twi
 
 ## Declarations
 
-Checked live (November 2026), read-only, on an organisation with 5,828 returns of all five types (2010–2026), against the [documentation](https://developers.twinfield.com/documentation/api/miscellaneous/declarations/) and the WSDL (`declarations.asmx?wsdl`, the same as in `wsdl/accounting/`). The SDK follows the WSDL and the live responses. See the [declarations guide](/guides/declarations/).
+Checked live (November 2026), read-only, on an organisation with 5,828 returns of all five types (2010–2026), against the [documentation](https://developers.twinfield.com/documentation/api/miscellaneous/declarations/) and the WSDL (`declarations.asmx?wsdl`, the same as in `accounting/` of [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)). The SDK follows the WSDL and the live responses. See the [declarations guide](/guides/declarations/).
 
 ### Mistakes in the documentation
 
@@ -462,7 +462,7 @@ Checked live (November 2026), read-only, on an organisation with 5,828 returns o
 
 ## Hierarchies
 
-Checked live on 10 November 2026, read-only: Load of the four reporting structures of an organisation (up to 3,858 nodes and 2,949 accounts) for three companies, an unknown and an empty code, and the Finder types `HIE` and `HND`. Documentation: [Hierarchy](https://developers.twinfield.com/documentation/api/miscellaneous/hierarchy/) and the WSDL (`hierarchies.asmx?wsdl`, the same as in `wsdl/accounting/`). The SDK follows the WSDL and the live responses. See the [hierarchies guide](/guides/hierarchies/).
+Checked live on 10 November 2026, read-only: Load of the four reporting structures of an organisation (up to 3,858 nodes and 2,949 accounts) for three companies, an unknown and an empty code, and the Finder types `HIE` and `HND`. Documentation: [Hierarchy](https://developers.twinfield.com/documentation/api/miscellaneous/hierarchy/) and the WSDL (`hierarchies.asmx?wsdl`, the same as in `accounting/` of [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)). The SDK follows the WSDL and the live responses. See the [hierarchies guide](/guides/hierarchies/).
 
 ### Mistakes in the documentation
 
@@ -501,7 +501,7 @@ Checked live on 10 November 2026, read-only: Load of the four reporting structur
 
 ## Matching
 
-Checked on 10 November 2026 against the documentation ([Matching](https://developers.twinfield.com/documentation/api/miscellaneous/matching/), [Undo match](https://developers.twinfield.com/documentation/api/miscellaneous/undo-match/)) and the WSDL (`matching.asmx?wsdl`, in `wsdl/accounting/`), not yet live: matching changes data. The two test companies have no matched customer lines in browse data, so no match number was seen yet. See the [matching guide](/guides/matching/).
+Checked on 10 November 2026 against the documentation ([Matching](https://developers.twinfield.com/documentation/api/miscellaneous/matching/), [Undo match](https://developers.twinfield.com/documentation/api/miscellaneous/undo-match/)) and the WSDL (`matching.asmx?wsdl`, in `accounting/` of [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)), not yet live: matching changes data. The two test companies have no matched customer lines in browse data, so no match number was seen yet. See the [matching guide](/guides/matching/).
 
 ### Requests
 
@@ -523,7 +523,7 @@ Checked on 10 November 2026 against the documentation ([Matching](https://develo
 
 ## Pay & Collect
 
-Checked on 10 November 2026 against the documentation ([Pay & Collect](https://developers.twinfield.com/documentation/api/miscellaneous/pay-and-collect/)), the WSDL (`payandcollect.asmx?wsdl`, in `wsdl/accounting/`) and the manual (`Webservices-Manual-Pay_Collect.pdf`, version 5.4, 2010). Live, read-only: `GetRuns` on two test companies returns an empty `<GetRunsResult/>`, and the Finder (`PAY`) gives pay types `SEPANLCT` and `SEPANLDD`. The other operations change data and are not checked live yet. See the [Pay & Collect guide](/guides/pay-and-collect/).
+Checked on 10 November 2026 against the documentation ([Pay & Collect](https://developers.twinfield.com/documentation/api/miscellaneous/pay-and-collect/)), the WSDL (`payandcollect.asmx?wsdl`, in `accounting/` of [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)) and the manual (`Webservices-Manual-Pay_Collect.pdf`, version 5.4, 2010). Live, read-only: `GetRuns` on two test companies returns an empty `<GetRunsResult/>`, and the Finder (`PAY`) gives pay types `SEPANLCT` and `SEPANLDD`. The other operations change data and are not checked live yet. See the [Pay & Collect guide](/guides/pay-and-collect/).
 
 ### Mistakes in the documentation
 
@@ -565,7 +565,7 @@ The fixtures are fictitious and follow the WSDL, except the empty `GetRuns` resp
 
 ## Periods
 
-Checked on 10 November 2026 against the documentation ([Periods](https://developers.twinfield.com/documentation/api/miscellaneous/periods/)) and the WSDL (`PeriodService.svc?wsdl`, in `wsdl/accounting/`). Live, read-only: `GetYears` and `GetPeriods` for all 61 years of one test company. The commands change data and are not checked live yet, except `ChangeName` in `composer test:write`. See the [Periods guide](/guides/periods/).
+Checked on 10 November 2026 against the documentation ([Periods](https://developers.twinfield.com/documentation/api/miscellaneous/periods/)) and the WSDL (`PeriodService.svc?wsdl`, in `accounting/` of [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)). Live, read-only: `GetYears` and `GetPeriods` for all 61 years of one test company. The commands change data and are not checked live yet, except `ChangeName` in `composer test:write`. See the [Periods guide](/guides/periods/).
 
 ### Mistakes in the documentation
 
@@ -590,7 +590,7 @@ Checked on 10 November 2026 against the documentation ([Periods](https://develop
 
 ## Finder
 
-The [Finder](/guides/finder/) was checked on 10 November 2026, read-only: a search of every documented type (`maxRows` 3) on a test company, `company=*` for 15 types, and the documented search fields and options with the errors they give. Documentation: [Finder](https://developers.twinfield.com/documentation/api/miscellaneous/finder/) and the WSDL (`finder.asmx?wsdl`, in `wsdl/accounting/`).
+The [Finder](/guides/finder/) was checked on 10 November 2026, read-only: a search of every documented type (`maxRows` 3) on a test company, `company=*` for 15 types, and the documented search fields and options with the errors they give. Documentation: [Finder](https://developers.twinfield.com/documentation/api/miscellaneous/finder/) and the WSDL (`finder.asmx?wsdl`, in `accounting/` of [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)).
 
 ### Requests
 
@@ -638,7 +638,7 @@ The differences for the other resources are in the [master data guide](/guides/m
 
 ## REST API
 
-Checked live (November 2026) with the scopes of the REST API on four test companies, against the Swagger definition `open-v1` (in [`openapi/`](https://github.com/solvebeam/twinfield-php/tree/main/openapi)). The models of the definition match the live responses field for field; the differences are in the envelopes, the parameters and the documentation around them.
+Checked live (November 2026) with the scopes of the REST API on four test companies, against the Swagger definition `open-v1` (in [`twinfield-openapi`](https://github.com/solvebeam/twinfield-openapi)). The models of the definition match the live responses field for field; the differences are in the envelopes, the parameters and the documentation around them.
 
 | Swagger definition | Live | SDK |
 |---|---|---|
