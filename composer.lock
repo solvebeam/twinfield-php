@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "398cb8d92655ad3d39b47a8ed920d90c",
+    "content-hash": "c91f14ab52a7ee5e093b9732da63f391",
     "packages": [
         {
             "name": "guzzlehttp/guzzle",
@@ -3524,6 +3524,52 @@
             "published-time": "2026-10-04T05:50:36+00:00"
         },
         {
+            "name": "solvebeam/twinfield-browse-definitions",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/solvebeam/twinfield-browse-definitions.git",
+                "reference": "d5a6343d13d233fa926f1c1d655a19bd2a2d1933"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/solvebeam/twinfield-browse-definitions/zipball/d5a6343d13d233fa926f1c1d655a19bd2a2d1933",
+                "reference": "d5a6343d13d233fa926f1c1d655a19bd2a2d1933",
+                "shasum": ""
+            },
+            "default-branch": true,
+            "type": "library",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Remco Tolsma",
+                    "email": "remco@solvebeam.com"
+                }
+            ],
+            "description": "The Twinfield browse definitions and browse fields (XML)",
+            "homepage": "https://github.com/solvebeam/twinfield-browse-definitions",
+            "keywords": [
+                "accounting",
+                "api",
+                "browse",
+                "twinfield",
+                "xml"
+            ],
+            "support": {
+                "issues": "https://github.com/solvebeam/twinfield-browse-definitions/issues",
+                "source": "https://github.com/solvebeam/twinfield-browse-definitions"
+            },
+            "funding": [
+                {
+                    "type": "github",
+                    "url": "https://github.com/sponsors/solvebeam"
+                }
+            ],
+            "time": "2026-12-09T13:31:35+00:00"
+        },
+        {
             "name": "solvebeam/twinfield-connect",
             "version": "v0.1.1",
             "source": {
@@ -4732,7 +4778,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "solvebeam/twinfield-browse-definitions": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

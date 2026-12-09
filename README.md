@@ -170,7 +170,7 @@ foreach ($result as $row) {
 }
 ```
 
-The definitions of all browse codes are in [`browse-definitions/`](browse-definitions/). See [Read browse definition](examples/browse-data/read-browse-definition/) and, for keeping a copy of the transactions, [Initial load](examples/shadow-database/initial-load/), [Incremental load](examples/shadow-database/incremental-load/) and [Validate balances](examples/shadow-database/validate-balances/).
+The definitions of all browse codes are in [`twinfield-browse-definitions`](https://github.com/solvebeam/twinfield-browse-definitions). See [Read browse definition](examples/browse-data/read-browse-definition/) and, for keeping a copy of the transactions, [Initial load](examples/shadow-database/initial-load/), [Incremental load](examples/shadow-database/incremental-load/) and [Validate balances](examples/shadow-database/validate-balances/).
 
 ## Declarations
 
@@ -297,7 +297,7 @@ Not supported, because Twinfield deprecated them or they are only for .NET: `Pro
 
 ## REST API
 
-Twinfield also has a [REST API](https://api.accounting.twinfield.com/Api/swagger/ui/index) with JSON. The SDK supports all endpoints of its public definition; the definitions are in [`openapi/`](openapi/), updated daily like the WSDL files. Every REST operation needs its own scope (`readFixedAssets`, `readVat`, `writeArticles`, …, see the `Scope` enum), and the REST API identifies the company by GUID: `$twinfield->companyId()` looks it up once. See the [REST API guide](https://php.twinfield.solvebeam.com/guides/rest-api/).
+Twinfield also has a [REST API](https://api.accounting.twinfield.com/Api/swagger/ui/index) with JSON. The SDK supports all endpoints of its public definition; the definitions are in [`twinfield-openapi`](https://github.com/solvebeam/twinfield-openapi), updated daily like the WSDL files. Every REST operation needs its own scope (`readFixedAssets`, `readVat`, `writeArticles`, …, see the `Scope` enum), and the REST API identifies the company by GUID: `$twinfield->companyId()` looks it up once. See the [REST API guide](https://php.twinfield.solvebeam.com/guides/rest-api/).
 
 | Swagger tag | Resource | Status |
 |---|---|---|
@@ -557,7 +557,7 @@ Twinfield and Wolters Kluwer are trademarks of Wolters Kluwer. Their names and l
 
 This library is released under the [MIT License](LICENSE).
 
-The license covers the code and documentation written by SolveBeam. Material from Twinfield in this repository, such as the WSDL files, the OpenAPI specification, the web services manuals, the browse definitions and the quoted knowledge base articles, remains the property of Wolters Kluwer and is included for reference only.
+The license covers the code and documentation written by SolveBeam. Material from Twinfield, such as the quoted knowledge base articles in this repository and the WSDL files, the OpenAPI specification, the web services manuals and the browse definitions in the separate twinfield-wsdl, twinfield-openapi, twinfield-manuals and twinfield-browse-definitions repositories, remains the property of Wolters Kluwer and is included for reference only.
 
 ## Links
 

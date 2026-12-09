@@ -15,12 +15,12 @@ use SolveBeam\Twinfield\ProcessXml\XmlElement;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 
 /**
- * The definitions in browse-definitions/ (saved with `composer twinfield:browse-definitions`) are
+ * The definitions of solvebeam/twinfield-browse-definitions (saved with `composer twinfield:browse-definitions`) are
  * read with the models of the SDK, so a change by Twinfield shows up here.
  */
 final class BrowseDefinitionFilesTest extends TestCase
 {
-    private const string DIR = __DIR__ . '/../../../browse-definitions';
+    private const string DIR = __DIR__ . '/../../../vendor/solvebeam/twinfield-browse-definitions';
 
     /**
      * @return array<string, array{BrowseCode}>

@@ -7,17 +7,13 @@
 /SECURITY.md        export-ignore
 /TODO.md            export-ignore
 /bin                export-ignore
-/browse-definitions export-ignore
 /composer.lock      export-ignore
 /config             export-ignore
 /docs               export-ignore
 /examples           export-ignore
 /images             export-ignore
-/manuals            export-ignore
-/openapi            export-ignore
 /phpcs.xml.dist     export-ignore
 /phpstan.neon.dist  export-ignore
 /phpunit.xml.dist   export-ignore
 /rector.php         export-ignore
 /tests              export-ignore
-/wsdl               export-ignore

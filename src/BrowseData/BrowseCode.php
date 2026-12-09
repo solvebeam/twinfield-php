@@ -11,7 +11,7 @@ namespace SolveBeam\Twinfield\BrowseData;
  *
  * The codes and descriptions are those of the Twinfield documentation. `browse()` also takes a
  * string, so a code Twinfield adds later works without an SDK update. The fields of each code are
- * in `browse-definitions/` in the repository.
+ * in https://github.com/solvebeam/twinfield-browse-definitions.
  *
  * @see https://developers.twinfield.com/documentation/api/request-data/browse-data/#determine-which-browse-definition-to-use
  */

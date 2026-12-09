@@ -11,7 +11,7 @@ Twinfield documentation: [Browse data](https://developers.twinfield.com/document
 - `finder` is the Finder type Twinfield uses to look up values, e.g. `TRS` for day books and `DIM` for dimensions: search them with `$twinfield->finder()`.
 - `options` are the values of a `special` field, as `BrowseFieldOption` with the `value` to use in a criterion and the `name` in the language of the user. Note `normal` of `fin.trs.head.status`: provisional and final together.
 
-The browse fields are also in [`browse-definitions/browsefields.xml`](../../../browse-definitions/browsefields.xml) in the repository. Unlike other ProcessXml responses, `<browsefields>` has no `result` attribute; the SDK handles that.
+The browse fields are also in [`browsefields.xml`](https://github.com/solvebeam/twinfield-browse-definitions/blob/main/browsefields.xml) in the repository. Unlike other ProcessXml responses, `<browsefields>` has no `result` attribute; the SDK handles that.
 
 ## Code
 

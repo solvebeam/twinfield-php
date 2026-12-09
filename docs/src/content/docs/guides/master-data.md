@@ -653,7 +653,7 @@ $bankBook = $bankBooks->create(
 $bankBooks->update($bankBook->edit()->shortName('ABN'));
 ```
 
-The [documentation page](https://developers.twinfield.com/documentation/api/master-data/bank-book/) differs from the service itself. The SDK follows the WSDL (`wsdl/accounting/BankBookService.svc.wsdl.xml`):
+The [documentation page](https://developers.twinfield.com/documentation/api/master-data/bank-book/) differs from the service itself. The SDK follows the WSDL (`accounting/BankBookService.svc.wsdl.xml` in [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)):
 
 | Documentation page | WSDL |
 |---|---|
@@ -740,7 +740,7 @@ $cashBook = $cashBooks->create(
 $cashBooks->update($cashBook->edit()->name('Kas hoofdkantoor'));
 ```
 
-The [documentation page](https://developers.twinfield.com/documentation/api/master-data/cash-book/) differs from the service itself. The SDK follows the WSDL (`wsdl/accounting/CashBookService.svc.wsdl.xml`):
+The [documentation page](https://developers.twinfield.com/documentation/api/master-data/cash-book/) differs from the service itself. The SDK follows the WSDL (`accounting/CashBookService.svc.wsdl.xml` in [twinfield-wsdl](https://github.com/solvebeam/twinfield-wsdl)):
 
 | Documentation page | WSDL |
 |---|---|
