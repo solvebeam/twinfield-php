@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\Office;
 
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -118,7 +117,7 @@ final readonly class OfficeResource
     /**
      * The office of the client: `$twinfield->company('1000')->offices()->current()`.
      *
-     * @throws LogicException When the client has no company.
+     * @throws CompanyException When the client has no company.
      */
     public function current(): Office
     {

@@ -9,7 +9,6 @@ use Http\Discovery\Psr18ClientDiscovery;
 use BackedEnum;
 use Closure;
 use InvalidArgumentException;
-use LogicException;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -258,7 +257,7 @@ final readonly class Twinfield
     /**
      * The company of the client, with its organisation.
      *
-     * @throws LogicException When the client has no company.
+     * @throws CompanyException When the client has no company.
      */
     public function companyReference(): CompanyReference
     {
@@ -275,7 +274,7 @@ final readonly class Twinfield
      * option `includeid`), so without a GUID from company() the SDK lists the offices once
      * (`offices()->list()`) and remembers the GUIDs of all companies.
      *
-     * @throws LogicException When the client has no company, or the user has no access to it.
+     * @throws CompanyException When the client has no company, or the user has no access to it.
      */
     public function companyId(): string
     {

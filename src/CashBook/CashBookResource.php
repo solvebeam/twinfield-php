@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\CashBook;
 
 use InvalidArgumentException;
-use LogicException;
 use RuntimeException;
 use SolveBeam\Twinfield\CommandQuery\Command;
 use SolveBeam\Twinfield\CommandQuery\Nil;

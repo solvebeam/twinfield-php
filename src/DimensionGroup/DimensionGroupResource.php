@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\DimensionGroup;
 
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;

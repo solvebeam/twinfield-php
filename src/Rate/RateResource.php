@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\Rate;
 
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;

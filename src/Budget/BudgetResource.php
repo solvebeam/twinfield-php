@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\Budget;
 
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Guid;
 use SolveBeam\Twinfield\Period\Period;

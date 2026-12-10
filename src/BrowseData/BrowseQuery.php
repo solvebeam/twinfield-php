@@ -9,6 +9,7 @@ use DateTimeInterface;
 use DateTimeZone;
 use InvalidArgumentException;
 use SolveBeam\Twinfield\Budget\Regime;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\ProcessXml\XmlBuilder;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
 use SolveBeam\Twinfield\ProcessXml\XmlValue;
@@ -198,7 +199,7 @@ final readonly class BrowseQuery
     /**
      * Sends the query and returns all rows.
      *
-     * @throws \LogicException When the client has no company.
+     * @throws CompanyException When the client has no company.
      * @throws \SolveBeam\Twinfield\ProcessXml\ProcessXmlException When Twinfield refuses the query,
      *                                                           e.g. for an unknown field.
      */

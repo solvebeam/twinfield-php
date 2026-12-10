@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Dimension;
 
 use Closure;
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -115,7 +114,7 @@ final readonly class DimensionRequests
     /**
      * The company code of the client.
      *
-     * @throws LogicException When the client has no company.
+     * @throws CompanyException When the client has no company.
      */
     public function company(): string
     {

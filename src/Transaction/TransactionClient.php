@@ -8,7 +8,6 @@ use Closure;
 use DOMElement;
 use DOMNode;
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Organisation\Organisation;
 use SolveBeam\Twinfield\ProcessXml\MessageType;

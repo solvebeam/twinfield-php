@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\TransactionBlockedValue;
 
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CommandQuery\Command;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Transaction\Amount;

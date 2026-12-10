@@ -6,7 +6,6 @@ namespace SolveBeam\Twinfield\Finder;
 
 use Generator;
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Data\ArrayOfArrayOfString;
 use SolveBeam\Twinfield\Data\ArrayOfString;
@@ -191,7 +190,7 @@ final readonly class FinderQuery
      * The company the Finder searches in: the `company` option (or the deprecated `office`
      * option) when set, otherwise the company of the client.
      *
-     * @throws LogicException When there is neither, or when the query searches in all companies.
+     * @throws CompanyException When there is neither, or when the query searches in all companies.
      */
     public function companyReference(): CompanyReference
     {

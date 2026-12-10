@@ -7,7 +7,6 @@ namespace SolveBeam\Twinfield\DeletedTransaction;
 use DateTimeImmutable;
 use DateTimeInterface;
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CommandQuery\Query;
 use SolveBeam\Twinfield\CommandQuery\ResultElement;
 use SolveBeam\Twinfield\CompanyException;

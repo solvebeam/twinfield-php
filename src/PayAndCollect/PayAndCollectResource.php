@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\PayAndCollect;
 
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CommandQuery\ResultElement;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\PayAndCollect\Request\Authorize;

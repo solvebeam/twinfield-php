@@ -9,7 +9,6 @@ use DOMDocument;
 use DOMElement;
 use DOMText;
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Office\NamedReference;
 use SolveBeam\Twinfield\Organisation\CompanyReference;

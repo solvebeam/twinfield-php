@@ -9,7 +9,6 @@ use DateTimeInterface;
 use DOMElement;
 use DOMNode;
 use InvalidArgumentException;
-use LogicException;
 use SolveBeam\Twinfield\CommandQuery\Query;
 use SolveBeam\Twinfield\CommandQuery\ResultElement;
 use SolveBeam\Twinfield\CompanyException;
