@@ -3753,19 +3753,20 @@
         },
         {
             "name": "solvebeam/twinfield-browse-definitions",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/solvebeam/twinfield-browse-definitions.git",
-                "reference": "ab566575aa24ee94c5adb1ad77e5b7990cee1cbc"
+                "reference": "347ef06e0e1fe01beda1680f67beda559849444f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/solvebeam/twinfield-browse-definitions/zipball/ab566575aa24ee94c5adb1ad77e5b7990cee1cbc",
-                "reference": "ab566575aa24ee94c5adb1ad77e5b7990cee1cbc",
+                "url": "https://api.github.com/repos/solvebeam/twinfield-browse-definitions/zipball/347ef06e0e1fe01beda1680f67beda559849444f",
+                "reference": "347ef06e0e1fe01beda1680f67beda559849444f",
                 "shasum": ""
             },
             "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3775,10 +3776,10 @@
                     "email": "remco@solvebeam.com"
                 }
             ],
-            "description": "The Twinfield browse definitions and browse fields (XML)",
+            "description": "The Twinfield browse definitions and browse fields (XML).",
             "homepage": "https://github.com/solvebeam/twinfield-browse-definitions",
             "keywords": [
-                "accounting",
+                "Accounting",
                 "api",
                 "browse",
                 "twinfield",
@@ -3790,11 +3791,12 @@
             },
             "funding": [
                 {
-                    "type": "github",
-                    "url": "https://github.com/sponsors/solvebeam"
+                    "url": "https://github.com/sponsors/solvebeam",
+                    "type": "github"
                 }
             ],
-            "time": "2026-12-10T17:56:47+00:00"
+            "time": "2026-12-10T18:37:23+00:00",
+            "published-time": "2026-12-10T18:37:29+00:00"
         },
         {
             "name": "solvebeam/twinfield-connect",
@@ -5009,5 +5011,5 @@
         "ext-simplexml": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
