@@ -32,7 +32,11 @@ $targetDir = isset($options['output']) && is_string($options['output'])
     : dirname(__DIR__, 2) . '/twinfield-browse-definitions';
 
 if (!is_dir($targetDir)) {
-    fwrite(STDERR, sprintf('Directory %s does not exist: clone %s there, or pass --output.', $targetDir, 'https://github.com/solvebeam/twinfield-browse-definitions') . PHP_EOL);
+    fwrite(STDERR, sprintf(
+        'Directory %s does not exist: clone %s there, or pass --output.',
+        $targetDir,
+        'https://github.com/solvebeam/twinfield-browse-definitions',
+    ) . PHP_EOL);
     exit(1);
 }
 $twinfield = Environment::fromConfig()->client();
