@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Add a new major version to the constraint (^12 || ^13) instead of replacing it: the library supports PHP 8.3,
+    # and new majors, such as PHPUnit 13 and Symfony 8, can need a newer PHP. The CI resolves per PHP version.
+    versioning-strategy: widen
     groups:
       dev-dependencies:
         dependency-type: development
