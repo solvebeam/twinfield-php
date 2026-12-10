@@ -50,7 +50,8 @@ try {
 
         case 'refresh':
             $expires = $environment->session->refresh()['expires'] ?? null;
-            echo 'Access token refreshed, valid until ', date('Y-m-d H:i:s', is_numeric($expires) ? (int) $expires : 0), PHP_EOL;
+            $until = date('Y-m-d H:i:s', is_numeric($expires) ? (int) $expires : 0);
+            echo 'Access token refreshed, valid until ', $until, PHP_EOL;
             break;
 
         case 'finder':

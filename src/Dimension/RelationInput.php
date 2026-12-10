@@ -251,7 +251,8 @@ trait RelationInput
         foreach ($rules as $rule) {
             if ($rule->id === $id) {
                 return $this->with(['postingRules' => array_map(
-                    static fn (PostingRuleInput $other): PostingRuleInput => $other === $rule ? $rule->deleted() : $other,
+                    static fn (PostingRuleInput $other): PostingRuleInput
+                        => $other === $rule ? $rule->deleted() : $other,
                     $rules,
                 )]);
             }

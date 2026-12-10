@@ -99,7 +99,9 @@ final readonly class SoapEnvelope implements SoapMessage
                 if (is_object($item)) {
                     $inner->appendChild($this->buildInnerElement($doc, $item, $namespace, $soapArray->elementName));
                 } else {
-                    $inner->appendChild($this->textElement($doc, $namespace, $soapArray->elementName, self::text($item)));
+                    $inner->appendChild(
+                        $this->textElement($doc, $namespace, $soapArray->elementName, self::text($item)),
+                    );
                 }
             }
 
