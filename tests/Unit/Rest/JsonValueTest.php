@@ -63,6 +63,26 @@ final class JsonValueTest extends TestCase
         self::assertSame($expected, JsonValue::decode(sprintf('{"value": %s}', $number))->decimal('value'));
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function nonExistingMoments(): iterable
+    {
+        yield 'February 31st' => ['2026-02-31T00:00:00'];
+        yield 'month 13' => ['2026-13-01'];
+        yield 'hour 24' => ['2026-03-15T24:00:00Z'];
+        yield 'minute 60' => ['2026-03-15T10:60:00'];
+        yield 'second 60' => ['2026-03-15T10:12:60+01:00'];
+    }
+
+    #[DataProvider('nonExistingMoments')]
+    public function testRefusesADateThatDoesNotExist(string $value): void
+    {
+        $this->expectException(UnexpectedResponseException::class);
+
+        JsonValue::decode(sprintf('{"value": "%s"}', $value))->dateTime('value');
+    }
+
     public function testReadsTimestampsAsUtcWithOrWithoutZone(): void
     {
         // The list of VAT codes leaves out the `Z` that the VAT code itself has.

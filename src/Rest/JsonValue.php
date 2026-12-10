@@ -237,9 +237,17 @@ final readonly class JsonValue
     {
         $value = $this->value($name);
 
-        $pattern = '~^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$~';
+        $pattern = '~^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$~';
 
-        if (!is_string($value) || preg_match($pattern, $value) !== 1) {
+        // `DateTimeImmutable` rolls over a date that does not exist, e.g. 2026-02-31 to 2026-03-03.
+        if (
+            !is_string($value)
+            || preg_match($pattern, $value, $match) !== 1
+            || !checkdate((int) $match[2], (int) $match[3], (int) $match[1])
+            || (int) ($match[4] ?? 0) > 23
+            || (int) ($match[5] ?? 0) > 59
+            || (int) ($match[6] ?? 0) > 59
+        ) {
             throw $this->invalid($name, 'a date and time');
         }
 
