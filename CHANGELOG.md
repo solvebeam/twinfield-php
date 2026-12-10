@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
 ### Added
 
 - `find()` on `BudgetResource`, `FixedAssetResource`, `HierarchyResource` and `LedgerAccountResource`: null instead of a not-found exception, like the other resources and twinfield-js.
@@ -133,6 +135,7 @@ Search, read, create, update and delete (where Twinfield supports it):
 - Sales articles with `find()` and `save()` (`SalesArticleResource`).
 - Budgets: lines, totals, spreading, import and export, and spreading templates (`SpreadingTemplateResource`).
 
-[unreleased]: https://github.com/solvebeam/twinfield-php/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/solvebeam/twinfield-php/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/solvebeam/twinfield-php/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/solvebeam/twinfield-php/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/solvebeam/twinfield-php/releases/tag/v0.1.0
