@@ -8,7 +8,6 @@ use InvalidArgumentException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlBuilder;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
-use SolveBeam\Twinfield\ProcessXml\XmlValue;
 use SolveBeam\Twinfield\Transaction\TransactionReference;
 use SolveBeam\Twinfield\Twinfield;
 use SolveBeam\Twinfield\UnexpectedResponseException;
@@ -96,12 +95,10 @@ final readonly class ReversalTransactionResource
         }
 
         $company = $this->twinfield->companyReference();
+        $asked = new TransactionReference($company, $dayBook, $number);
 
         $xml = XmlBuilder::create('reverse', ['action' => $action]);
-        $original = $xml->add($xml->root(), 'original');
-        $xml->add($original, 'office', $company->code);
-        $xml->add($original, 'code', XmlValue::code($dayBook));
-        $xml->add($original, 'number', (string) $number);
+        $asked->toXml($xml, $xml->root(), 'original');
 
         $reverse = XmlElement::root($this->twinfield->processXml($xml->toXml()));
 
@@ -114,7 +111,7 @@ final readonly class ReversalTransactionResource
 
         $returned = TransactionReference::fromXml($reverse->child('original'), $company);
 
-        if (!$returned->equals(new TransactionReference($company, $dayBook, $number))) {
+        if (!$returned->equals($asked)) {
             throw new UnexpectedResponseException(sprintf(
                 'Asked for the reversal of %s %d in %s, got %s %d in %s.',
                 $dayBook,

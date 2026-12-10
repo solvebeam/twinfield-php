@@ -152,12 +152,10 @@ final readonly class SpreadTransactionResource
         }
 
         $company = $this->twinfield->companyReference();
+        $asked = new TransactionReference($company, $dayBook, $number);
 
         $xml = XmlBuilder::create('spread', ['action' => $action]);
-        $original = $xml->add($xml->root(), 'original');
-        $xml->add($original, 'office', $company->code);
-        $xml->add($original, 'code', XmlValue::code($dayBook));
-        $xml->add($original, 'number', (string) $number);
+        $asked->toXml($xml, $xml->root(), 'original');
 
         if ($settings !== null) {
             self::writeSettings($xml, $settings);
@@ -174,7 +172,7 @@ final readonly class SpreadTransactionResource
 
         $result = self::spread($spread, $company);
 
-        if (!$result->original->equals(new TransactionReference($company, $dayBook, $number))) {
+        if (!$result->original->equals($asked)) {
             throw new UnexpectedResponseException(sprintf(
                 'Asked for the spread of %s %d in %s, got %s %d in %s.',
                 $dayBook,
