@@ -24,9 +24,9 @@ jobs:
         php: ['8.3', '8.4', '8.5']
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           extensions: bcmath, dom, libxml, mbstring, simplexml
@@ -41,8 +41,50 @@ jobs:
       - name: PHPUnit
         run: composer test
 
+  # Code style and static analysis do not depend on the PHP version that runs them: PHPStan analyses against
+  # PHP 8.3 (phpVersion in phpstan.neon.dist). So they run once, with the locked dependencies.
+  lint:
+    name: PHP_CodeSniffer and PHPStan
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          extensions: bcmath, dom, libxml, mbstring, simplexml
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
       - name: PHP_CodeSniffer
         run: composer phpcs
 
       - name: PHPStan
         run: composer phpstan
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          extensions: bcmath, dom, libxml, mbstring, simplexml
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: PHPUnit with coverage
+        run: vendor/bin/phpunit --testsuite=unit --coverage-clover=clover.xml --coverage-text --only-summary-for-coverage-text
+
+      - name: Minimum line coverage
+        run: php bin/twinfield-coverage-check.php clover.xml 85 >> "$GITHUB_STEP_SUMMARY"

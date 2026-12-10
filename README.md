@@ -65,6 +65,8 @@ The SDK does not ship an HTTP client. Install one you like, for example Symfony'
 composer require symfony/http-client nyholm/psr7
 ```
 
+For JavaScript and TypeScript (Node.js, Deno, Bun, Cloudflare Workers), [twinfield-js](https://github.com/solvebeam/twinfield-js) is the same SDK, ported from this one: [`@solvebeam/twinfield`](https://www.npmjs.com/package/@solvebeam/twinfield) on npm.
+
 `Twinfield::create()` finds an installed client and factories automatically through [php-http/discovery](https://docs.php-http.org/en/latest/discovery.html). See [Installation](https://php.twinfield.solvebeam.com/getting-started/installation/) for other clients and optional packages.
 
 ## Quick start
