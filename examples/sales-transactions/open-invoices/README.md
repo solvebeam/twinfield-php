@@ -1,4 +1,4 @@
-# Open invoices
+# Open sales invoices
 
 Lists open (unpaid) invoices with Finder type `IVT`, optionally of one customer. Read-only.
 

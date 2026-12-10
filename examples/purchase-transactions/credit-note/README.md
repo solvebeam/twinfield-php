@@ -1,4 +1,4 @@
-# Credit note
+# Purchase credit note
 
 Books a credit note of a supplier as purchase transaction, then deletes it again. Without `--save` it only shows the request. With `--save` it changes data in Twinfield.
 

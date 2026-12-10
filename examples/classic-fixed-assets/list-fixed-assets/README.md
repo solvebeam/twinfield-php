@@ -1,10 +1,10 @@
-# List fixed assets
+# List fixed assets (classic)
 
 Lists the code and name of all fixed assets, or of those matching a pattern.
 
 `search()` uses the Finder (type `DIM` with `dimtype` `AST`) and searches code and name. `inCode()` or `inName()` narrow that down, `group('VEHICLES')` gives only the assets in a dimension group, and `modifiedSince()` only those changed since a date. `all()` fetches the pages lazily; use `get()` for one page and `count()` for the number of matches.
 
-The Finder only gives the code and name: use `get()` for all details of an asset, see [Read fixed asset](../read-fixed-asset/).
+The Finder only gives the code and name: use `get()` for all details of an asset, see [Read fixed asset (classic)](../read-fixed-asset/).
 
 ## Code
 

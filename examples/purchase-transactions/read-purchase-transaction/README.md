@@ -18,7 +18,7 @@ Twinfield documentation: [Purchase transactions](https://developers.twinfield.co
 
 Twinfield gives the open amount in the base currency (`openBaseValue`) **signed**: negative for a purchase invoice, because its total line is credit. Imported invoices can have discount lines with a negative amount on the debit side; the SDK keeps them as they are, also in `edit()`.
 
-The Finder gives no transaction numbers; see [Open invoices](../open-invoices/) to find unpaid invoices by supplier.
+The Finder gives no transaction numbers; see [Open purchase invoices](../open-invoices/) to find unpaid invoices by supplier.
 
 ## Code
 

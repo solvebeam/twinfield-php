@@ -74,7 +74,7 @@ echo $transaction->dayBook(), ' ', $transaction->number(), ': ', $transaction->v
 
 New transactions are provisional, so you can still check them in Twinfield. Call `final()` on the input to put it in the general ledger at once, as the article describes.
 
-Full examples: [Create sales transaction](/examples/sales-transactions/create-sales-transaction/) and [Credit note](/examples/sales-transactions/credit-note/).
+Full examples: [Create sales transaction](/examples/sales-transactions/create-sales-transaction/) and [Sales credit note](/examples/sales-transactions/credit-note/).
 
 ### Sales invoice
 
@@ -109,4 +109,4 @@ Full examples: [Create sales invoice](/examples/sales-invoices/create-sales-invo
 
 ### After the booking
 
-With the sales transaction in the general ledger, the SDK can match a payment on the bank statement against it: give the customer and invoice number to `receive()`. See [Split payment over invoices](/examples/bank-transactions/split-payment-over-invoices/). Unpaid invoices are in `salesTransactions()->openInvoices()`: see [Open invoices](/examples/sales-transactions/open-invoices/).
+With the sales transaction in the general ledger, the SDK can match a payment on the bank statement against it: give the customer and invoice number to `receive()`. See [Split payment over invoices](/examples/bank-transactions/split-payment-over-invoices/). Unpaid invoices are in `salesTransactions()->openInvoices()`: see [Open sales invoices](/examples/sales-transactions/open-invoices/).

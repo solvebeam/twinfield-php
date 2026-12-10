@@ -16,7 +16,7 @@ Twinfield documentation: [Sales transactions](https://developers.twinfield.com/d
 
 `value()` is the total signed: positive for an invoice, negative for a credit note (`isCreditNote()`). `isPaid()` is true when the invoice is matched with payments. Twinfield gives the open amount in the base currency (`openBaseValue`). Amounts are `Amount` objects: exact numeric strings such as `121.00`, which you can `echo` directly.
 
-The Finder gives no transaction numbers; see [Open invoices](../open-invoices/) to find unpaid invoices by customer.
+The Finder gives no transaction numbers; see [Open sales invoices](../open-invoices/) to find unpaid invoices by customer.
 
 ## Code
 

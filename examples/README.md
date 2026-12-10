@@ -93,15 +93,15 @@ Add `TWINFIELD_DEBUG=1` to any example to see the SOAP requests and responses.
 
 - [Read sales transaction](sales-transactions/read-sales-transaction/): invoice number, customer, revenue and VAT lines, payment status and payments of one sales transaction.
 - [Create sales transaction](sales-transactions/create-sales-transaction/): book an invoice from your own software, with the VAT calculated from the VAT code (changes data with `--save`).
-- [Credit note](sales-transactions/credit-note/): book a credit note: the same positive amounts, the sides turned around (changes data with `--save`).
-- [Open invoices](sales-transactions/open-invoices/): unpaid invoices of a customer, with Finder `IVT`.
+- [Sales credit note](sales-transactions/credit-note/): book a credit note: the same positive amounts, the sides turned around (changes data with `--save`).
+- [Open sales invoices](sales-transactions/open-invoices/): unpaid invoices of a customer, with Finder `IVT`.
 
 ## Purchase transactions
 
 - [Read purchase transaction](purchase-transactions/read-purchase-transaction/): invoice number, supplier, cost and VAT lines, payment status and payments of one purchase transaction.
 - [Create purchase transaction](purchase-transactions/create-purchase-transaction/): book a received invoice, with the VAT calculated from the VAT code (changes data with `--save`).
-- [Credit note](purchase-transactions/credit-note/): book a credit note of a supplier: the same positive amounts, the sides turned around (changes data with `--save`).
-- [Open invoices](purchase-transactions/open-invoices/): unpaid invoices of a supplier, with Finder `IVT`.
+- [Purchase credit note](purchase-transactions/credit-note/): book a credit note of a supplier: the same positive amounts, the sides turned around (changes data with `--save`).
+- [Open purchase invoices](purchase-transactions/open-invoices/): unpaid invoices of a supplier, with Finder `IVT`.
 
 ## Journal transactions
 
@@ -192,8 +192,8 @@ The new fixed assets module, on the REST API. For the classic module see [Fixed 
 
 ## Fixed assets (classic)
 
-- [List fixed assets](classic-fixed-assets/list-fixed-assets/): code and name of all fixed assets, or those matching a pattern or in a group.
-- [Read fixed asset](classic-fixed-assets/read-fixed-asset/): status, depreciation settings, free texts, transaction lines and locked settings of one asset.
+- [List fixed assets (classic)](classic-fixed-assets/list-fixed-assets/): code and name of all fixed assets, or those matching a pattern or in a group.
+- [Read fixed asset (classic)](classic-fixed-assets/read-fixed-asset/): status, depreciation settings, free texts, transaction lines and locked settings of one asset.
 - [Create fixed asset](classic-fixed-assets/create-fixed-asset/): create a fixed asset with the next free code (changes data).
 - [Update fixed asset](classic-fixed-assets/update-fixed-asset/): change a fixed asset; locked settings are left out (changes data).
 - [Delete fixed asset](classic-fixed-assets/delete-fixed-asset/): delete or hide a fixed asset, and activate it again (changes data).

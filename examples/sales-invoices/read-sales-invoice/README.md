@@ -14,7 +14,7 @@ Twinfield documentation: [Sales invoices](https://developers.twinfield.com/docum
 - `$invoice->totals`: `valueExcl`, `valueInc` and `vat()`.
 - `$invoice->transaction`: day book and number of the sales transaction; only for a final invoice. `salesInvoices()->salesTransaction($invoice)` reads it, e.g. to see whether the invoice is paid.
 
-There is no search for sales invoices: you need the invoice type and number. To find unpaid invoices, see [Open invoices](../../sales-transactions/open-invoices/).
+There is no search for sales invoices: you need the invoice type and number. To find unpaid invoices, see [Open sales invoices](../../sales-transactions/open-invoices/).
 
 ## Code
 

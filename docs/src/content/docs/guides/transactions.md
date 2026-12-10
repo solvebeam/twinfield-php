@@ -143,7 +143,7 @@ The SDK requires an invoice number, although the Twinfield documentation does no
 
 `excludeFromCollection($dayBook, $number)` and `includeInCollection()` change whether Twinfield collects the invoice (`changepaystatus`).
 
-`openInvoices()` searches unpaid invoices with Finder `IVT`, e.g. `$sales->openInvoices()->customer('1000')->get()`. Without `customer()` or `account()`, the results include open purchase invoices too. See [Open invoices](/examples/sales-transactions/open-invoices/).
+`openInvoices()` searches unpaid invoices with Finder `IVT`, e.g. `$sales->openInvoices()->customer('1000')->get()`. Without `customer()` or `account()`, the results include open purchase invoices too. See [Open sales invoices](/examples/sales-transactions/open-invoices/).
 
 ## Purchase transactions
 
@@ -176,7 +176,7 @@ The purchase day book is usually `INK` in Dutch companies and `PNV` in English o
 
 `excludeFromPaymentRuns($dayBook, $number)` and `includeInPaymentRuns()` change whether Twinfield pays the invoice in its payment runs (`changepaystatus`).
 
-`openInvoices()` searches unpaid invoices with Finder `IVT`, e.g. `$purchases->openInvoices()->supplier('2000')->get()`. Without `supplier()` or `account()`, the results include open sales invoices too. See [Open invoices](/examples/purchase-transactions/open-invoices/).
+`openInvoices()` searches unpaid invoices with Finder `IVT`, e.g. `$purchases->openInvoices()->supplier('2000')->get()`. Without `supplier()` or `account()`, the results include open sales invoices too. See [Open purchase invoices](/examples/purchase-transactions/open-invoices/).
 
 ## Journal transactions
 
@@ -593,9 +593,9 @@ By default Twinfield returns warnings, e.g. when the date is outside the period.
 - [Daily cash register](/examples/cash-transactions/daily-cash-register/): sales per VAT rate, expenses and the cash difference of one day.
 - [List deleted transactions](/examples/deleted-transactions/list-deleted-transactions/): what was deleted in the last days, by whom and why.
 - [Read sales transaction](/examples/sales-transactions/read-sales-transaction/), [create](/examples/sales-transactions/create-sales-transaction/) and [credit note](/examples/sales-transactions/credit-note/).
-- [Open invoices](/examples/sales-transactions/open-invoices/): unpaid invoices of a customer.
+- [Open sales invoices](/examples/sales-transactions/open-invoices/): unpaid invoices of a customer.
 - [Read purchase transaction](/examples/purchase-transactions/read-purchase-transaction/), [create](/examples/purchase-transactions/create-purchase-transaction/) and [credit note](/examples/purchase-transactions/credit-note/).
-- [Open invoices](/examples/purchase-transactions/open-invoices/): unpaid invoices of a supplier.
+- [Open purchase invoices](/examples/purchase-transactions/open-invoices/): unpaid invoices of a supplier.
 - [Read journal transaction](/examples/journal-transactions/read-journal-transaction/), [create](/examples/journal-transactions/create-journal-transaction/) and [opening balance](/examples/journal-transactions/opening-balance/).
 - [Read reversal](/examples/reversal-transactions/read-reversal/) and [reverse journal transaction](/examples/reversal-transactions/reverse-journal-transaction/).
 - [Read spread](/examples/spread-transactions/read-spread/) and [spread purchase transaction](/examples/spread-transactions/spread-purchase-transaction/).

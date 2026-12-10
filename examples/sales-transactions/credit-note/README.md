@@ -1,4 +1,4 @@
-# Credit note
+# Sales credit note
 
 Books a credit note from your own software as sales transaction, then deletes it again. Without `--save` it only shows the request. With `--save` it changes data in Twinfield.
 

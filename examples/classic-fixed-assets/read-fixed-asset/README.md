@@ -1,4 +1,4 @@
-# Read fixed asset
+# Read fixed asset (classic)
 
 Shows one fixed asset: its status, asset method, depreciation settings, free texts, transaction lines and which settings Twinfield has locked.
 

@@ -1,4 +1,4 @@
-# Open invoices
+# Open purchase invoices
 
 Lists open (unpaid) purchase invoices with Finder type `IVT`, optionally of one supplier. Read-only.
 
