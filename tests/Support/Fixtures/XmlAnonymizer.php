@@ -329,7 +329,7 @@ final class XmlAnonymizer
         }
 
         foreach ($characters as $index => $character) {
-            $byte = ord($bytes[$index]);
+            $byte = ord(substr($bytes, $index, 1));
 
             $result .= match (true) {
                 $hex && ctype_xdigit($character) => dechex($byte % 16),
