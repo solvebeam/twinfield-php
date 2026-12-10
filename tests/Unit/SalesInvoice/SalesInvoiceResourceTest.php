@@ -114,6 +114,20 @@ final class SalesInvoiceResourceTest extends TestCase
         $this->twinfield(ReplayClient::fixture('sales-invoice-not-found'))->salesInvoices()->get('FACTUUR', 999999999);
     }
 
+    public function testRefusesAnInvoiceNumberBelowOne(): void
+    {
+        $http = new ReplayClient();
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Sales invoice number must be 1 or more, 0 given.');
+
+        try {
+            $this->twinfield($http)->salesInvoices()->get('FACTUUR', 0);
+        } finally {
+            self::assertSame([], $http->requests);
+        }
+    }
+
     public function testFindGivesNullWhenNotFound(): void
     {
         self::assertNull(

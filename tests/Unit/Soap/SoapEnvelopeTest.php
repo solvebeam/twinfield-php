@@ -88,7 +88,7 @@ final class SoapEnvelopeTest extends TestCase
     public function testRequiresSoapNameOnBody(): void
     {
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('must be annotated with #[');
+        $this->expectExceptionMessage('Class "stdClass" must be annotated with #[SoapName].');
 
         (new SoapEnvelope(new stdClass()))->toXml();
     }

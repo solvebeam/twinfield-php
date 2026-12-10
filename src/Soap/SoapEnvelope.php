@@ -33,7 +33,6 @@ final readonly class SoapEnvelope implements SoapMessage
     public function toXml(): string
     {
         $doc = new DOMDocument('1.0', 'UTF-8');
-        $doc->formatOutput = true;
 
         $bodyAttr = $this->readRequiredClassAttribute($this->body, SoapName::class);
         $bodyElement = $bodyAttr->name;
@@ -170,7 +169,7 @@ final readonly class SoapEnvelope implements SoapMessage
             throw new LogicException(sprintf(
                 'Class "%s" must be annotated with #[%s].',
                 $object::class,
-                basename(str_replace('\\\\', '/', $attributeClass))
+                basename(str_replace('\\', '/', $attributeClass))
             ));
         }
 

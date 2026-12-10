@@ -49,10 +49,18 @@ final readonly class SalesInvoiceResource
     /**
      * @param string $invoiceType Invoice type code, e.g. `FACTUUR`.
      *
+     * @throws InvalidArgumentException When the invoice number is not 1 or more.
      * @throws SalesInvoiceNotFoundException When there is no such invoice, or no such invoice type.
      */
     public function get(string $invoiceType, int $invoiceNumber): SalesInvoice
     {
+        if ($invoiceNumber < 1) {
+            throw new InvalidArgumentException(sprintf(
+                'Sales invoice number must be 1 or more, %d given.',
+                $invoiceNumber,
+            ));
+        }
+
         $xml = XmlBuilder::create('read');
         $xml->add($xml->root(), 'type', 'salesinvoice');
         $xml->add($xml->root(), 'office', $this->company());

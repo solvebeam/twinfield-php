@@ -18,11 +18,27 @@ use Throwable;
  */
 final class AccessDeniedException extends RuntimeException
 {
+    public function __construct(
+        string $message,
+        /** 401 or 403. */
+        public readonly int $status,
+        /** The `WWW-Authenticate` challenge, e.g. `Bearer error="invalid_token"`; null when there is none. */
+        public readonly ?string $wwwAuthenticate = null,
+        ?Throwable $previous = null,
+    ) {
+        parent::__construct($message, $status, $previous);
+    }
+
     /**
+     * @param ?string $hint What to check, added to the message, e.g. the scope of a REST operation.
+     *
      * @internal
      */
-    public static function fromHttpResponse(ResponseInterface $response, ?Throwable $previous = null): self
-    {
+    public static function fromHttpResponse(
+        ResponseInterface $response,
+        ?Throwable $previous = null,
+        ?string $hint = null,
+    ): self {
         // HTTP/2 responses have no reason phrase.
         $message = sprintf(
             'Twinfield denied access (HTTP %s).',
@@ -36,6 +52,10 @@ final class AccessDeniedException extends RuntimeException
             $message .= ' ' . $challenge;
         }
 
-        return new self($message, $response->getStatusCode(), $previous);
+        if ($hint !== null) {
+            $message .= ' ' . $hint;
+        }
+
+        return new self($message, $response->getStatusCode(), $challenge === '' ? null : $challenge, $previous);
     }
 }

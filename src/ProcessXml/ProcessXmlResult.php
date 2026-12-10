@@ -48,7 +48,14 @@ final readonly class ProcessXmlResult
     {
         $payload = $response->payloadElement();
 
-        foreach ($payload->childNodes ?? [] as $child) {
+        if ($payload?->localName !== 'ProcessXmlStringResponse') {
+            throw new UnexpectedResponseException(sprintf(
+                'Expected <ProcessXmlStringResponse>, got %s.',
+                $payload === null ? 'an empty SOAP body' : '<' . $payload->localName . '>',
+            ));
+        }
+
+        foreach ($payload->childNodes as $child) {
             if ($child instanceof DOMElement && $child->localName === 'ProcessXmlStringResult') {
                 return $child->textContent;
             }

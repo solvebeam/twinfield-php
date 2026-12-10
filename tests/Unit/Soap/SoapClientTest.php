@@ -113,6 +113,8 @@ final class SoapClientTest extends TestCase
             self::fail('Expected an AccessDeniedException.');
         } catch (AccessDeniedException $exception) {
             self::assertSame(401, $exception->getCode());
+            self::assertSame(401, $exception->status);
+            self::assertSame('Bearer error="invalid_token"', $exception->wwwAuthenticate);
             self::assertSame(
                 'Twinfield denied access (HTTP 401 Unauthorized). Bearer error="invalid_token"',
                 $exception->getMessage(),

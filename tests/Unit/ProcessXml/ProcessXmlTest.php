@@ -158,6 +158,16 @@ final class ProcessXmlTest extends TestCase
         $this->twinfield($http)->processXml('<list><type>offices</type></list>');
     }
 
+    public function testThrowsOnAnotherPayloadThanProcessXmlStringResponse(): void
+    {
+        $this->expectException(UnexpectedResponseException::class);
+        $this->expectExceptionMessage('Expected <ProcessXmlStringResponse>, got <SearchResponse>.');
+
+        $http = ReplayClient::fixture('finder-search-dim');
+
+        $this->twinfield($http)->processXml('<list><type>offices</type></list>');
+    }
+
     public function testKeepsTheResponseAsString(): void
     {
         $xml = '<dimension result="1"><name name="x">Café &amp; Co</name></dimension>';

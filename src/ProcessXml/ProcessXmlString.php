@@ -70,7 +70,7 @@ final readonly class ProcessXmlString
         $previous = libxml_use_internal_errors(true);
 
         try {
-            if (trim($xml) === '' || !$document->loadXML($xml, LIBXML_NONET)) {
+            if (trim($xml) === '' || !$document->loadXML($xml, LIBXML_NONET | LIBXML_PARSEHUGE)) {
                 $error = libxml_get_last_error();
 
                 throw new InvalidArgumentException(sprintf(

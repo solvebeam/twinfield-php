@@ -100,18 +100,12 @@ final readonly class RestClient
         }
 
         if ($status === 401 || $status === 403) {
-            $denied = AccessDeniedException::fromHttpResponse($response);
-
-            throw new AccessDeniedException(
-                sprintf(
-                    '%s %s %s: request the scope of the operation at login (see the Swagger description,'
-                    . ' e.g. readVat) and check the role of the user.',
-                    $denied->getMessage(),
-                    $method,
-                    $path,
-                ),
-                $status,
-            );
+            throw AccessDeniedException::fromHttpResponse($response, hint: sprintf(
+                '%s %s: request the scope of the operation at login (see the Swagger description,'
+                . ' e.g. readVat) and check the role of the user.',
+                $method,
+                $path,
+            ));
         }
 
         throw match ($status) {

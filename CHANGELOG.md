@@ -9,12 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `AccessDeniedException` has the properties `status` and `wwwAuthenticate`, also for REST requests, like `AccessDeniedError` in twinfield-js.
 - `FinderMessage::$codeName`: the code as Twinfield sent it.
 - `RefreshTokenAccessTokenProvider` takes an `onRefreshToken` closure, called with the new refresh token when Twinfield rotates it, like `onRefreshToken` in twinfield-js.
 
 ### Changed
 
 - `FinderMessage::$code` is `null` for an error code that Twinfield added after this version, instead of the search failing with an `UnexpectedResponseException` that hid the message. Its constructor also takes the code as a string.
+
+### Removed
+
+- `Soap\SoapEnvelopeBuilder`, which was not used and still described the old session headers.
 
 ### Fixed
 
@@ -23,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A SOAP response with HTTP status 400 or higher but without SOAP fault throws an `UnexpectedResponseException` instead of counting as success.
 - A response that is not SOAP throws an `UnexpectedResponseException` instead of a plain `RuntimeException`; it still extends `RuntimeException`.
 - SOAP responses with a missing element or a value that is not a number or boolean, e.g. `<TotalRows>abc</TotalRows>`, throw an `UnexpectedResponseException` instead of being read as `0` or failing with a `TypeError` or `LogicException`.
+- `SalesInvoiceResource::get()`, `find()` and `finalize()` refuse an invoice number below 1 with an `InvalidArgumentException` before sending it.
+- `ProcessXmlResult` checks that the SOAP payload is a `<ProcessXmlStringResponse>`.
+- A ProcessXml request of more than 10 MB is parsed with `LIBXML_PARSEHUGE`, like the responses.
+- The `LogicException` for a SOAP class without `#[SoapName]` names the attribute, not its full class name.
 - The REST API readers refuse a date that does not exist, such as `2026-02-31`, with an `UnexpectedResponseException`. `DateTimeImmutable` turned it into 3 March.
 
 ## [0.2.0] - 2026-11-12
