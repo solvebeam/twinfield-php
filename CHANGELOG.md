@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `FinderMessage::$codeName`: the code as Twinfield sent it.
 - `RefreshTokenAccessTokenProvider` takes an `onRefreshToken` closure, called with the new refresh token when Twinfield rotates it, like `onRefreshToken` in twinfield-js.
+
+### Changed
+
+- `FinderMessage::$code` is `null` for an error code that Twinfield added after this version, instead of the search failing with an `UnexpectedResponseException` that hid the message. Its constructor also takes the code as a string.
 
 ### Fixed
 

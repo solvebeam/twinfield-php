@@ -224,6 +224,25 @@ final class FinderQueryTest extends TestCase
         }
     }
 
+    public function testKeepsAnErrorCodeThatTwinfieldAddedLater(): void
+    {
+        $xml = (string) file_get_contents(dirname(__DIR__, 2) . '/Fixtures/soap/finder-error-option-not-allowed.xml');
+        $http = new ReplayClient(ReplayClient::raw(
+            200,
+            str_replace('<Code>OptionNotAllowed</Code>', '<Code>SomethingNew</Code>', $xml),
+            ['Content-Type' => 'text/xml; charset=utf-8'],
+        ));
+
+        try {
+            $this->twinfield($http)->finder(FinderType::Dimensions)->get();
+            self::fail('Expected a FinderException.');
+        } catch (FinderException $exception) {
+            self::assertNull($exception->messages[0]->code);
+            self::assertSame('SomethingNew', $exception->messages[0]->codeName);
+            self::assertSame('Finder DIM: Optie foo is niet toegestaan. (SomethingNew)', $exception->getMessage());
+        }
+    }
+
     public function testThrowsAllErrorMessages(): void
     {
         $query = $this->twinfield(ReplayClient::fixture('finder-error-company-and-office'))->finder(

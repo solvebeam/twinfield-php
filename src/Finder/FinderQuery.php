@@ -260,7 +260,8 @@ final readonly class FinderQuery
         return array_map(
             static fn (XmlElement $message): FinderMessage => new FinderMessage(
                 type: $message->enum('Type', FinderMessageType::class),
-                code: $message->enum('Code', FinderErrorCode::class),
+                // A code Twinfield added later must not hide the message itself.
+                code: $message->string('Code'),
                 text: $message->string('Text'),
                 parameters: array_map(
                     static fn (XmlElement $parameter): string => $parameter->text(),

@@ -30,7 +30,7 @@ final class FinderException extends RuntimeException
             throw new InvalidArgumentException('A Finder exception needs at least one message.');
         }
 
-        $message = sprintf('Finder %s: %s (%s)', $type->value, $messages[0]->text, $messages[0]->code->value);
+        $message = sprintf('Finder %s: %s (%s)', $type->value, $messages[0]->text, $messages[0]->codeName);
 
         if (count($messages) > 1) {
             $message .= sprintf(' (and %d more errors)', count($messages) - 1);

@@ -138,4 +138,4 @@ try {
 }
 ```
 
-`$message->text` is in the language of the user; use `$message->code` to act on it. Codes seen live: `OptionNotAllowed`, `OptionMandatory`, `ParameterOutOfRange` (search field outside 0–4) and `OptionCompanyAndOptionOfficeCannotBeBothProvided`.
+`$message->text` is in the language of the user; use `$message->code` to act on it. Codes seen live: `OptionNotAllowed`, `OptionMandatory`, `ParameterOutOfRange` (search field outside 0–4) and `OptionCompanyAndOptionOfficeCannotBeBothProvided`. For a code that Twinfield added after your version of the SDK, `$message->code` is `null` and `$message->codeName` has the code as Twinfield sent it.
