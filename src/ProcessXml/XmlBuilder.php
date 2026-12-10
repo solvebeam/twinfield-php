@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\ProcessXml;
 
 use DOMDocument;
 use DOMElement;
+use SolveBeam\Twinfield\Soap\XmlText;
 
 /**
  * Builds a ProcessXml request with DOM, so values are always escaped.
@@ -55,7 +56,7 @@ final readonly class XmlBuilder
         $element = $this->document->createElement($name);
 
         if ($value !== null && $value !== '') {
-            $element->appendChild($this->document->createTextNode($value));
+            $element->appendChild($this->document->createTextNode(XmlText::check($value, '<' . $name . '>')));
         }
 
         self::setAttributes($element, $attributes);
@@ -84,7 +85,10 @@ final readonly class XmlBuilder
     private static function setAttributes(DOMElement $element, array $attributes): void
     {
         foreach ($attributes as $name => $value) {
-            $element->setAttribute($name, $value);
+            $element->setAttribute(
+                $name,
+                XmlText::check($value, sprintf('Attribute %s of <%s>', $name, $element->tagName)),
+            );
         }
     }
 }

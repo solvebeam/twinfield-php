@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Requests refuse text with a character that XML does not allow, such as U+0001 from a copied text, or that is not valid UTF-8, with an `InvalidArgumentException` that names the element or attribute. Twinfield refused the whole (bulk) request.
 - `Twinfield::companyId()` lists the offices without company, so an unknown company code gives the `LogicException` "not in the offices of the user" instead of a `ClassicServiceFaultException` with code 359.
 - `RefreshTokenAccessTokenProvider` caches a refreshed access token under the old and the new refresh token. It cached it under the old one only, so after Twinfield rotated the refresh token, the next request with the new one never found the cached access token.
 - A SOAP response with HTTP status 400 or higher but without SOAP fault throws an `UnexpectedResponseException` instead of counting as success.

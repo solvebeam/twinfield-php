@@ -135,7 +135,7 @@ final readonly class SoapEnvelope implements SoapMessage
     private function textElement(DOMDocument $doc, ?string $namespace, string $name, string $value): DOMElement
     {
         $element = $doc->createElementNS($namespace, $name);
-        $element->appendChild($doc->createTextNode($value));
+        $element->appendChild($doc->createTextNode(XmlText::check($value, '<' . $name . '>')));
 
         return $element;
     }

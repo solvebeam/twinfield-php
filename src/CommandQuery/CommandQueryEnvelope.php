@@ -12,6 +12,7 @@ use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\Authentication\AuthenticationHeader;
 use SolveBeam\Twinfield\Soap\SoapMessage;
 use SolveBeam\Twinfield\Soap\SoapRequestFactory;
+use SolveBeam\Twinfield\Soap\XmlText;
 
 /**
  * SOAP envelope for a Command & Query web service (WCF, `*.svc`):
@@ -203,7 +204,7 @@ final readonly class CommandQueryEnvelope implements SoapMessage
     private static function textElement(DOMDocument $doc, string $namespace, string $name, string $value): DOMElement
     {
         $element = $doc->createElementNS($namespace, $name);
-        $element->appendChild($doc->createTextNode($value));
+        $element->appendChild($doc->createTextNode(XmlText::check($value, '<' . $name . '>')));
 
         return $element;
     }

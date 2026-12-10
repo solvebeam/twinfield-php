@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\Tests\Unit\ProcessXml;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use SolveBeam\Twinfield\ProcessXml\XmlBuilder;
 use SolveBeam\Twinfield\ProcessXml\XmlValue;
@@ -25,6 +26,25 @@ final class XmlBuilderTest extends TestCase
             $xml->toXml(),
         );
         self::assertSame('dimension', $xml->document()->documentElement?->localName);
+    }
+
+    public function testRefusesACharacterThatXmlDoesNotAllowWithWhereItIs(): void
+    {
+        $xml = XmlBuilder::create('dimension');
+
+        try {
+            $xml->add($xml->root(), 'name', "Bad\x01name");
+            self::fail('Expected an InvalidArgumentException.');
+        } catch (InvalidArgumentException $exception) {
+            self::assertStringStartsWith(
+                '<name> has a character that XML does not allow: U+0001',
+                $exception->getMessage(),
+            );
+        }
+
+        $this->expectExceptionMessage('Attribute id of <line> has a character that XML does not allow: U+FFFF');
+
+        $xml->add($xml->root(), 'line', 'x', ['id' => "\u{FFFF}"]);
     }
 
     public function testChecksMaximumLength(): void
