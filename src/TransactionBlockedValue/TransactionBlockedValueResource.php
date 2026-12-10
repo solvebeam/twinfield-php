@@ -7,6 +7,7 @@ namespace SolveBeam\Twinfield\TransactionBlockedValue;
 use InvalidArgumentException;
 use LogicException;
 use SolveBeam\Twinfield\CommandQuery\Command;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Transaction\Amount;
 use SolveBeam\Twinfield\Twinfield;
 
@@ -82,7 +83,7 @@ final readonly class TransactionBlockedValueResource
     private function companyCode(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Command & Query web services need a company: use company() first.');
+            ?? throw new CompanyException('Command & Query web services need a company: use company() first.');
     }
 
     private static function validate(string $dayBook, int $number, int $line): void

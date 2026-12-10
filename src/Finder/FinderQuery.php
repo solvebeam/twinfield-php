@@ -7,6 +7,7 @@ namespace SolveBeam\Twinfield\Finder;
 use Generator;
 use InvalidArgumentException;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Data\ArrayOfArrayOfString;
 use SolveBeam\Twinfield\Data\ArrayOfString;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
@@ -195,7 +196,7 @@ final readonly class FinderQuery
     public function companyReference(): CompanyReference
     {
         if ($this->isAllCompanies()) {
-            throw new LogicException(sprintf(
+            throw new CompanyException(sprintf(
                 'Finder search %s is in all companies (company=*): each row has its own company.',
                 $this->type->value,
             ));
@@ -204,7 +205,7 @@ final readonly class FinderQuery
         $code = $this->options['company'] ?? $this->options['office'] ?? $this->twinfield->companyCode();
 
         if ($code === null) {
-            throw new LogicException(sprintf(
+            throw new CompanyException(sprintf(
                 'Finder search %s needs a company: use company() first, or the company option.',
                 $this->type->value,
             ));

@@ -14,6 +14,7 @@ use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\Budget\Regime;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\JournalTransaction\JournalTransaction;
 use SolveBeam\Twinfield\JournalTransaction\JournalTransactionInput;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
@@ -298,7 +299,7 @@ final class JournalTransactionResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Journal transactions belong to a company');
 
         $twinfield->journalTransactions()->get('MEMO', 202600003);

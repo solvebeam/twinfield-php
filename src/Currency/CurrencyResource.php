@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Currency;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -218,6 +219,6 @@ final readonly class CurrencyResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Currencies belong to a company: use company() first.');
+            ?? throw new CompanyException('Currencies belong to a company: use company() first.');
     }
 }

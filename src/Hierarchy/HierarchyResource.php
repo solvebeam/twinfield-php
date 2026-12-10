@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Hierarchy;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\Organisation\Organisation;
@@ -329,7 +330,7 @@ final readonly class HierarchyResource
     private function companyCode(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException(
+            ?? throw new CompanyException(
                 'Reporting structures need a company in the request header: use company() first.',
             );
     }

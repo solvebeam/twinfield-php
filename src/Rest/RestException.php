@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Rest;
 
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The REST API refused a request, e.g. HTTP 400 (invalid parameters) or 409. The subclasses cover the
@@ -15,7 +16,7 @@ use RuntimeException;
  * HTTP 401/403 throw a `Soap\AccessDeniedException` and HTTP 429 a `Soap\RateLimitExceededException`,
  * like the SOAP services.
  */
-class RestException extends RuntimeException
+class RestException extends RuntimeException implements TwinfieldException
 {
     final public function __construct(
         string $message,

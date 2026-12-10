@@ -11,6 +11,7 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Project\ProjectInput;
 use SolveBeam\Twinfield\Project\ProjectSummary;
 use SolveBeam\Twinfield\Dimension\BillableSetting;
@@ -442,7 +443,7 @@ final class ProjectResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Projects belong to a company: use company() first.');
 
         $twinfield->projects()->get('P0001');

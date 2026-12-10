@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Budget;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Guid;
 use SolveBeam\Twinfield\Period\Period;
 use SolveBeam\Twinfield\Rest\FileType;
@@ -80,7 +81,7 @@ final readonly class BudgetResource
     public function totals(string $code, int $year): BudgetTotalsQuery
     {
         if ($this->twinfield->companyCode() === null) {
-            throw new LogicException('Budgets belong to a company: use company() first.');
+            throw new CompanyException('Budgets belong to a company: use company() first.');
         }
 
         return BudgetTotalsQuery::create($this->twinfield, $code, $year);

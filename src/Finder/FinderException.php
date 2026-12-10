@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Finder;
 
 use InvalidArgumentException;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield refused a Finder search with one or more error messages, e.g. an option the
@@ -17,7 +18,7 @@ use RuntimeException;
  *       if ($exception->messages[0]->code === FinderErrorCode::OptionMandatory) { … }
  *   }
  */
-final class FinderException extends RuntimeException
+final class FinderException extends RuntimeException implements TwinfieldException
 {
     /**
      * @param list<FinderMessage> $messages The error messages; at least one.

@@ -7,6 +7,7 @@ namespace SolveBeam\Twinfield\Dimension;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The dimension does not exist in the company, e.g. activity `A999`.
@@ -14,7 +15,7 @@ use SolveBeam\Twinfield\ProcessXml\XmlElement;
  * Also thrown for a code that does not match the code format of the dimension type
  * (such as `A[0-9][0-9][0-9]`), because such a dimension cannot exist.
  */
-final class DimensionNotFoundException extends RuntimeException
+final class DimensionNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         /** Dimension type, e.g. `ACT`. */

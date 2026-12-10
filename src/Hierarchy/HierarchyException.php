@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Hierarchy;
 
 use InvalidArgumentException;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield refused a hierarchies request with one or more error messages.
@@ -20,7 +21,7 @@ use RuntimeException;
  *
  * An unknown reporting structure code is HierarchyNotFoundException.
  */
-final class HierarchyException extends RuntimeException
+final class HierarchyException extends RuntimeException implements TwinfieldException
 {
     /**
      * @param list<HierarchyMessage> $messages The error messages; at least one.

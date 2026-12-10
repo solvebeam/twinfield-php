@@ -478,7 +478,7 @@ Checked live on 10 November 2026, read-only: Load of the four reporting structur
 
 ### Requests
 
-- **The company in the header is required**: without it Twinfield answers SOAP fault 359 ("Company ontbreekt in request header"). The SDK throws a `LogicException` before sending.
+- **The company in the header is required**: without it Twinfield answers SOAP fault 359 ("Company ontbreekt in request header"). The SDK throws a `CompanyException` before sending.
 - **Accounts per company.** The nodes are the same for every company; the accounts in the Load response are those of the company in the header (2,949, 3,146 and 2,489 accounts for the same reporting structure in three companies). Bind and Unbind have an `office` parameter; the SDK sends the company of the client.
 - **An unknown or empty code** gives an `Error` message `InvalidCode` with the code as parameter ("De rapportagestructuur X bestaat niet."), not a SOAP fault. The SDK throws a `HierarchyNotFoundException`.
 

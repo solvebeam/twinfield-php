@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Soap;
 
 use DOMElement;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield answered with a SOAP fault.
@@ -20,7 +21,7 @@ use RuntimeException;
  *
  * This class itself is thrown for a fault without such a detail.
  */
-class SoapFaultException extends RuntimeException
+class SoapFaultException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         string $message,

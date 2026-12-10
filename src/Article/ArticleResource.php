@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Article;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -201,6 +202,6 @@ final readonly class ArticleResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Articles belong to a company: use company() first.');
+            ?? throw new CompanyException('Articles belong to a company: use company() first.');
     }
 }

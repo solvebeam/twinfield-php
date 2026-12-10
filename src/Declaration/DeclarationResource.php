@@ -10,6 +10,7 @@ use DOMElement;
 use DOMText;
 use InvalidArgumentException;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Office\NamedReference;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
@@ -440,7 +441,7 @@ final readonly class DeclarationResource
     private function companyCode(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Declarations need a company in the request header: use company() first.');
+            ?? throw new CompanyException('Declarations need a company in the request header: use company() first.');
     }
 
     private static function id(int $id): int

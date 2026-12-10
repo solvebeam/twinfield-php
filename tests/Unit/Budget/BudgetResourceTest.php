@@ -13,6 +13,7 @@ use SolveBeam\Twinfield\Budget\BudgetNotFoundException;
 use SolveBeam\Twinfield\Budget\BudgetSummary;
 use SolveBeam\Twinfield\Budget\BudgetTotal;
 use SolveBeam\Twinfield\Budget\Regime;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Soap\CommandQueryFaultException;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
@@ -208,7 +209,7 @@ final class BudgetResourceTest extends TestCase
 
     public function testNeedsACompany(): void
     {
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
 
         $this->twinfield(new ReplayClient())->withoutCompany()->budgets()->totals('001', 2025);
     }

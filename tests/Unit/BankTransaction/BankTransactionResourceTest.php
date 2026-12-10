@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\BankTransaction\BankTransaction;
 use SolveBeam\Twinfield\BankTransaction\BankTransactionInput;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
@@ -362,7 +363,7 @@ final class BankTransactionResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Bank transactions belong to a company');
 
         $twinfield->bankTransactions()->get('BNK', 1);

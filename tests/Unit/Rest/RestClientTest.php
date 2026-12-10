@@ -8,6 +8,7 @@ use InvalidArgumentException;
 use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Rest\NotFoundException;
 use SolveBeam\Twinfield\Rest\RestException;
 use SolveBeam\Twinfield\Rest\ValidationException;
@@ -102,7 +103,7 @@ final class RestClientTest extends TestCase
         );
         $twinfield = Twinfield::create(TestTokens::provider(), $http, new Psr17Factory(), new Psr17Factory());
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Company 9999 is not in the offices of the user, so its GUID is unknown.');
 
         $twinfield->company('9999')->companyId();

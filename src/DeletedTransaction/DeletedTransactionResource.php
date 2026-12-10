@@ -10,6 +10,7 @@ use InvalidArgumentException;
 use LogicException;
 use SolveBeam\Twinfield\CommandQuery\Query;
 use SolveBeam\Twinfield\CommandQuery\ResultElement;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
 use SolveBeam\Twinfield\Twinfield;
 
@@ -71,7 +72,7 @@ final readonly class DeletedTransactionResource
         }
 
         $company = $this->twinfield->companyCode()
-            ?? throw new LogicException('Command & Query web services need a company: use company() first.');
+            ?? throw new CompanyException('Command & Query web services need a company: use company() first.');
 
         // Field order follows the WSDL. Twinfield reads the company from this field, not from the header.
         $result = $this->twinfield->query(

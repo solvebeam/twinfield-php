@@ -11,6 +11,7 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\DimensionGroup\DimensionGroupAlreadyExistsException;
 use SolveBeam\Twinfield\DimensionGroup\DimensionGroupDimension;
 use SolveBeam\Twinfield\DimensionGroup\DimensionGroupInput;
@@ -345,7 +346,7 @@ final class DimensionGroupResourceTest extends TestCase
         $http = new ReplayClient();
         $twinfield = Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17);
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Dimension groups belong to a company: use company() first.');
 
         $twinfield->dimensionGroups()->save(DimensionGroupInput::create('NL-CUSTOMERS', 'Dutch customers'));

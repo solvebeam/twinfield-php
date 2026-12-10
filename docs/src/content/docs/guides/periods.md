@@ -11,7 +11,7 @@ A financial year in Twinfield is divided into periods, usually the 12 months, pl
 | [Periods](https://developers.twinfield.com/documentation/api/miscellaneous/periods/) `ChangeName` | `changeName()` | Tested offline; `composer test:write` changes a name live and restores it |
 | [Periods](https://developers.twinfield.com/documentation/api/miscellaneous/periods/) `ChangeEndDate`, `OpenPeriod`, `ClosePeriod`, `CreateYear`, `DeleteYear`, `ResetYears` | `changeEndDate()`, `open()`, `close()`, `createYear()`, `deleteYear()`, `resetYears()` | Only tested offline |
 
-The PeriodService is a [Command & Query web service](https://developers.twinfield.com/documentation/api/types/command-and-query-webservices). It always works on one company, given in the request header: `$twinfield->company('1000')->periods()`. Without a company, the SDK throws a `LogicException` before sending.
+The PeriodService is a [Command & Query web service](https://developers.twinfield.com/documentation/api/types/command-and-query-webservices). It always works on one company, given in the request header: `$twinfield->company('1000')->periods()`. Without a company, the SDK throws a `CompanyException` before sending.
 
 ## At a glance
 

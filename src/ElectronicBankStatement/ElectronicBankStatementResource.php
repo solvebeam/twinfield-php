@@ -12,6 +12,7 @@ use InvalidArgumentException;
 use LogicException;
 use SolveBeam\Twinfield\CommandQuery\Query;
 use SolveBeam\Twinfield\CommandQuery\ResultElement;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\ProcessXml\MessageType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlMessage;
@@ -279,7 +280,7 @@ final readonly class ElectronicBankStatementResource
     private function query(string $type, array $fields): array
     {
         if ($this->twinfield->companyCode() === null) {
-            throw new LogicException('Command & Query web services need a company: use company() first.');
+            throw new CompanyException('Command & Query web services need a company: use company() first.');
         }
 
         $result = $this->twinfield->query('BankStatementService', new Query($type, $fields), 'GetBankStatementsResult');

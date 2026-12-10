@@ -6,11 +6,12 @@ namespace SolveBeam\Twinfield\CashBook;
 
 use RuntimeException;
 use SolveBeam\Twinfield\Soap\CommandQueryFaultException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * There is no cash book with this code in the company.
  */
-final class CashBookNotFoundException extends RuntimeException
+final class CashBookNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $cashBookCode,

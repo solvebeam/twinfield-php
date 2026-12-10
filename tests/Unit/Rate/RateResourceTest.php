@@ -13,6 +13,7 @@ use Nyholm\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\Rate\RateAlreadyExistsException;
@@ -399,7 +400,7 @@ final class RateResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Rates belong to a company: use company() first.');
 
         $twinfield->rates()->get('CONSULT');

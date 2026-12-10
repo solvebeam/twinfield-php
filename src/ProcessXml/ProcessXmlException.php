@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\ProcessXml;
 
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield did not process (all of) the request: the root element has `result="0"`.
  *
  * In a bulk request other elements may have been processed; see `$result`.
  */
-final class ProcessXmlException extends RuntimeException
+final class ProcessXmlException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly ProcessXmlResult $result,

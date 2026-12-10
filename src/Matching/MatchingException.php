@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Matching;
 
 use InvalidArgumentException;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield refused to undo a match with one or more error messages.
@@ -20,7 +21,7 @@ use RuntimeException;
  *
  * An unknown match number is MatchNotFoundException, a subclass.
  */
-class MatchingException extends RuntimeException
+class MatchingException extends RuntimeException implements TwinfieldException
 {
     /**
      * @param list<UndoMatchMessage> $messages The error messages; at least one.

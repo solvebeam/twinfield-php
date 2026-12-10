@@ -6,11 +6,12 @@ namespace SolveBeam\Twinfield\CashBook;
 
 use RuntimeException;
 use SolveBeam\Twinfield\Soap\CommandQueryFaultException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * create() was called for a code that is already in use. Use update() to change the cash book.
  */
-final class CashBookAlreadyExistsException extends RuntimeException
+final class CashBookAlreadyExistsException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $cashBookCode,

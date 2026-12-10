@@ -15,6 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\Authentication\StaticAccessTokenProvider;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Office\NamedReference;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
@@ -206,7 +207,7 @@ final class UserResourceTest extends TestCase
     {
         $http = ReplayClient::fixture('user-read');
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('any company works');
 
         try {

@@ -11,6 +11,7 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Customer\CustomerInput;
 use SolveBeam\Twinfield\Customer\CustomerSummary;
 use SolveBeam\Twinfield\Dimension\AddressInput;
@@ -61,7 +62,7 @@ final class CustomerResourceTest extends TestCase
     {
         $http = ReplayClient::fixture('finder-customers');
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('needs a company');
 
         try {
@@ -271,7 +272,7 @@ final class CustomerResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Customers belong to a company: use company() first.');
 
         $twinfield->customers()->get('1000');

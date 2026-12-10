@@ -10,6 +10,7 @@ use RuntimeException;
 use SolveBeam\Twinfield\CommandQuery\Command;
 use SolveBeam\Twinfield\CommandQuery\Nil;
 use SolveBeam\Twinfield\CommandQuery\Query;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
@@ -211,6 +212,6 @@ final readonly class CashBookResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Cash books belong to a company: use company() first.');
+            ?? throw new CompanyException('Cash books belong to a company: use company() first.');
     }
 }

@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\PayAndCollect;
 
 use InvalidArgumentException;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield refused a Pay & Collect operation with one or more error messages, e.g. because the run
@@ -17,7 +18,7 @@ use RuntimeException;
  *       echo $exception->operation, ': ', $exception->messages[0]->text, PHP_EOL;
  *   }
  */
-final class PayAndCollectException extends RuntimeException
+final class PayAndCollectException extends RuntimeException implements TwinfieldException
 {
     /**
      * @param string $operation The SOAP operation, e.g. `Authorize`.

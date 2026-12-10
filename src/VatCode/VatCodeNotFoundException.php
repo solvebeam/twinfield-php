@@ -7,11 +7,12 @@ namespace SolveBeam\Twinfield\VatCode;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The VAT code does not exist in the company.
  */
-final class VatCodeNotFoundException extends RuntimeException
+final class VatCodeNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $vatCode,

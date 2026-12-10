@@ -7,11 +7,12 @@ namespace SolveBeam\Twinfield\DimensionType;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The dimension type does not exist in the company.
  */
-final class DimensionTypeNotFoundException extends RuntimeException
+final class DimensionTypeNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $dimensionTypeCode,

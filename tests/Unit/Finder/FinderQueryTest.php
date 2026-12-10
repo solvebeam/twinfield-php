@@ -11,6 +11,7 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\FinderErrorCode;
 use SolveBeam\Twinfield\Finder\FinderException;
 use SolveBeam\Twinfield\Finder\FinderMessageType;
@@ -155,7 +156,7 @@ final class FinderQueryTest extends TestCase
 
     public function testCompanyReferenceNeedsACompany(): void
     {
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Finder search DIM needs a company');
 
         $this->twinfield(new ReplayClient())->finder(FinderType::Dimensions)->companyReference();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Rate;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -180,6 +181,6 @@ final readonly class RateResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Rates belong to a company: use company() first.');
+            ?? throw new CompanyException('Rates belong to a company: use company() first.');
     }
 }

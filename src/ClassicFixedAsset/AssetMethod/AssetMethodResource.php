@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\ClassicFixedAsset\AssetMethod;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -176,6 +177,6 @@ final readonly class AssetMethodResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Asset methods belong to a company: use company() first.');
+            ?? throw new CompanyException('Asset methods belong to a company: use company() first.');
     }
 }

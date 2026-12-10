@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\SalesInvoice;
 
 use InvalidArgumentException;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -208,6 +209,6 @@ final readonly class SalesInvoiceResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Sales invoices belong to a company: use company() first.');
+            ?? throw new CompanyException('Sales invoices belong to a company: use company() first.');
     }
 }

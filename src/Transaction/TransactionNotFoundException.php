@@ -7,6 +7,7 @@ namespace SolveBeam\Twinfield\Transaction;
 use DOMElement;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The transaction does not exist in the company, e.g. `BNK` 202699999.
@@ -14,7 +15,7 @@ use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
  * Also thrown when the day book does not exist, because the transaction then cannot exist, and
  * when the transaction was deleted: see deleted().
  */
-final class TransactionNotFoundException extends RuntimeException
+final class TransactionNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $dayBook,

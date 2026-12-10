@@ -7,11 +7,12 @@ namespace SolveBeam\Twinfield\Rate;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The rate does not exist in the company.
  */
-final class RateNotFoundException extends RuntimeException
+final class RateNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $rateCode,

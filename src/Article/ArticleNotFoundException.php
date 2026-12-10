@@ -7,11 +7,12 @@ namespace SolveBeam\Twinfield\Article;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The article does not exist in the company.
  */
-final class ArticleNotFoundException extends RuntimeException
+final class ArticleNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $articleCode,

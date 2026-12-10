@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Office;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -122,7 +123,7 @@ final readonly class OfficeResource
     public function current(): Office
     {
         $code = $this->twinfield->companyCode()
-            ?? throw new LogicException('The client has no company: use company(\'1000\') first, or get(\'1000\').');
+            ?? throw new CompanyException('The client has no company: use company(\'1000\') first, or get(\'1000\').');
 
         return $this->get($code);
     }

@@ -13,6 +13,7 @@ use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\PurchaseTransaction\PurchaseTransaction;
 use SolveBeam\Twinfield\PurchaseTransaction\PurchaseTransactionInput;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
@@ -449,7 +450,7 @@ final class PurchaseTransactionResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Purchase transactions belong to a company');
 
         $twinfield->purchaseTransactions()->get('INK', 202600012);

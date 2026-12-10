@@ -23,6 +23,7 @@ use SolveBeam\Twinfield\ClassicFixedAsset\AssetMethod\CalculationMethod;
 use SolveBeam\Twinfield\ClassicFixedAsset\AssetMethod\DepreciationStart;
 use SolveBeam\Twinfield\ClassicFixedAsset\AssetMethod\FreeTextField;
 use SolveBeam\Twinfield\ClassicFixedAsset\AssetMethod\FreeTextType;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
@@ -428,7 +429,7 @@ final class AssetMethodResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Asset methods belong to a company: use company() first.');
 
         $twinfield->classicAssetMethods()->get('MACHINE');

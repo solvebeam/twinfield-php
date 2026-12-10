@@ -355,6 +355,8 @@ Match `detailCode` with `ErrorCode` for the general codes of the classic service
 
 Authorization errors come as HTTP 401 or 403; without a SOAP fault in the response the SDK throws an `AccessDeniedException`. Too many requests give a `RateLimitExceededException`; `$twinfield->lastRateLimit()` returns the rate limit headers of the most recent response, to slow down before that. Wrap the HTTP client in a `RateLimitRetryClient` to wait for `Retry-After` and retry automatically. See the [rate limits guide](https://php.twinfield.solvebeam.com/guides/rate-limits/).
 
+Every exception the SDK throws itself implements `TwinfieldException`, so one `catch (TwinfieldException $exception)` catches them all. A request that needs a company on a client without one throws a `CompanyException` before sending. Invalid input throws the `InvalidArgumentException` of PHP.
+
 See the [error handling example](examples/getting-started/error-handling/) for all error codes.
 
 ## Backward compatibility

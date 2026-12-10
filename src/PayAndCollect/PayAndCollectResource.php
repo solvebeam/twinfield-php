@@ -7,6 +7,7 @@ namespace SolveBeam\Twinfield\PayAndCollect;
 use InvalidArgumentException;
 use LogicException;
 use SolveBeam\Twinfield\CommandQuery\ResultElement;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\PayAndCollect\Request\Authorize;
 use SolveBeam\Twinfield\PayAndCollect\Request\CreateFiles;
 use SolveBeam\Twinfield\PayAndCollect\Request\CreateRun2;
@@ -317,6 +318,6 @@ final readonly class PayAndCollectResource
     private function office(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Pay & Collect needs a company in the request header: use company() first.');
+            ?? throw new CompanyException('Pay & Collect needs a company in the request header: use company() first.');
     }
 }

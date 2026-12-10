@@ -10,6 +10,6 @@ use RuntimeException;
  * Twinfield answered with something this library does not expect,
  * e.g. a missing element or an empty required value.
  */
-final class UnexpectedResponseException extends RuntimeException
+final class UnexpectedResponseException extends RuntimeException implements TwinfieldException
 {
 }

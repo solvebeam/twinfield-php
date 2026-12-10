@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield answered HTTP 429 Too Many Requests: the rate limit or the concurrency limit is exceeded.
@@ -19,7 +20,7 @@ use RuntimeException;
  *
  * @see https://developers.twinfield.com/documentation/getting-started/fair-use-policy#rate-limits
  */
-final class RateLimitExceededException extends RuntimeException
+final class RateLimitExceededException extends RuntimeException implements TwinfieldException
 {
     /**
      * The `X-RateLimit-…` headers of the 429 response.

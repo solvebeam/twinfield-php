@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\VatCode;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -193,7 +194,7 @@ final readonly class VatCodeResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('VAT codes belong to a company: use company() first.');
+            ?? throw new CompanyException('VAT codes belong to a company: use company() first.');
     }
 
     /**

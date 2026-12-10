@@ -1025,7 +1025,7 @@ $company = $twinfield->company($office);           // also takes an OfficeSummar
 ```
 
 - `list()` and `search()` return `OfficeSummary` objects with `organisation`, `code`, `name`, `companyId` (the GUID of the company), `country`, `vatPeriod` and `startingQuarter`. Searches can match `inCode()`, `inName()` or `inCodeAndName()` (default). `withoutTaxGroup()` keeps only offices that are not in a fiscal unity, are no template and have no VAT declaration in progress.
-- `get()` returns an `Office`, `find()` returns null instead of throwing `OfficeNotFoundException` for an unknown code or an office the user has no access to. `current()` reads the office of the client and throws a `LogicException` when the client has no company.
+- `get()` returns an `Office`, `find()` returns null instead of throwing `OfficeNotFoundException` for an unknown code or an office the user has no access to. `current()` reads the office of the client and throws a `CompanyException` when the client has no company.
 - `get()` also works on a client without company: Twinfield only reads an office with a company in the request, so the SDK uses the office itself.
 
 ### Read model
@@ -1104,7 +1104,7 @@ $users->update($user->edit()->weekHours(32)->grantAccessTo('1002'));
 $users->delete('JSMITH', UserDeleteReason::NoLongerOperative, 'Left the company');
 ```
 
-- Users belong to the organisation, not to a company, but Twinfield refuses user requests without a company in the header (SOAP fault 359). Any company works; the SDK throws a `LogicException` before sending when the client has none.
+- Users belong to the organisation, not to a company, but Twinfield refuses user requests without a company in the header (SOAP fault 359). Any company works; the SDK throws a `CompanyException` before sending when the client has none.
 - `search()` gives `UserSummary` results with code and name. `withMutualCompanies()` (option `mutualoffices=1`) and `withoutAccessRules()` (option `accessrules=0`, only with access to user management) widen the search.
 - Not found is a `UserNotFoundException`, an existing code on `create()` a `UserAlreadyExistsException`. `create()`, `update()` and `save()` read the user back after saving.
 - A `User` has `role` (`UserRole` with code, name and level), `type`, `culture`, `invitationStatus`, `companies` (`CompanyAccess`), `account` (`UserAccount`: locked, last logon, single sign-on, password expiry, disabled period), `smsLogin`, `time`, `expenseDefaults`, `federation` and who changed it last. The password is never returned.

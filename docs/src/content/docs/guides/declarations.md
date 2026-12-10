@@ -9,7 +9,7 @@ Twinfield prepares the VAT returns (btw-aangifte), ICT returns (opgaaf ICP) and 
 |---|---|---|
 | [Declarations](https://developers.twinfield.com/documentation/api/miscellaneous/declarations/) | `$twinfield->declarations()` | All 14 queries, verified live (read-only). The 3 status commands are only tested offline |
 
-Every request needs a company in the request header, also the ones for the whole organisation: `Twinfield::create($accessTokenProvider)->company('1000')`. Without one, Twinfield answers with SOAP fault 359; the SDK throws a `LogicException` before sending.
+Every request needs a company in the request header, also the ones for the whole organisation: `Twinfield::create($accessTokenProvider)->company('1000')`. Without one, Twinfield answers with SOAP fault 359; the SDK throws a `CompanyException` before sending.
 
 ## At a glance
 

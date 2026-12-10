@@ -10,7 +10,7 @@ Hierarchies are what Twinfield calls reporting structures (rapportagestructuren)
 | [Hierarchy](https://developers.twinfield.com/documentation/api/miscellaneous/hierarchy/) | `$twinfield->hierarchies()` | Load and the Finder searches verified live (read-only). Save, Bind, Unbind, Hide and Delete are only tested offline |
 | [Finder](https://developers.twinfield.com/documentation/api/miscellaneous/finder/) `HIE`, `HND` | `search()`, `searchNodes()` | Verified live |
 
-Every request needs a company in the request header: `$twinfield->company('1000')->hierarchies()`. Without one, Twinfield answers with SOAP fault 359; the SDK throws a `LogicException` before sending.
+Every request needs a company in the request header: `$twinfield->company('1000')->hierarchies()`. Without one, Twinfield answers with SOAP fault 359; the SDK throws a `CompanyException` before sending.
 
 ## At a glance
 

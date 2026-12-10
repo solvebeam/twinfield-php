@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Soap;
 
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 use Throwable;
 
 /**
@@ -16,7 +17,7 @@ use Throwable;
  *
  * @see https://developers.twinfield.com/documentation/api/types/guidelines
  */
-final class AccessDeniedException extends RuntimeException
+final class AccessDeniedException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         string $message,

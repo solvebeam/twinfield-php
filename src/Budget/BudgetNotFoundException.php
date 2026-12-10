@@ -6,11 +6,12 @@ namespace SolveBeam\Twinfield\Budget;
 
 use RuntimeException;
 use SolveBeam\Twinfield\Soap\CommandQueryFaultException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * There is no budget with this code in the company.
  */
-final class BudgetNotFoundException extends RuntimeException
+final class BudgetNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $budgetCode,

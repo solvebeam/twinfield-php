@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Declaration;
 
 use InvalidArgumentException;
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * Twinfield refused a declarations request with one or more error messages.
@@ -18,7 +19,7 @@ use RuntimeException;
  *
  * An unknown document ID is not a message but a SOAP fault (ClassicServiceFaultException).
  */
-final class DeclarationException extends RuntimeException
+final class DeclarationException extends RuntimeException implements TwinfieldException
 {
     /**
      * @param list<DeclarationMessage> $messages The error messages; at least one.

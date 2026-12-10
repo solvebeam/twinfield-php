@@ -14,6 +14,7 @@ use Nyholm\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Office\NamedReference;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -450,7 +451,7 @@ final class VatCodeResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('VAT codes belong to a company: use company() first.');
 
         $twinfield->vatCodes()->get('VH');

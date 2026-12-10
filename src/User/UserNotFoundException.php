@@ -7,11 +7,12 @@ namespace SolveBeam\Twinfield\User;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The user does not exist in the organisation.
  */
-final class UserNotFoundException extends RuntimeException
+final class UserNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $userCode,

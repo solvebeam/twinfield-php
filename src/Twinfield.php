@@ -263,7 +263,7 @@ final readonly class Twinfield
     public function companyReference(): CompanyReference
     {
         if ($this->companyCode === null) {
-            throw new LogicException('The client has no company: use company() first.');
+            throw new CompanyException('The client has no company: use company() first.');
         }
 
         return new CompanyReference($this->organisation(), $this->companyCode);
@@ -280,7 +280,7 @@ final readonly class Twinfield
     public function companyId(): string
     {
         if ($this->companyCode === null) {
-            throw new LogicException('The client has no company: use company() first.');
+            throw new CompanyException('The client has no company: use company() first.');
         }
 
         $id = $this->companyIds->get($this->companyCode);
@@ -294,7 +294,7 @@ final readonly class Twinfield
             $this->companyIds->set($office->code, $office->companyId);
         }
 
-        return $this->companyIds->get($this->companyCode) ?? throw new LogicException(sprintf(
+        return $this->companyIds->get($this->companyCode) ?? throw new CompanyException(sprintf(
             'Company %s is not in the offices of the user, so its GUID is unknown.',
             $this->companyCode,
         ));
@@ -936,7 +936,7 @@ final readonly class Twinfield
     private function commandQueryCompany(): string
     {
         if ($this->companyCode === null) {
-            throw new LogicException('Command & Query web services need a company: use company() first.');
+            throw new CompanyException('Command & Query web services need a company: use company() first.');
         }
 
         return $this->companyCode;

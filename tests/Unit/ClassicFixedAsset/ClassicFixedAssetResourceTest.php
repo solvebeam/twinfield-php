@@ -12,6 +12,7 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Dimension\DimensionAlreadyExistsException;
 use SolveBeam\Twinfield\Dimension\DimensionNotFoundException;
@@ -262,7 +263,7 @@ final class ClassicFixedAssetResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Fixed assets belong to a company: use company() first.');
 
         $twinfield->classicFixedAssets()->get('60010');

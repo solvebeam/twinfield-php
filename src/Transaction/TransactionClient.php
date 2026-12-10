@@ -9,6 +9,7 @@ use DOMElement;
 use DOMNode;
 use InvalidArgumentException;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Organisation\Organisation;
 use SolveBeam\Twinfield\ProcessXml\MessageType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -269,7 +270,7 @@ final readonly class TransactionClient
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException(sprintf('%s belong to a company: use company() first.', $this->kind));
+            ?? throw new CompanyException(sprintf('%s belong to a company: use company() first.', $this->kind));
     }
 
     private static function contains(DOMElement $ancestor, DOMNode $node): bool

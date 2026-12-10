@@ -9,6 +9,7 @@ use DateTimeInterface;
 use Generator;
 use InvalidArgumentException;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\DimensionType\DimensionTypeCode;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -88,7 +89,7 @@ final readonly class MatchingResource
         }
 
         $office = $this->twinfield->companyCode()
-            ?? throw new LogicException('Matching needs a company in the request header: use company() first.');
+            ?? throw new CompanyException('Matching needs a company in the request header: use company() first.');
 
         $response = $this->twinfield->call(
             'matching',

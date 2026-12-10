@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Dimension;
 
 use Closure;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
@@ -119,7 +120,7 @@ final readonly class DimensionRequests
     public function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException(sprintf('%s belong to a company: use company() first.', $this->plural));
+            ?? throw new CompanyException(sprintf('%s belong to a company: use company() first.', $this->plural));
     }
 
     /**

@@ -11,6 +11,7 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Currency\CurrencyAlreadyExistsException;
 use SolveBeam\Twinfield\Currency\CurrencyInput;
 use SolveBeam\Twinfield\Currency\CurrencyNotFoundException;
@@ -308,7 +309,7 @@ final class CurrencyResourceTest extends TestCase
         $http = new ReplayClient();
         $twinfield = Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17);
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Currencies belong to a company: use company() first.');
 
         $twinfield->currencies()->save(CurrencyInput::create('USD', 'US dollar'));

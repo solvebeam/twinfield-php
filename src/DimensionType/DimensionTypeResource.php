@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\DimensionType;
 
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
@@ -133,7 +134,7 @@ final readonly class DimensionTypeResource
     private function company(): string
     {
         return $this->twinfield->companyCode()
-            ?? throw new LogicException('Dimension types belong to a company: use company() first.');
+            ?? throw new CompanyException('Dimension types belong to a company: use company() first.');
     }
 
     private static function code(DimensionTypeCode|string $code): string

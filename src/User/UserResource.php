@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\User;
 
 use InvalidArgumentException;
 use LogicException;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\DeleteResult;
 use SolveBeam\Twinfield\Finder\CodeNameSearch;
 use SolveBeam\Twinfield\Finder\FinderType;
@@ -228,7 +229,7 @@ final readonly class UserResource
     private function assertCompany(): void
     {
         if ($this->twinfield->companyCode() === null) {
-            throw new LogicException(
+            throw new CompanyException(
                 'Twinfield needs a company for user requests, although users belong to the organisation: '
                 . 'use company() first, any company works.',
             );

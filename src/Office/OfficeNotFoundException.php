@@ -7,12 +7,13 @@ namespace SolveBeam\Twinfield\Office;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 use Throwable;
 
 /**
  * The office does not exist, or the user has no access to it.
  */
-final class OfficeNotFoundException extends RuntimeException
+final class OfficeNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $officeCode,

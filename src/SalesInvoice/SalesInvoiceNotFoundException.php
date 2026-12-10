@@ -7,11 +7,12 @@ namespace SolveBeam\Twinfield\SalesInvoice;
 use RuntimeException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * The sales invoice does not exist in the company.
  */
-final class SalesInvoiceNotFoundException extends RuntimeException
+final class SalesInvoiceNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $invoiceType,

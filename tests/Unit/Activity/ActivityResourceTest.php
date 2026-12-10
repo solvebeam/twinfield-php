@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\Activity\ActivityInput;
 use SolveBeam\Twinfield\Activity\ActivitySummary;
+use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\Dimension\BillableSetting;
 use SolveBeam\Twinfield\Dimension\ChangeMode;
 use SolveBeam\Twinfield\Dimension\CodeSetting;
@@ -438,7 +439,7 @@ final class ActivityResourceTest extends TestCase
             $psr17,
         );
 
-        $this->expectException(LogicException::class);
+        $this->expectException(CompanyException::class);
         $this->expectExceptionMessage('Activities belong to a company: use company() first.');
 
         $twinfield->activities()->get('A001');

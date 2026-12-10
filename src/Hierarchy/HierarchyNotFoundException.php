@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Hierarchy;
 
 use RuntimeException;
+use SolveBeam\Twinfield\TwinfieldException;
 
 /**
  * There is no reporting structure with this code in the organisation (message code InvalidCode).
  */
-final class HierarchyNotFoundException extends RuntimeException
+final class HierarchyNotFoundException extends RuntimeException implements TwinfieldException
 {
     public function __construct(
         public readonly string $hierarchyCode,
