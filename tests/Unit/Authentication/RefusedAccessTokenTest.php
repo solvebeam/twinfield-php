@@ -129,7 +129,7 @@ final class RefusedAccessTokenTest extends TestCase
 
             public function clusterUrl(): string
             {
-                return 'https://example.test';
+                return 'https://example.twinfield.com';
             }
 
             public function userCode(): string

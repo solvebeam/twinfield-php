@@ -27,7 +27,7 @@ final class TransactionBlockedValueResourceTest extends TestCase
         $request = $http->lastRequest();
 
         self::assertSame(
-            'https://example.test/webservices/TransactionBlockedValueService.svc',
+            'https://example.twinfield.com/webservices/TransactionBlockedValueService.svc',
             (string) $request->getUri(),
         );
         self::assertSame(
@@ -135,7 +135,7 @@ final class TransactionBlockedValueResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $twinfield = Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             new ReplayClient(),
             $psr17,
             $psr17,
@@ -155,6 +155,6 @@ final class TransactionBlockedValueResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 }

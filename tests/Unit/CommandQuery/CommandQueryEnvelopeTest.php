@@ -126,7 +126,7 @@ final class CommandQueryEnvelopeTest extends TestCase
     public function testSetsSoapActionPerKind(): void
     {
         $factory = new Psr17SoapRequestFactory(new Psr17Factory(), new Psr17Factory());
-        $url = 'https://example.test/webservices/PeriodService.svc';
+        $url = 'https://example.twinfield.com/webservices/PeriodService.svc';
 
         $query = CommandQueryEnvelope::query('PeriodService', new Query('GetYears'), $this->authentication())
             ->toRequest($url, $factory);

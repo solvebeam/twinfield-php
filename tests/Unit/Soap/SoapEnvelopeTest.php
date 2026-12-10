@@ -75,7 +75,7 @@ final class SoapEnvelopeTest extends TestCase
         $envelope = new SoapEnvelope(new Search('DIM', '*', 0, 1, 10));
 
         $request = $envelope->toRequest(
-            'https://example.test/webservices/finder.asmx',
+            'https://example.twinfield.com/webservices/finder.asmx',
             new Psr17SoapRequestFactory($psr17, $psr17),
         );
 

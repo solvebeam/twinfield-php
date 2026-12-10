@@ -463,7 +463,7 @@ final class UserResourceTest extends TestCase
         $psr17 = new Psr17Factory();
 
         return Twinfield::create(
-            TestTokens::provider('https://example.test', $userCode ?? 'JDOE'),
+            TestTokens::provider('https://example.twinfield.com', $userCode ?? 'JDOE'),
             $http,
             $psr17,
             $psr17,

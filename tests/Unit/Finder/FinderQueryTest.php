@@ -46,7 +46,10 @@ final class FinderQueryTest extends TestCase
         self::assertSame('DEB', $xpath->evaluate('string(//tw:options/tw:ArrayOfString/tw:string[2])'));
         self::assertSame('1002', $xpath->evaluate('string(//tw:Header/tw:CompanyCode)'));
         self::assertSame('token-123', $xpath->evaluate('string(//tw:Header/tw:AccessToken)'));
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
 
         self::assertSame(2, $result->totalRows);
         self::assertSame(['Code', 'Naam'], $result->columns);
@@ -278,7 +281,7 @@ final class FinderQueryTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test/'), $http, $psr17, $psr17);
+        return Twinfield::create(TestTokens::provider('https://example.twinfield.com/'), $http, $psr17, $psr17);
     }
 
     private function xpath(RequestInterface $request): DOMXPath

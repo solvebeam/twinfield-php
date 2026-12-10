@@ -15,10 +15,10 @@ final class StaticAccessTokenProviderTest extends TestCase
     public function testReturnsWhatItWasGiven(): void
     {
         $organisation = new Organisation('0b6a5f6e-1111-2222-3333-444455556666', 'EXAMPLE');
-        $tokens = new StaticAccessTokenProvider('token', $organisation, 'JDOE', 'https://example.test/');
+        $tokens = new StaticAccessTokenProvider('token', $organisation, 'JDOE', 'https://example.twinfield.com/');
 
         self::assertSame('token', $tokens->accessToken());
-        self::assertSame('https://example.test', $tokens->clusterUrl());
+        self::assertSame('https://example.twinfield.com', $tokens->clusterUrl());
         self::assertSame('JDOE', $tokens->userCode());
         self::assertSame($organisation, $tokens->organisation());
     }

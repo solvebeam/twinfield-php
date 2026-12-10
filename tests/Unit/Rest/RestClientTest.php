@@ -38,7 +38,8 @@ final class RestClientTest extends TestCase
         self::assertTrue($response->json()->bool('ok'));
         self::assertSame('GET', $request->getMethod());
         self::assertSame(
-            'https://example.test/Api/organisations/' . TestTokens::ORGANISATION_ID . '/companies/' . self::COMPANY_ID
+            'https://example.twinfield.com/Api/organisations/' . TestTokens::ORGANISATION_ID
+            . '/companies/' . self::COMPANY_ID
             . '/sales/articles?searchPattern=bike%2A&asc=true&vats=a&vats=b&limit=10',
             (string) $request->getUri(),
         );

@@ -49,7 +49,10 @@ final class ArticleResourceTest extends TestCase
 
         $xpath = $this->soapXpath($http->lastRequest());
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertSame('ART', $xpath->evaluate('string(//tw:Search/tw:type)'));
         self::assertSame('*BIKE*', $xpath->evaluate('string(//tw:Search/tw:pattern)'));
         self::assertSame('1', $xpath->evaluate('string(//tw:Search/tw:field)'));
@@ -451,7 +454,7 @@ final class ArticleResourceTest extends TestCase
         $psr17 = new Psr17Factory();
 
         return Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             $http,
             $psr17,
             $psr17,

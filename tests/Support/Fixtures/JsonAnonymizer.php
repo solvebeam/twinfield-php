@@ -15,7 +15,7 @@ use stdClass;
  * - Property names and the structure stay the same.
  * - Numbers keep their digits format (`121.10` stays a number with two decimals); numbers up to 99
  *   are kept, like in XML.
- * - URLs keep their path, with `https://example.test` as host and the GUIDs in it replaced.
+ * - URLs keep their path, with `https://example.twinfield.com` as host and the GUIDs in it replaced.
  * - Values of the KEEP_KEYS properties are kept (enums, not data).
  */
 final readonly class JsonAnonymizer
@@ -166,7 +166,7 @@ final readonly class JsonAnonymizer
                 $matches[1] ?? '',
             );
 
-            return 'https://example.test' . $path;
+            return 'https://example.twinfield.com' . $path;
         }
 
         return $this->values->anonymizeValue($value);

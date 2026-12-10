@@ -16,6 +16,7 @@ use Psr\Http\Message\StreamFactoryInterface;
 use SolveBeam\Twinfield\Authentication\AccessTokenProvider;
 use SolveBeam\Twinfield\Authentication\AuthenticationHeader;
 use SolveBeam\Twinfield\Authentication\InvalidatableAccessTokenProvider;
+use SolveBeam\Twinfield\Authentication\UntrustedClusterUrlException;
 use SolveBeam\Twinfield\Activity\ActivityResource;
 use SolveBeam\Twinfield\Article\ArticleResource;
 use SolveBeam\Twinfield\BankBook\BankBookResource;
@@ -107,17 +108,27 @@ final readonly class Twinfield
         private CompanyIds $companyIds,
         private ?string $companyCode,
         private LastRateLimit $lastRateLimit,
+        /** @var Closure(string): bool */
+        private Closure $isTrustedClusterUrl,
     ) {
     }
 
     /**
      * Without HTTP objects, installed PSR-18/PSR-17 implementations are discovered automatically.
+     *
+     * The access token is only sent to a cluster URL with `https` on `twinfield.com` or a subdomain
+     * of it, so a provider or cache that hands out another URL cannot leak it. To go through a
+     * proxy, pass your own check, e.g.
+     * `isTrustedClusterUrl: fn (string $url): bool => parse_url($url, PHP_URL_HOST) === 'proxy.internal'`.
+     *
+     * @param (Closure(string): bool)|null $isTrustedClusterUrl Whether to send the access token to this cluster URL.
      */
     public static function create(
         AccessTokenProvider $accessTokenProvider,
         ?ClientInterface $httpClient = null,
         ?RequestFactoryInterface $requestFactory = null,
         ?StreamFactoryInterface $streamFactory = null,
+        ?Closure $isTrustedClusterUrl = null,
     ): self {
         $httpClient ??= Psr18ClientDiscovery::find();
         $requestFactory ??= Psr17FactoryDiscovery::findRequestFactory();
@@ -133,7 +144,15 @@ final readonly class Twinfield
         );
         $rest = new RestClient($httpClient, $requestFactory, $streamFactory, $lastRateLimit);
 
-        return new self($accessTokenProvider, $soap, $rest, new CompanyIds(), null, $lastRateLimit);
+        return new self(
+            $accessTokenProvider,
+            $soap,
+            $rest,
+            new CompanyIds(),
+            null,
+            $lastRateLimit,
+            $isTrustedClusterUrl ?? self::isTwinfieldUrl(...),
+        );
     }
 
     /**
@@ -211,6 +230,7 @@ final readonly class Twinfield
             $this->companyIds,
             $code,
             $this->lastRateLimit,
+            $this->isTrustedClusterUrl,
         );
     }
 
@@ -226,6 +246,7 @@ final readonly class Twinfield
             $this->companyIds,
             null,
             $this->lastRateLimit,
+            $this->isTrustedClusterUrl,
         );
     }
 
@@ -707,9 +728,7 @@ final readonly class Twinfield
      */
     public function endpoint(string $service, string $extension = 'asmx'): string
     {
-        $clusterUrl = rtrim($this->accessTokenProvider->clusterUrl(), '/');
-
-        return sprintf('%s/webservices/%s.%s', $clusterUrl, $service, $extension);
+        return sprintf('%s/webservices/%s.%s', $this->clusterUrl(), $service, $extension);
     }
 
     /**
@@ -759,7 +778,7 @@ final readonly class Twinfield
             throw new InvalidArgumentException(sprintf('Path %s has an unknown placeholder %s.', $path, $matches[0]));
         }
 
-        $url = rtrim($this->accessTokenProvider->clusterUrl(), '/') . '/Api' . $resolved;
+        $url = $this->clusterUrl() . '/Api' . $resolved;
         $queryString = self::queryString($query);
 
         if ($queryString !== '') {
@@ -886,6 +905,34 @@ final readonly class Twinfield
     /**
      * Command & Query web services always work on one company.
      */
+    /**
+     * The cluster URL of the access token, without trailing slash.
+     *
+     * @throws UntrustedClusterUrlException When the access token must not be sent there.
+     */
+    private function clusterUrl(): string
+    {
+        $clusterUrl = rtrim($this->accessTokenProvider->clusterUrl(), '/');
+
+        if (!($this->isTrustedClusterUrl)($clusterUrl)) {
+            throw new UntrustedClusterUrlException($clusterUrl);
+        }
+
+        return $clusterUrl;
+    }
+
+    /**
+     * `https` on `twinfield.com` or a subdomain of it.
+     */
+    private static function isTwinfieldUrl(string $url): bool
+    {
+        $parts = parse_url($url);
+        $host = strtolower($parts['host'] ?? '');
+
+        return ($parts['scheme'] ?? '') === 'https'
+            && ($host === 'twinfield.com' || str_ends_with($host, '.twinfield.com'));
+    }
+
     private function commandQueryCompany(): string
     {
         if ($this->companyCode === null) {

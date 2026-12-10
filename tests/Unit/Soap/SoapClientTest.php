@@ -27,12 +27,14 @@ use SolveBeam\Twinfield\UnexpectedResponseException;
  */
 final class SoapClientTest extends TestCase
 {
+    private const string FINDER = 'https://example.twinfield.com/webservices/finder.asmx';
+
     public function testMapsFinderSearchResponse(): void
     {
         $http = ReplayClient::fixture('finder-search-dim');
 
         $response = $this->client($http)
-            ->send('https://example.test/webservices/finder.asmx', new Search('DIM', '*', 0, 1, 10), $this->header())
+            ->send(self::FINDER, new Search('DIM', '*', 0, 1, 10), $this->header())
             ->mapTo(SearchResponse::class);
 
         self::assertInstanceOf(SearchResponse::class, $response);
@@ -51,7 +53,7 @@ final class SoapClientTest extends TestCase
         try {
             $this->client(ReplayClient::fixture('fault-soap11', 500))
                 ->send(
-                    'https://example.test/webservices/finder.asmx',
+                    self::FINDER,
                     new Search('DIM', '*', 0, 1, 10),
                     $this->header(),
                 );
@@ -68,7 +70,7 @@ final class SoapClientTest extends TestCase
         try {
             $this->client(ReplayClient::fixture('fault-guidelines-detail', 500))
                 ->send(
-                    'https://example.test/webservices/finder.asmx',
+                    self::FINDER,
                     new Search('DIM', '*', 0, 1, 10),
                     $this->header(),
                 );
@@ -90,7 +92,7 @@ final class SoapClientTest extends TestCase
         try {
             $this->client(ReplayClient::fixture('fault-guidelines-detail', 401))
                 ->send(
-                    'https://example.test/webservices/finder.asmx',
+                    self::FINDER,
                     new Search('DIM', '*', 0, 1, 10),
                     $this->header(),
                 );
@@ -106,7 +108,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $this->client($http)->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -128,7 +130,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $this->client($http)->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -145,7 +147,7 @@ final class SoapClientTest extends TestCase
         $this->expectExceptionMessage('Expected SOAP XML response, received HTTP 502 Bad Gateway.');
 
         $this->client(new ReplayClient(new Response(502, [], '<html>Bad Gateway</html>')))
-            ->send('https://example.test/webservices/finder.asmx', new Search('DIM', '*', 0, 1, 10), $this->header());
+            ->send(self::FINDER, new Search('DIM', '*', 0, 1, 10), $this->header());
     }
 
     public function testThrowsOnAnHttpErrorWithSoapBodyButWithoutFault(): void
@@ -154,7 +156,7 @@ final class SoapClientTest extends TestCase
         $this->expectExceptionMessage('Twinfield answered HTTP 500 Internal Server Error without SOAP fault.');
 
         $this->client(ReplayClient::fixture('finder-search-dim', 500))
-            ->send('https://example.test/webservices/finder.asmx', new Search('DIM', '*', 0, 1, 10), $this->header());
+            ->send(self::FINDER, new Search('DIM', '*', 0, 1, 10), $this->header());
     }
 
     public function testRefusesAMissingOrInvalidNumberInTheResponse(): void
@@ -171,7 +173,7 @@ final class SoapClientTest extends TestCase
             try {
                 $this->client(new ReplayClient(new Response(200, ['Content-Type' => 'text/xml'], $body)))
                     ->send(
-                        'https://example.test/webservices/finder.asmx',
+                        self::FINDER,
                         new Search('DIM', '*', 0, 1, 10),
                         $this->header(),
                     )
@@ -196,7 +198,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $this->client($http)->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -220,7 +222,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $this->client($http)->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -244,7 +246,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $this->client($http)->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -273,7 +275,7 @@ final class SoapClientTest extends TestCase
         ));
 
         $client->send(
-            'https://example.test/webservices/finder.asmx',
+            self::FINDER,
             new Search('DIM', '*', 0, 1, 10),
             $this->header(),
         );
@@ -291,7 +293,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $client->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -311,7 +313,7 @@ final class SoapClientTest extends TestCase
 
         try {
             $client->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );
@@ -330,14 +332,14 @@ final class SoapClientTest extends TestCase
         ));
 
         $client->send(
-            'https://example.test/webservices/finder.asmx',
+            self::FINDER,
             new Search('DIM', '*', 0, 1, 10),
             $this->header(),
         );
 
         try {
             $client->send(
-                'https://example.test/webservices/finder.asmx',
+                self::FINDER,
                 new Search('DIM', '*', 0, 1, 10),
                 $this->header(),
             );

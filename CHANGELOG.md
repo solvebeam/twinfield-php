@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The client only sends the access token to a cluster URL with `https` on `twinfield.com` or a subdomain of it, and throws an `UntrustedClusterUrlException` for another one, e.g. from a tampered token cache. Pass `isTrustedClusterUrl` to `Twinfield::create()` to allow a proxy.
 - `FinderMessage::$code` is `null` for an error code that Twinfield added after this version, instead of the search failing with an `UnexpectedResponseException` that hid the message. Its constructor also takes the code as a string.
 
 ### Removed

@@ -106,7 +106,7 @@ final class BudgetTotalsQueryTest extends TestCase
     private function query(string $code = '001', int $year = 2025): BudgetTotalsQuery
     {
         $psr17 = new Psr17Factory();
-        $tokens = TestTokens::provider('https://example.test');
+        $tokens = TestTokens::provider();
         $twinfield = Twinfield::create($tokens, new ReplayClient(), $psr17, $psr17);
 
         return $twinfield->company('1000')->budgets()->totals($code, $year);

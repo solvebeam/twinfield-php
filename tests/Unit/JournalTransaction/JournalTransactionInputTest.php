@@ -197,7 +197,7 @@ final class JournalTransactionInputTest extends TestCase
         $psr17 = new Psr17Factory();
 
         return Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             ReplayClient::fixture('vat-read'),
             $psr17,
             $psr17,

@@ -47,7 +47,7 @@ final class RateLimitRetryClientTest extends TestCase
         };
 
         $client = new RateLimitRetryClient($reading, sleep: $this->sleep());
-        $response = $client->sendRequest(new Request('POST', 'https://example.test/', [], '<request/>'));
+        $response = $client->sendRequest(new Request('POST', 'https://example.twinfield.com/', [], '<request/>'));
 
         self::assertSame(200, $response->getStatusCode());
         self::assertSame([2], $this->waits);
@@ -102,7 +102,7 @@ final class RateLimitRetryClientTest extends TestCase
 
         try {
             $soap->send(
-                'https://example.test/webservices/finder.asmx',
+                'https://example.twinfield.com/webservices/finder.asmx',
                 new Search('DIM', '*', 0, 1, 10),
                 new AuthenticationHeader('token', '1000'),
             );
@@ -181,7 +181,7 @@ final class RateLimitRetryClientTest extends TestCase
 
     private function request(): Request
     {
-        return new Request('POST', 'https://example.test/webservices/finder.asmx', [], '<request/>');
+        return new Request('POST', 'https://example.twinfield.com/webservices/finder.asmx', [], '<request/>');
     }
 
     private function rateLimited(int $retryAfter): ResponseInterface

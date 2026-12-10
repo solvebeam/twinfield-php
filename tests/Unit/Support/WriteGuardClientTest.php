@@ -234,7 +234,7 @@ final class WriteGuardClientTest extends TestCase
             new AuthenticationHeader('x', '1002'),
         );
         $request = $envelope->toRequest(
-            'https://example.test/webservices/PeriodService.svc',
+            'https://example.twinfield.com/webservices/PeriodService.svc',
             new Psr17SoapRequestFactory(new Psr17Factory(), new Psr17Factory()),
         );
 
@@ -318,7 +318,7 @@ final class WriteGuardClientTest extends TestCase
         $this->expectExceptionMessage('no company GUID found in the path');
 
         $this->guard(allowWrites: '1002')->sendRequest(
-            new Request('POST', 'https://example.test/Api/organisations/' . self::ORGANISATION . '/x'),
+            new Request('POST', 'https://example.twinfield.com/Api/organisations/' . self::ORGANISATION . '/x'),
         );
     }
 
@@ -356,14 +356,14 @@ final class WriteGuardClientTest extends TestCase
     {
         return new Request(
             $method,
-            'https://example.test/Api/organisations/' . self::ORGANISATION
+            'https://example.twinfield.com/Api/organisations/' . self::ORGANISATION
                 . '/companies/' . $companyId . '/sales/articles',
         );
     }
 
     private function request(string $action, string $body): Request
     {
-        return new Request('POST', 'https://example.test/webservices/processxml.asmx', [
+        return new Request('POST', 'https://example.twinfield.com/webservices/processxml.asmx', [
             'SOAPAction' => 'http://www.twinfield.com/' . $action,
         ], $body);
     }

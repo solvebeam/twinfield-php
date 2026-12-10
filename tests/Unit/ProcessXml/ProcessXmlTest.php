@@ -41,7 +41,7 @@ final class ProcessXmlTest extends TestCase
         $request = $http->lastRequest();
         $xpath = $this->requestXpath((string) $request->getBody());
 
-        self::assertSame('https://example.test/webservices/processxml.asmx', (string) $request->getUri());
+        self::assertSame('https://example.twinfield.com/webservices/processxml.asmx', (string) $request->getUri());
         self::assertSame('http://www.twinfield.com/ProcessXmlString', $request->getHeaderLine('SOAPAction'));
         self::assertSame('token-123', $xpath->evaluate('string(//tw:Header/tw:AccessToken)'));
         self::assertSame(0.0, $xpath->evaluate('count(//tw:Header/tw:CompanyCode)'));
@@ -189,7 +189,7 @@ final class ProcessXmlTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        $tokens = TestTokens::provider('https://example.test');
+        $tokens = TestTokens::provider();
 
         return Twinfield::create($tokens, $http, $psr17, $psr17);
     }

@@ -343,7 +343,7 @@ final class DimensionGroupResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $http = new ReplayClient();
-        $twinfield = Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17);
+        $twinfield = Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17);
 
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Dimension groups belong to a company: use company() first.');
@@ -355,7 +355,7 @@ final class DimensionGroupResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 
     private function soapXpath(RequestInterface $request): DOMXPath

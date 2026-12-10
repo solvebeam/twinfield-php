@@ -39,7 +39,10 @@ final class CashBookResourceTest extends TestCase
 
         $body = $this->body($http->lastRequest());
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertStringContainsString('<type>BNK</type>', $body);
         self::assertStringContainsString('<field>2</field>', $body);
         self::assertStringContainsString('<string>banktype</string><string>1</string>', $body);
@@ -61,7 +64,7 @@ final class CashBookResourceTest extends TestCase
 
         $request = $http->lastRequest();
 
-        self::assertSame('https://example.test/webservices/CashBookService.svc', (string) $request->getUri());
+        self::assertSame('https://example.twinfield.com/webservices/CashBookService.svc', (string) $request->getUri());
         self::assertSame('"http://www.twinfield.com/CashBookService/Query"', $request->getHeaderLine('SOAPAction'));
         self::assertStringContainsString('xmlns:a="' . self::DATA_NS . '"', $this->body($request));
         self::assertStringContainsString('i:type="a:GetCashBook"><a:Code>KAS</a:Code></Query>', $this->body($request));
@@ -255,7 +258,7 @@ final class CashBookResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $twinfield = Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             new ReplayClient(),
             $psr17,
             $psr17,
@@ -275,6 +278,6 @@ final class CashBookResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 }

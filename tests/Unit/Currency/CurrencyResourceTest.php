@@ -38,7 +38,10 @@ final class CurrencyResourceTest extends TestCase
 
         $xpath = $this->soapXpath($http->lastRequest());
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertSame('CUR', $xpath->evaluate('string(//tw:Search/tw:type)'));
         self::assertSame('U*', $xpath->evaluate('string(//tw:Search/tw:pattern)'));
         self::assertSame('2', $xpath->evaluate('string(//tw:Search/tw:field)'));
@@ -303,7 +306,7 @@ final class CurrencyResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $http = new ReplayClient();
-        $twinfield = Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17);
+        $twinfield = Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17);
 
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Currencies belong to a company: use company() first.');
@@ -315,7 +318,7 @@ final class CurrencyResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 
     private function soapXpath(RequestInterface $request): DOMXPath

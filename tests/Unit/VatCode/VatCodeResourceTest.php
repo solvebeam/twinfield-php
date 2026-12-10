@@ -52,7 +52,10 @@ final class VatCodeResourceTest extends TestCase
 
         $xpath = $this->soapXpath($http->lastRequest());
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertSame('VAT', $xpath->evaluate('string(//tw:Search/tw:type)'));
         self::assertSame('V*', $xpath->evaluate('string(//tw:Search/tw:pattern)'));
         self::assertSame('1', $xpath->evaluate('string(//tw:Search/tw:field)'));
@@ -441,7 +444,7 @@ final class VatCodeResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $twinfield = Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             new ReplayClient(),
             $psr17,
             $psr17,
@@ -458,7 +461,7 @@ final class VatCodeResourceTest extends TestCase
         $psr17 = new Psr17Factory();
 
         return Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             $http,
             $psr17,
             $psr17,

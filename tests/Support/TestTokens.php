@@ -23,11 +23,11 @@ final class TestTokens
     public const string COMPANY_ID = 'f47ac10b-58cc-4372-a567-0e02b2c3d479';
 
     /** Start of the REST API paths of company `1000`. */
-    public const string REST_COMPANY_URL = 'https://example.test/Api/organisations/' . self::ORGANISATION_ID
+    public const string REST_COMPANY_URL = 'https://example.twinfield.com/Api/organisations/' . self::ORGANISATION_ID
         . '/companies/' . self::COMPANY_ID;
 
     public static function provider(
-        string $clusterUrl = 'https://example.test',
+        string $clusterUrl = 'https://example.twinfield.com',
         string $userCode = 'JDOE',
     ): StaticAccessTokenProvider {
         return new StaticAccessTokenProvider('token-123', self::organisation(), $userCode, $clusterUrl);

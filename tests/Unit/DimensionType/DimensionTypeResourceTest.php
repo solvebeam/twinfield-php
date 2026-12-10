@@ -35,7 +35,10 @@ final class DimensionTypeResourceTest extends TestCase
 
         $xpath = $this->soapXpath($http->lastRequest());
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertSame('DMT', $xpath->evaluate('string(//tw:Search/tw:type)'));
         self::assertSame('*', $xpath->evaluate('string(//tw:Search/tw:pattern)'));
         self::assertSame('2', $xpath->evaluate('string(//tw:Search/tw:field)'));
@@ -188,7 +191,7 @@ final class DimensionTypeResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $twinfield = Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             new ReplayClient(),
             $psr17,
             $psr17,
@@ -204,7 +207,7 @@ final class DimensionTypeResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 
     private function soapXpath(RequestInterface $request): DOMXPath

@@ -333,7 +333,10 @@ final class SalesInvoiceResourceTest extends TestCase
 
         $page = $this->twinfield($http)->salesInvoices()->invoiceTypes()->get();
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertStringContainsString('<type>INV</type>', (string) $http->lastRequest()->getBody());
         self::assertSame(['FACTUUR', 'UREN'], array_map(static fn ($type): string => $type->code, $page->items));
         self::assertSame('Uren factuur', $page->items[1]->name);
@@ -344,7 +347,7 @@ final class SalesInvoiceResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
         $twinfield = Twinfield::create(
-            TestTokens::provider('https://example.test'),
+            TestTokens::provider(),
             new ReplayClient(),
             $psr17,
             $psr17,
@@ -359,7 +362,7 @@ final class SalesInvoiceResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 
     private function fixture(string $name): string

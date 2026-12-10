@@ -38,7 +38,7 @@ final class JsonAnonymizerTest extends TestCase
         self::assertStringContainsString('"translations": {}', $output, 'An empty object stays an object.');
         self::assertNull($result['none']);
         self::assertSame(
-            'https://example.test/Api/companies/' . $result['id'] . '/x',
+            'https://example.twinfield.com/Api/companies/' . $result['id'] . '/x',
             $result['_links']['self']['href'],
         );
     }

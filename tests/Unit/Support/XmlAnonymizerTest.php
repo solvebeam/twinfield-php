@@ -139,7 +139,7 @@ final class XmlAnonymizerTest extends TestCase
 
         self::assertStringNotContainsString('abc123', $xml);
         self::assertStringNotContainsString('<CompanyCode>10<', $xml);
-        self::assertStringContainsString('https://example.test', $xml);
+        self::assertStringContainsString('https://example.twinfield.com', $xml);
     }
 
     public function testAnonymizesEmbeddedXmlAndAttributes(): void

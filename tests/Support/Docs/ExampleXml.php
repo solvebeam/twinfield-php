@@ -128,7 +128,7 @@ final class ExampleXml
     {
         $http = new ReplayClient(...array_map(ReplayClient::response(...), $call->fixtures));
         $psr17 = new Psr17Factory();
-        $twinfield = Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)
+        $twinfield = Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)
             ->company('1000');
 
         self::run($call->code, $twinfield);

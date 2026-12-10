@@ -209,7 +209,7 @@ final class OfficeResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        $accessTokenProvider = TestTokens::provider('https://example.test');
+        $accessTokenProvider = TestTokens::provider();
 
         return Twinfield::create($accessTokenProvider, $http, $psr17, $psr17);
     }

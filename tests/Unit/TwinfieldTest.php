@@ -9,7 +9,9 @@ use LogicException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
+use SolveBeam\Twinfield\Authentication\UntrustedClusterUrlException;
 use SolveBeam\Twinfield\Finder\Search;
+use PHPUnit\Framework\Attributes\DataProvider;
 use SolveBeam\Twinfield\Office\OfficeSummary;
 use SolveBeam\Twinfield\Organisation\CompanyReference;
 use SolveBeam\Twinfield\Organisation\Organisation;
@@ -23,6 +25,53 @@ use SolveBeam\Twinfield\Twinfield;
 
 final class TwinfieldTest extends TestCase
 {
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function untrustedClusterUrls(): iterable
+    {
+        yield 'other host' => ['https://evil.example'];
+        yield 'http' => ['http://api.accounting.twinfield.com'];
+        yield 'twinfield.com as subdomain' => ['https://twinfield.com.evil.example'];
+        yield 'not a URL' => ['not a url'];
+    }
+
+    #[DataProvider('untrustedClusterUrls')]
+    public function testDoesNotSendTheAccessTokenToAnUntrustedClusterUrl(string $clusterUrl): void
+    {
+        $http = new ReplayClient();
+        $psr17 = new Psr17Factory();
+        $twinfield = Twinfield::create(TestTokens::provider($clusterUrl), $http, $psr17, $psr17);
+
+        try {
+            $twinfield->offices()->list();
+            self::fail('Expected an UntrustedClusterUrlException.');
+        } catch (UntrustedClusterUrlException $exception) {
+            self::assertSame($clusterUrl, $exception->clusterUrl);
+            self::assertSame([], $http->requests);
+        }
+    }
+
+    public function testSendsTheAccessTokenToAClusterUrlThatIsTrustedClusterUrlAllows(): void
+    {
+        $http = new ReplayClient(ReplayClient::response('processxml-list-offices'));
+        $psr17 = new Psr17Factory();
+        $twinfield = Twinfield::create(
+            TestTokens::provider('http://proxy.internal:8080/'),
+            $http,
+            $psr17,
+            $psr17,
+            isTrustedClusterUrl: static fn (string $url): bool => parse_url($url, PHP_URL_HOST) === 'proxy.internal',
+        );
+
+        $twinfield->company('1000')->processXml('<list><type>offices</type></list>');
+
+        self::assertSame(
+            'http://proxy.internal:8080/webservices/processxml.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
+    }
+
     public function testCompanyReturnsNewClient(): void
     {
         $twinfield = $this->twinfield();
@@ -196,7 +245,7 @@ final class TwinfieldTest extends TestCase
         return Twinfield::create(TestTokens::provider(), new ReplayClient(...$responses), $psr17, $psr17);
     }
 
-    private function twinfield(string $clusterUrl = 'https://example.test'): Twinfield
+    private function twinfield(string $clusterUrl = 'https://example.twinfield.com'): Twinfield
     {
         $psr17 = new Psr17Factory();
 

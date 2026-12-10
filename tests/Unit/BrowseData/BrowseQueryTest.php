@@ -192,7 +192,7 @@ final class BrowseQueryTest extends TestCase
     public function testNeedsACompany(): void
     {
         $psr17 = new Psr17Factory();
-        $provider = TestTokens::provider('https://example.test');
+        $provider = TestTokens::provider();
         $twinfield = Twinfield::create($provider, new ReplayClient(), $psr17, $psr17);
 
         $this->expectException(LogicException::class);
@@ -211,7 +211,10 @@ final class BrowseQueryTest extends TestCase
         $result = $query->get();
 
         self::assertSame($query->toXml(), $this->xmlRequest($http->lastRequest()));
-        self::assertSame('https://example.test/webservices/processxml.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/processxml.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertCount(3, $result);
         self::assertSame(self::COLUMNS, array_map(static fn ($column) => $column->field, $result->columns));
         self::assertSame(BrowseValueType::Value, $result->columns[4]->type);
@@ -377,7 +380,7 @@ final class BrowseQueryTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        return Twinfield::create(TestTokens::provider('https://example.test'), $http, $psr17, $psr17)->company('1000');
+        return Twinfield::create(TestTokens::provider(), $http, $psr17, $psr17)->company('1000');
     }
 
     private function xmlRequest(RequestInterface $request): string

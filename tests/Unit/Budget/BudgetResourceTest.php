@@ -35,7 +35,10 @@ final class BudgetResourceTest extends TestCase
 
         $body = $this->body($http->lastRequest());
 
-        self::assertSame('https://example.test/webservices/finder.asmx', (string) $http->lastRequest()->getUri());
+        self::assertSame(
+            'https://example.twinfield.com/webservices/finder.asmx',
+            (string) $http->lastRequest()->getUri(),
+        );
         self::assertStringContainsString('<type>BDS</type>', $body);
         self::assertStringContainsString('<pattern>0*</pattern>', $body);
     }
@@ -48,7 +51,7 @@ final class BudgetResourceTest extends TestCase
 
         $request = $http->lastRequest();
 
-        self::assertSame('https://example.test/webservices/BudgetService.svc', (string) $request->getUri());
+        self::assertSame('https://example.twinfield.com/webservices/BudgetService.svc', (string) $request->getUri());
         self::assertSame('"http://www.twinfield.com/BudgetService/Query"', $request->getHeaderLine('SOAPAction'));
         self::assertStringContainsString(
             'i:type="a:GetBudgetByProfitAndLoss">'
@@ -219,7 +222,7 @@ final class BudgetResourceTest extends TestCase
     {
         $psr17 = new Psr17Factory();
 
-        $tokens = TestTokens::provider('https://example.test');
+        $tokens = TestTokens::provider();
 
         return Twinfield::create($tokens, $http, $psr17, $psr17)->company('1000');
     }
