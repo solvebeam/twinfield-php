@@ -72,7 +72,7 @@ final readonly class RateLimit
      */
     private static function intHeader(ResponseInterface $response, string $name): ?int
     {
-        $value = $response->getHeaderLine($name);
+        $value = trim($response->getHeaderLine($name));
 
         return ctype_digit($value) ? (int) $value : null;
     }

@@ -14,7 +14,8 @@ use SolveBeam\Twinfield\Soap\RateLimitExceededException;
 /**
  * PSR-18 client that waits and sends a request again when Twinfield answers HTTP 429 Too Many
  * Requests, with the exponential backoff Twinfield recommends: the first wait is `Retry-After`
- * and every next wait is doubled. Wrap your own HTTP client in it:
+ * (seconds or an HTTP date) and every next wait is doubled, plus up to 10% at random. Wrap your own
+ * HTTP client in it:
  *
  *   $twinfield = Twinfield::create(
  *       $accessTokenProvider,
@@ -34,18 +35,24 @@ final readonly class RateLimitRetryClient implements ClientInterface
     /** @var Closure(int): void */
     private Closure $sleep;
 
+    /** @var Closure(int): int */
+    private Closure $random;
+
     /**
      * @param int                       $maxAttempts    How often a request is sent at most, the first time
      *                                                  included.
      * @param int                       $maxWaitSeconds How long one request waits at most, all its waits
      *                                                  together. A wait that no longer fits is not started.
      * @param (Closure(int): void)|null $sleep          Waits the given number of seconds; `sleep()` by default.
+     * @param (Closure(int): int)|null  $random         A whole number from 0 to the given maximum, for the
+     *                                                  jitter; `random_int()` by default.
      */
     public function __construct(
         private ClientInterface $httpClient,
         private int $maxAttempts = 5,
         private int $maxWaitSeconds = 120,
         ?Closure $sleep = null,
+        ?Closure $random = null,
     ) {
         if ($maxAttempts < 1) {
             throw new InvalidArgumentException(
@@ -62,6 +69,7 @@ final readonly class RateLimitRetryClient implements ClientInterface
         $this->sleep = $sleep ?? static function (int $seconds): void {
             sleep($seconds);
         };
+        $this->random = $random ?? static fn (int $max): int => random_int(0, $max);
     }
 
     public function sendRequest(RequestInterface $request): ResponseInterface
@@ -79,14 +87,18 @@ final readonly class RateLimitRetryClient implements ClientInterface
             // Start at Retry-After and double the wait on every next attempt.
             // A 429 for the concurrency limit has no Retry-After: start at 1 second.
             $retryAfter = RateLimitExceededException::fromHttpResponse($response)->retryAfterSeconds ?? 1;
-            $seconds = $retryAfter * $factor;
+            $backoff = $retryAfter * $factor;
 
             $body = $request->getBody();
 
             // A body that cannot be rewound cannot be sent a second time.
-            if ($waited + $seconds > $this->maxWaitSeconds || !$body->isSeekable()) {
+            if ($waited + $backoff > $this->maxWaitSeconds || !$body->isSeekable()) {
                 return $response;
             }
+
+            // Up to 10% more, in whole seconds and within the maximum wait, so clients that hit the
+            // limit together do not all come back at the same moment.
+            $seconds = min($backoff + ($this->random)(intdiv($backoff, 10)), $this->maxWaitSeconds - $waited);
 
             ($this->sleep)($seconds);
 

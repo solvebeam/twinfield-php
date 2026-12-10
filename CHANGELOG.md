@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AccessDeniedException` has the properties `status` and `wwwAuthenticate`, also for REST requests, like `AccessDeniedError` in twinfield-js.
 - `FinderMessage::$codeName`: the code as Twinfield sent it.
 - `RefreshTokenAccessTokenProvider` takes an `onRefreshToken` closure, called with the new refresh token when Twinfield rotates it, like `onRefreshToken` in twinfield-js.
+- `RateLimitRetryClient` adds up to 10% jitter to its wait, so clients that hit the rate limit at the same time do not retry at the same time. Pass `random` to make the wait predictable in tests.
 
 ### Changed
 
@@ -36,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A ProcessXml request of more than 10 MB is parsed with `LIBXML_PARSEHUGE`, like the responses.
 - The `LogicException` for a SOAP class without `#[SoapName]` names the attribute, not its full class name.
 - The REST API readers refuse a date that does not exist, such as `2026-02-31`, with an `UnexpectedResponseException`. `DateTimeImmutable` turned it into 3 March.
+- `Retry-After` given as an HTTP date, such as `Wed, 10 Dec 2026 12:00:00 GMT`, is read as the seconds until then, and header values with whitespace around them are read too. Before, both were ignored and the default wait was used.
 
 ## [0.2.0] - 2026-11-12
 

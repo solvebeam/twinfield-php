@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\Soap;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
@@ -57,13 +59,26 @@ final class RateLimitExceededException extends RuntimeException
     }
 
     /**
+     * Seconds, or an HTTP date (RFC 9110) such as `Wed, 10 Dec 2026 12:00:30 GMT`: 0 when it has
+     * passed. Twinfield documents seconds; anything else is null.
+     */
+    private static function retryAfterSeconds(string $retryAfter): ?int
+    {
+        if (ctype_digit($retryAfter)) {
+            return (int) $retryAfter;
+        }
+
+        $date = DateTimeImmutable::createFromFormat('!D, d M Y H:i:s \G\M\T', $retryAfter, new DateTimeZone('UTC'));
+
+        return $date === false ? null : max(0, $date->getTimestamp() - time());
+    }
+
+    /**
      * @internal
      */
     public static function fromHttpResponse(ResponseInterface $response): self
     {
-        // Retry-After may also be an HTTP date (RFC 9110); Twinfield documents seconds, anything else is null.
-        $retryAfter = $response->getHeaderLine('Retry-After');
-        $seconds = ctype_digit($retryAfter) ? (int) $retryAfter : null;
+        $seconds = self::retryAfterSeconds(trim($response->getHeaderLine('Retry-After')));
         $rateLimit = RateLimit::fromResponse($response);
         $concurrency = stripos((string) $response->getBody(), 'Concurrency limit exceeded') !== false;
 

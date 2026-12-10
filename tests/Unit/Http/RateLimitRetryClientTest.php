@@ -46,7 +46,7 @@ final class RateLimitRetryClientTest extends TestCase
             }
         };
 
-        $client = new RateLimitRetryClient($reading, sleep: $this->sleep());
+        $client = new RateLimitRetryClient($reading, sleep: $this->sleep(), random: static fn (): int => 0);
         $response = $client->sendRequest(new Request('POST', 'https://example.twinfield.com/', [], '<request/>'));
 
         self::assertSame(200, $response->getStatusCode());
@@ -126,6 +126,28 @@ final class RateLimitRetryClientTest extends TestCase
         self::assertCount(2, $http->requests);
     }
 
+    public function testAddsUpToTenPercentJitterWithinTheMaximumWait(): void
+    {
+        // 20 + 2, then 40 + 4 cut to the 43 seconds that are left of 65.
+        $http = new ReplayClient($this->rateLimited(20), $this->rateLimited(20), new Response(200));
+
+        $this->client($http, maxWaitSeconds: 65, jitter: 99)->sendRequest($this->request());
+
+        self::assertSame([22, 43], $this->waits);
+    }
+
+    public function testReadsRetryAfterAsAnHttpDate(): void
+    {
+        $date = gmdate('D, d M Y H:i:s \G\M\T', time() + 3);
+        $http = new ReplayClient(new Response(429, ['Retry-After' => $date]), new Response(200));
+
+        $this->client($http)->sendRequest($this->request());
+
+        self::assertCount(1, $this->waits);
+        self::assertGreaterThanOrEqual(2, $this->waits[0]);
+        self::assertLessThanOrEqual(3, $this->waits[0]);
+    }
+
     public function testDoesNotRetryWithAMaximumWaitOfZero(): void
     {
         $http = new ReplayClient($this->rateLimited(1), new Response(200));
@@ -164,9 +186,19 @@ final class RateLimitRetryClientTest extends TestCase
         new RateLimitRetryClient(new ReplayClient(), maxWaitSeconds: -1);
     }
 
-    private function client(ReplayClient $http, int $maxAttempts = 5, int $maxWaitSeconds = 120): RateLimitRetryClient
-    {
-        return new RateLimitRetryClient($http, $maxAttempts, $maxWaitSeconds, $this->sleep());
+    private function client(
+        ReplayClient $http,
+        int $maxAttempts = 5,
+        int $maxWaitSeconds = 120,
+        int $jitter = 0,
+    ): RateLimitRetryClient {
+        return new RateLimitRetryClient(
+            $http,
+            $maxAttempts,
+            $maxWaitSeconds,
+            $this->sleep(),
+            static fn (int $max): int => min($jitter, $max),
+        );
     }
 
     /**
