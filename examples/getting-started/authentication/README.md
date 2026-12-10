@@ -33,6 +33,14 @@ $twinfield = Twinfield::create($tokens)->company('1000');
 $twinfield = Twinfield::create($tokens, $httpClient, $requestFactory, $streamFactory);
 ```
 
+Set timeouts on that HTTP client: the SDK leaves them to it. Without one, a request that hangs waits as long as PHP lets it. A large ProcessXml request can take minutes, so allow for that, e.g. with Guzzle:
+
+```php
+$httpClient = new \GuzzleHttp\Client(['connect_timeout' => 10, 'timeout' => 300]);
+```
+
+The OAuth provider of `solvebeam/oauth2-twinfield` takes its own HTTP client for the login server, e.g. `new TwinfieldProvider([...], ['httpClient' => new \GuzzleHttp\Client(['timeout' => 30])])`.
+
 ## Getting the refresh token
 
 A user logs in once with the authorization code flow, and you store the refresh token you get back. See [Login](../login/) for a complete example.
