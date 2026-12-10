@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `RefreshTokenAccessTokenProvider` takes an `onRefreshToken` closure, called with the new refresh token when Twinfield rotates it, like `onRefreshToken` in twinfield-js.
+
 ### Fixed
 
 - `Twinfield::companyId()` lists the offices without company, so an unknown company code gives the `LogicException` "not in the offices of the user" instead of a `ClassicServiceFaultException` with code 359.
+- `RefreshTokenAccessTokenProvider` caches a refreshed access token under the old and the new refresh token. It cached it under the old one only, so after Twinfield rotated the refresh token, the next request with the new one never found the cached access token.
 
 ## [0.2.0] - 2026-11-12
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SolveBeam\Twinfield\Authentication;
 
+use Closure;
 use DateTimeImmutable;
 use Psr\Cache\CacheItemPoolInterface;
 use SolveBeam\Twinfield\OAuth2\Provider\AbstractTwinfieldProvider;
@@ -25,8 +26,15 @@ use SolveBeam\Twinfield\Organisation\Organisation;
  * The provider is the `Twinfield` provider of `solvebeam/oauth2-twinfield`, or another provider of
  * Twinfield access tokens that extends `AbstractTwinfieldProvider`.
  *
- * Twinfield may return a new refresh token on refresh; read it with
- * refreshToken() and store it if you persist refresh tokens yourself.
+ * Twinfield may return a new refresh token on refresh. Store it if you persist refresh tokens
+ * yourself: pass `onRefreshToken`, which is called with the new token before the access token is
+ * used, or read it with refreshToken().
+ *
+ *   $tokens = new RefreshTokenAccessTokenProvider(
+ *       $provider,
+ *       refreshToken: $storedRefreshToken,
+ *       onRefreshToken: static fn (string $token) => $store->save($token),
+ *   );
  */
 final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
 {
@@ -36,10 +44,14 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
     /** @var array{token: string, expires: int, clusterUrl: string, userCode: string, organisationId: string, organisationCode: string}|null */
     private ?array $current = null;
 
+    /**
+     * @param (Closure(string): void)|null $onRefreshToken Called with the new refresh token when Twinfield rotates it.
+     */
     public function __construct(
         private readonly AbstractTwinfieldProvider $provider,
         private string $refreshToken,
         private readonly ?CacheItemPoolInterface $cache = null,
+        private readonly ?Closure $onRefreshToken = null,
     ) {
     }
 
@@ -86,7 +98,8 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
             return $this->current;
         }
 
-        $cached = $this->cache?->getItem($this->cacheKey());
+        $usedRefreshToken = $this->refreshToken;
+        $cached = $this->cache?->getItem($this->cacheKey($usedRefreshToken));
         $value = $cached?->get();
 
         if ($cached !== null && $cached->isHit() && is_array($value) && $this->isValid($value)) {
@@ -94,10 +107,10 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
             return $this->current = $value;
         }
 
-        $token = $this->provider->getAccessToken('refresh_token', ['refresh_token' => $this->refreshToken]);
+        $token = $this->provider->getAccessToken('refresh_token', ['refresh_token' => $usedRefreshToken]);
         $validation = $this->provider->getAccessTokenValidation($token);
 
-        $this->current = [
+        $current = [
             'token' => $token->getToken(),
             'expires' => $token->getExpires() ?? $validation->exp,
             'clusterUrl' => rtrim($validation->clusterUrl, '/'),
@@ -106,15 +119,27 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
             'organisationCode' => $validation->organisationCode,
         ];
 
-        if ($cached !== null) {
-            $cached->set($this->current);
-            $cached->expiresAt(new DateTimeImmutable('@' . $this->current['expires']));
-            $this->cache->save($cached);
+        $newRefreshToken = $token->getRefreshToken();
+
+        if ($newRefreshToken !== null && $newRefreshToken !== '' && $newRefreshToken !== $usedRefreshToken) {
+            $this->refreshToken = $newRefreshToken;
+
+            if ($this->onRefreshToken !== null) {
+                ($this->onRefreshToken)($newRefreshToken);
+            }
         }
 
-        $this->refreshToken = $token->getRefreshToken() ?? $this->refreshToken;
+        if ($this->cache !== null) {
+            // Under the old and the new refresh token: other processes may still hold the old one.
+            foreach (array_unique([$usedRefreshToken, $this->refreshToken]) as $refreshToken) {
+                $item = $this->cache->getItem($this->cacheKey($refreshToken));
+                $item->set($current);
+                $item->expiresAt(new DateTimeImmutable('@' . $current['expires']));
+                $this->cache->save($item);
+            }
+        }
 
-        return $this->current;
+        return $this->current = $current;
     }
 
     /**
@@ -132,9 +157,9 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
             && $value['expires'] - self::EXPIRY_MARGIN > time();
     }
 
-    private function cacheKey(): string
+    private function cacheKey(string $refreshToken): string
     {
         // PSR-6 keys allow A-Z, a-z, 0-9, _ and . only; never use the token itself.
-        return 'twinfield.access_token.' . hash('sha256', $this->refreshToken);
+        return 'twinfield.access_token.' . hash('sha256', $refreshToken);
     }
 }

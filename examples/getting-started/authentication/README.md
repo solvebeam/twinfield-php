@@ -41,13 +41,20 @@ Request at least these scopes: `openid`, `twf.organisationUser` and `offline_acc
 
 ## Storing a new refresh token
 
-Twinfield currently returns the same refresh token on every refresh. If it ever returns a new one, `RefreshTokenAccessTokenProvider` uses it from then on. Store it so you have it on the next request:
+Twinfield currently returns the same refresh token on every refresh. If it ever returns a new one, `RefreshTokenAccessTokenProvider` uses it from then on. Store it so you have it on the next request, with `onRefreshToken`:
 
 ```php
-if ($tokens->refreshToken() !== $storedRefreshToken) {
-    $storedRefreshToken = $tokens->refreshToken(); // save it
-}
+$tokens = new RefreshTokenAccessTokenProvider(
+    $provider,
+    refreshToken: $storedRefreshToken,
+    cache: $cache,
+    onRefreshToken: static function (string $refreshToken): void {
+        // save it
+    },
+);
 ```
+
+Or compare `$tokens->refreshToken()` with the stored token after your requests.
 
 ## When the refresh token stops working
 

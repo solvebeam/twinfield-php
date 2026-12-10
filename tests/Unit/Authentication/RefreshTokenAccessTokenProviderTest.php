@@ -44,6 +44,38 @@ final class RefreshTokenAccessTokenProviderTest extends TestCase
         self::assertSame('EXAMPLE', $second->organisation()->code, 'The organisation is cached with the access token.');
     }
 
+    public function testCachesUnderTheOldAndTheRotatedRefreshToken(): void
+    {
+        $cache = new ArrayAdapter();
+
+        $first = new RefreshTokenAccessTokenProvider($this->provider($this->mock()), 'refresh-1', $cache);
+        $first->accessToken();
+
+        // A process that already stored the rotated token, and one that still has the old one.
+        $rotated = new RefreshTokenAccessTokenProvider($this->provider(new MockHandler([])), 'refresh-2', $cache);
+        $old = new RefreshTokenAccessTokenProvider($this->provider(new MockHandler([])), 'refresh-1', $cache);
+
+        self::assertSame('access-1', $rotated->accessToken());
+        self::assertSame('access-1', $old->accessToken());
+    }
+
+    public function testCallsOnRefreshTokenWithTheRotatedToken(): void
+    {
+        $stored = [];
+        $tokens = new RefreshTokenAccessTokenProvider(
+            $this->provider($this->mock()),
+            'refresh-1',
+            onRefreshToken: static function (string $token) use (&$stored): void {
+                $stored[] = $token;
+            },
+        );
+
+        $tokens->accessToken();
+        $tokens->accessToken();
+
+        self::assertSame(['refresh-2'], $stored);
+    }
+
     public function testRefreshesWhenCachedTokenIsAboutToExpire(): void
     {
         $cache = new ArrayAdapter();
