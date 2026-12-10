@@ -37,12 +37,6 @@
       "SolveBeam\\Twinfield\\": "src/"
     }
   },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/solvebeam/twinfield-browse-definitions"
-    }
-  ],
   "require": {
     "php": ">=8.3",
     "ext-bcmath": "*",
@@ -66,7 +60,7 @@
     "phpstan/phpstan": "^2.3",
     "phpunit/phpunit": "^12 || ^13",
     "rector/rector": "^2.3",
-    "solvebeam/twinfield-browse-definitions": "dev-main",
+    "solvebeam/twinfield-browse-definitions": "^1.0",
     "solvebeam/twinfield-connect": "^0.1.1",
     "solvebeam/twinfield-fixtures": "^1.0",
     "squizlabs/php_codesniffer": "^3.10",

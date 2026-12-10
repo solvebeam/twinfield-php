@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "81eb1e8f61097331afcca8176c64e0cf",
+    "content-hash": "c1dc079c67e550203a023ec3a9480471",
     "packages": [
         {
             "name": "guzzlehttp/guzzle",
@@ -1943,7 +1943,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00"
+            "time": "2026-12-04T09:27:29+00:00",
+            "published-time": "2026-12-04T09:28:08+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -3754,19 +3755,18 @@
         },
         {
             "name": "solvebeam/twinfield-browse-definitions",
-            "version": "dev-main",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/solvebeam/twinfield-browse-definitions.git",
-                "reference": "d5a6343d13d233fa926f1c1d655a19bd2a2d1933"
+                "reference": "ab566575aa24ee94c5adb1ad77e5b7990cee1cbc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/solvebeam/twinfield-browse-definitions/zipball/d5a6343d13d233fa926f1c1d655a19bd2a2d1933",
-                "reference": "d5a6343d13d233fa926f1c1d655a19bd2a2d1933",
+                "url": "https://api.github.com/repos/solvebeam/twinfield-browse-definitions/zipball/ab566575aa24ee94c5adb1ad77e5b7990cee1cbc",
+                "reference": "ab566575aa24ee94c5adb1ad77e5b7990cee1cbc",
                 "shasum": ""
             },
-            "default-branch": true,
             "type": "library",
             "license": [
                 "MIT"
@@ -3796,7 +3796,7 @@
                     "url": "https://github.com/sponsors/solvebeam"
                 }
             ],
-            "time": "2026-12-09T13:31:35+00:00"
+            "time": "2026-12-10T17:56:47+00:00"
         },
         {
             "name": "solvebeam/twinfield-connect",
@@ -4995,9 +4995,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "solvebeam/twinfield-browse-definitions": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
