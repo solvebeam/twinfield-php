@@ -16,6 +16,7 @@ use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\PurchaseTransaction\PurchaseTransaction;
 use SolveBeam\Twinfield\PurchaseTransaction\PurchaseTransactionInput;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Transaction\DebitCredit;
@@ -134,7 +135,7 @@ final class PurchaseTransactionResourceTest extends TestCase
 
     public function testReadsTheOpenAmountNamesOfTheDocumentation(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/purchase-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/purchase-transaction-read.xml');
         $xml = str_replace(
             '&lt;basevalueopen&gt;-181.50&lt;/basevalueopen&gt;',
             '&lt;openvalue&gt;181.50&lt;/openvalue&gt;&lt;openbasevalue&gt;181.50&lt;/openbasevalue&gt;'
@@ -154,7 +155,7 @@ final class PurchaseTransactionResourceTest extends TestCase
 
     public function testThrowsWithoutInvoiceNumber(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/purchase-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/purchase-transaction-read.xml');
         $xml = str_replace('&lt;invoicenumber&gt;F-2026-0042&lt;/invoicenumber&gt;', '', $xml);
 
         $this->expectException(UnexpectedResponseException::class);
@@ -166,7 +167,7 @@ final class PurchaseTransactionResourceTest extends TestCase
     public function testReadsWithoutDueDate(): void
     {
         // Live: a purchase invoice entered by hand can be without due date.
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/purchase-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/purchase-transaction-read.xml');
         $xml = str_replace('&lt;duedate&gt;20261203&lt;/duedate&gt;', '', $xml);
 
         $transaction = $this->twinfield(new ReplayClient(new Response(200, [], $xml)))
@@ -180,7 +181,7 @@ final class PurchaseTransactionResourceTest extends TestCase
     public function testEditKeepsANegativeDiscountLine(): void
     {
         // Live, imported purchase invoices have discount lines with a negative amount on the debit side.
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/purchase-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/purchase-transaction-read.xml');
         $xml = str_replace(
             '&lt;basevalue&gt;50.00&lt;/basevalue&gt;&lt;rate&gt;1&lt;/rate&gt;&lt;value&gt;50.00&lt;/value&gt;',
             '&lt;basevalue&gt;-50.00&lt;/basevalue&gt;&lt;rate&gt;1&lt;/rate&gt;&lt;value&gt;-50.00&lt;/value&gt;',
@@ -202,7 +203,7 @@ final class PurchaseTransactionResourceTest extends TestCase
 
     public function testThrowsWithoutSupplier(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/purchase-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/purchase-transaction-read.xml');
         $xml = preg_replace('~&lt;dim2 name="Example supplier".*?&lt;/dim2&gt;~', '', $xml, 1);
 
         $this->expectException(UnexpectedResponseException::class);

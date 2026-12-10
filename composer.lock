@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1cfa97101a00ca101904bfd9dea5e923",
+    "content-hash": "81eb1e8f61097331afcca8176c64e0cf",
     "packages": [
         {
             "name": "guzzlehttp/guzzle",
@@ -3870,6 +3870,47 @@
             "time": "2026-11-12T11:05:45+00:00"
         },
         {
+            "name": "solvebeam/twinfield-fixtures",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/solvebeam/twinfield-fixtures.git",
+                "reference": "20470f356cda040c9a11e478e1216ac9304509e1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/solvebeam/twinfield-fixtures/zipball/20470f356cda040c9a11e478e1216ac9304509e1",
+                "reference": "20470f356cda040c9a11e478e1216ac9304509e1",
+                "shasum": ""
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Remco Tolsma",
+                    "email": "remco@solvebeam.com"
+                }
+            ],
+            "description": "Anonymized responses of the Twinfield SOAP and REST APIs, for the tests of the Twinfield SDKs",
+            "homepage": "https://github.com/solvebeam/twinfield-fixtures",
+            "keywords": [
+                "fixtures",
+                "rest",
+                "soap",
+                "testing",
+                "twinfield"
+            ],
+            "support": {
+                "issues": "https://github.com/solvebeam/twinfield-fixtures/issues",
+                "source": "https://github.com/solvebeam/twinfield-fixtures"
+            },
+            "time": "2026-12-10T14:33:20+00:00",
+            "published-time": "2026-12-10T14:34:38+00:00"
+        },
+        {
             "name": "squizlabs/php_codesniffer",
             "version": "3.13.6",
             "source": {
@@ -4968,5 +5009,5 @@
         "ext-simplexml": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

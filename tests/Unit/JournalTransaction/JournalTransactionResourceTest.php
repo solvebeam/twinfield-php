@@ -17,6 +17,7 @@ use SolveBeam\Twinfield\Budget\Regime;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\JournalTransaction\JournalTransaction;
 use SolveBeam\Twinfield\JournalTransaction\JournalTransactionInput;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Transaction\DebitCredit;
@@ -116,7 +117,7 @@ final class JournalTransactionResourceTest extends TestCase
 
     public function testThrowsOnATotalLine(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/journal-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/journal-transaction-read.xml');
         $xml = str_replace('&lt;line type="detail" id="2"&gt;', '&lt;line type="total" id="2"&gt;', $xml);
 
         $this->expectException(UnexpectedResponseException::class);
@@ -127,7 +128,7 @@ final class JournalTransactionResourceTest extends TestCase
 
     public function testThrowsWithoutRegime(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/journal-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/journal-transaction-read.xml');
         $xml = str_replace('&lt;regime&gt;Generic&lt;/regime&gt;', '', $xml);
 
         $this->expectException(UnexpectedResponseException::class);

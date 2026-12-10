@@ -11,6 +11,7 @@ use DOMXPath;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Twinfield;
@@ -231,7 +232,7 @@ final class ExampleXml
 
     private static function responseXml(string $fixture, ?int $limit): ?string
     {
-        $file = dirname(__DIR__, 2) . '/Fixtures/soap/' . $fixture . '.xml';
+        $file = Fixture::dir() . '/soap/' . $fixture . '.xml';
         $xpath = self::xpath((string) file_get_contents($file));
         $result = self::first($xpath, '//tw:ProcessXmlStringResult');
 

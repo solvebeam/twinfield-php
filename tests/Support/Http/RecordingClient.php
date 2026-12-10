@@ -12,7 +12,7 @@ use RuntimeException;
 /**
  * Stores raw responses in `tests/Fixtures/raw/` (gitignored). Enable with
  * `TWINFIELD_RECORD=1`, then run `composer twinfield:anonymize` to turn
- * them into committable fixtures in `tests/Fixtures/soap/`.
+ * them into fixtures in the twinfield-fixtures repository.
  *
  * Files are named `{label}.xml`, `{label}-2.xml`, … per request; responses of the REST API (JSON)
  * get `.json`.

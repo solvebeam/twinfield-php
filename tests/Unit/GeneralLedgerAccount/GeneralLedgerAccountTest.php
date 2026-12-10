@@ -15,6 +15,7 @@ use SolveBeam\Twinfield\GeneralLedgerAccount\ChildValidationType;
 use SolveBeam\Twinfield\GeneralLedgerAccount\GeneralLedgerAccount;
 use SolveBeam\Twinfield\GeneralLedgerAccount\GeneralLedgerAccountType;
 use SolveBeam\Twinfield\GeneralLedgerAccount\SubAnalysis;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\VatCode\VatCodeReference;
 use SolveBeam\Twinfield\VatCode\VatCodeType;
@@ -205,7 +206,7 @@ final class GeneralLedgerAccountTest extends TestCase
     private static function account(string $fixture, array $replace = []): GeneralLedgerAccount
     {
         $soap = new DOMDocument();
-        $soap->load(dirname(__DIR__, 2) . '/Fixtures/soap/' . $fixture . '.xml');
+        $soap->load(Fixture::dir() . '/soap/' . $fixture . '.xml');
 
         $xml = strtr((string) $soap->getElementsByTagName('ProcessXmlStringResult')->item(0)?->textContent, $replace);
 

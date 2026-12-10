@@ -16,6 +16,7 @@ use SolveBeam\Twinfield\ClassicFixedAsset\ClassicFixedAssetField;
 use SolveBeam\Twinfield\ClassicFixedAsset\ClassicFixedAssetStatus;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlResult;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Transaction\DimensionReference;
 use SolveBeam\Twinfield\UnexpectedResponseException;
@@ -251,7 +252,7 @@ final class ClassicFixedAssetTest extends TestCase
     public static function fixture(string $name, ?callable $change = null): ClassicFixedAsset
     {
         $document = new DOMDocument();
-        $document->load(dirname(__DIR__, 2) . '/Fixtures/soap/' . $name . '.xml');
+        $document->load(Fixture::dir() . '/soap/' . $name . '.xml');
 
         $xml = (string) $document->getElementsByTagName('ProcessXmlStringResult')->item(0)?->textContent;
         $xml = $change === null ? $xml : $change($xml);

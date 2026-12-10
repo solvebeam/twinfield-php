@@ -19,6 +19,7 @@ use SolveBeam\Twinfield\Dimension\PostingRuleLine;
 use SolveBeam\Twinfield\Dimension\RemittanceAdviceSendType;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlResult;
 use SolveBeam\Twinfield\ProcessXml\XmlElement;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\UnexpectedResponseException;
 
@@ -402,7 +403,7 @@ final class CustomerTest extends TestCase
     public static function fixture(string $name, array $replace = []): XmlElement
     {
         $soap = new DOMDocument();
-        $soap->load(dirname(__DIR__, 2) . '/Fixtures/soap/' . $name . '.xml');
+        $soap->load(Fixture::dir() . '/soap/' . $name . '.xml');
 
         $xml = (string) $soap->getElementsByTagName('ProcessXmlStringResult')->item(0)?->textContent;
 

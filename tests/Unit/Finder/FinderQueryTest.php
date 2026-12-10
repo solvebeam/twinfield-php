@@ -16,6 +16,7 @@ use SolveBeam\Twinfield\Finder\FinderErrorCode;
 use SolveBeam\Twinfield\Finder\FinderException;
 use SolveBeam\Twinfield\Finder\FinderMessageType;
 use SolveBeam\Twinfield\Finder\FinderType;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Twinfield;
@@ -218,7 +219,7 @@ final class FinderQueryTest extends TestCase
 
     public function testKeepsWarningsWithTheRows(): void
     {
-        $xml = (string) file_get_contents(dirname(__DIR__, 2) . '/Fixtures/soap/finder-users.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/finder-users.xml');
         $warning = <<<'XML'
             <SearchResult>
               <MessageOfErrorCodes>
@@ -267,7 +268,7 @@ final class FinderQueryTest extends TestCase
 
     public function testKeepsAnErrorCodeThatTwinfieldAddedLater(): void
     {
-        $xml = (string) file_get_contents(dirname(__DIR__, 2) . '/Fixtures/soap/finder-error-option-not-allowed.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/finder-error-option-not-allowed.xml');
         $http = new ReplayClient(ReplayClient::raw(
             200,
             str_replace('<Code>OptionNotAllowed</Code>', '<Code>SomethingNew</Code>', $xml),

@@ -9,10 +9,11 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 
 /**
- * Offline PSR-18 client that answers with fixtures from `tests/Fixtures/soap/` (SOAP) and
- * `tests/Fixtures/rest/` (REST API).
+ * Offline PSR-18 client that answers with fixtures from `soap/` (SOAP) and `rest/` (REST API) of the
+ * solvebeam/twinfield-fixtures package.
  * Keeps the sent requests so tests can assert on them.
  */
 final class ReplayClient implements ClientInterface
@@ -35,7 +36,7 @@ final class ReplayClient implements ClientInterface
 
     public static function response(string $name, int $status = 200): ResponseInterface
     {
-        $file = dirname(__DIR__, 2) . '/Fixtures/soap/' . $name . '.xml';
+        $file = Fixture::dir() . '/soap/' . $name . '.xml';
 
         if (!is_readable($file)) {
             throw new RuntimeException(sprintf('Fixture "%s" not found.', $file));
@@ -45,7 +46,7 @@ final class ReplayClient implements ClientInterface
     }
 
     /**
-     * Response of the REST API from `tests/Fixtures/rest/{name}.json`.
+     * Response of the REST API from `rest/{name}.json` of twinfield-fixtures.
      *
      * @param array<string, string> $headers
      */
@@ -59,7 +60,7 @@ final class ReplayClient implements ClientInterface
      */
     public static function jsonResponse(string $name, int $status = 200, array $headers = []): ResponseInterface
     {
-        $file = dirname(__DIR__, 2) . '/Fixtures/rest/' . $name . '.json';
+        $file = Fixture::dir() . '/rest/' . $name . '.json';
 
         if (!is_readable($file)) {
             throw new RuntimeException(sprintf('Fixture "%s" not found.', $file));

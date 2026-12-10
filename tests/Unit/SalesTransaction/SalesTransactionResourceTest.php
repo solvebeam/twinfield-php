@@ -16,6 +16,7 @@ use Psr\Http\Message\RequestInterface;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\SalesTransaction\SalesTransaction;
 use SolveBeam\Twinfield\SalesTransaction\SalesTransactionInput;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Transaction\DebitCredit;
@@ -132,7 +133,7 @@ final class SalesTransactionResourceTest extends TestCase
 
     public function testReadsTheOpenAmountNamesOfTheDocumentation(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/sales-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/sales-transaction-read.xml');
         $xml = str_replace(
             '&lt;basevalueopen&gt;181.50&lt;/basevalueopen&gt;',
             '&lt;openvalue&gt;181.50&lt;/openvalue&gt;&lt;openbasevalue&gt;181.50&lt;/openbasevalue&gt;'
@@ -152,7 +153,7 @@ final class SalesTransactionResourceTest extends TestCase
 
     public function testThrowsWithoutInvoiceNumber(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/sales-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/sales-transaction-read.xml');
         $xml = str_replace('&lt;invoicenumber&gt;2026-0042&lt;/invoicenumber&gt;', '', $xml);
 
         $this->expectException(UnexpectedResponseException::class);
@@ -163,7 +164,7 @@ final class SalesTransactionResourceTest extends TestCase
 
     public function testThrowsWithoutDueDate(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/sales-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/sales-transaction-read.xml');
         $xml = str_replace('&lt;duedate&gt;20261203&lt;/duedate&gt;', '', $xml);
 
         $this->expectException(UnexpectedResponseException::class);
@@ -174,7 +175,7 @@ final class SalesTransactionResourceTest extends TestCase
 
     public function testThrowsWithoutCustomer(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/sales-transaction-read.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/sales-transaction-read.xml');
         $xml = preg_replace('~&lt;dim2 name="Example customer".*?&lt;/dim2&gt;~', '', $xml, 1);
 
         $this->expectException(UnexpectedResponseException::class);
@@ -408,7 +409,7 @@ final class SalesTransactionResourceTest extends TestCase
 
     public function testOpenInvoicesRefusesAnUnexpectedRow(): void
     {
-        $xml = (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/finder-open-invoices.xml');
+        $xml = (string) file_get_contents(Fixture::dir() . '/soap/finder-open-invoices.xml');
         $xml = str_replace('<string>C</string>', '<string>X</string>', $xml);
 
         $this->expectException(UnexpectedResponseException::class);

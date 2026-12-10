@@ -6,6 +6,7 @@ namespace SolveBeam\Twinfield\Tests\Unit\Support;
 
 use DOMDocument;
 use PHPUnit\Framework\TestCase;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Fixtures\XmlAnonymizer;
 
 /**
@@ -166,7 +167,7 @@ final class XmlAnonymizerTest extends TestCase
 
     private function fixture(string $name): string
     {
-        return (string) file_get_contents(dirname(__DIR__, 2) . '/Fixtures/soap/' . $name . '.xml');
+        return (string) file_get_contents(Fixture::dir() . '/soap/' . $name . '.xml');
     }
 
     /**

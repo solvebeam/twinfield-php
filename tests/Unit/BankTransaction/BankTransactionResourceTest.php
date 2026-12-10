@@ -17,6 +17,7 @@ use SolveBeam\Twinfield\BankTransaction\BankTransaction;
 use SolveBeam\Twinfield\BankTransaction\BankTransactionInput;
 use SolveBeam\Twinfield\CompanyException;
 use SolveBeam\Twinfield\ProcessXml\ProcessXmlException;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Transaction\DebitCredit;
@@ -445,7 +446,7 @@ final class BankTransactionResourceTest extends TestCase
     private function fixtureXml(string $name): string
     {
         $document = new DOMDocument();
-        $document->load(dirname(__DIR__, 2) . '/Fixtures/soap/' . $name . '.xml');
+        $document->load(Fixture::dir() . '/soap/' . $name . '.xml');
 
         return (string) $document->getElementsByTagName('ProcessXmlStringResult')->item(0)?->textContent;
     }

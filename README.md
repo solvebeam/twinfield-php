@@ -547,14 +547,21 @@ An optional `.env` in the project root (gitignored) overrides values, and real e
 - `TWINFIELD_DEBUG=1`: print every SOAP request and response (access token masked).
 - `TWINFIELD_RECORD=1`: save raw responses to `tests/Fixtures/raw/` (gitignored, contains real data).
 - `TWINFIELD_COMPANY=1002_3`: run against another administration.
+- `TWINFIELD_FIXTURES_DIR=../twinfield-fixtures`: read the fixtures from a checkout of [twinfield-fixtures](https://github.com/solvebeam/twinfield-fixtures) instead of the installed package, and write anonymized fixtures there.
 
 ### Fixtures from real responses
 
+The fixtures are in their own repository, [twinfield-fixtures](https://github.com/solvebeam/twinfield-fixtures), which the [SDK for JavaScript](https://github.com/solvebeam/twinfield-js) also uses. The tests read them from the `solvebeam/twinfield-fixtures` package. To add or change fixtures, clone that repository next to this one:
+
 ```sh
+git clone https://github.com/solvebeam/twinfield-fixtures ../twinfield-fixtures
 TWINFIELD_RECORD=1 composer test:live
 composer twinfield:anonymize
-git diff tests/Fixtures/soap
+git -C ../twinfield-fixtures diff
+TWINFIELD_FIXTURES_DIR=../twinfield-fixtures composer test
 ```
+
+Commit the fixtures in twinfield-fixtures and release them there, then update `solvebeam/twinfield-fixtures` here.
 
 The anonymizer keeps the XML structure and replaces every value with a fake value in the same format (digits stay digits, dates stay valid dates). It uses a secret key in `~/.config/twinfield/anonymizer.key`, so the same input always gives the same output. Check the list of kept values it prints before committing.
 

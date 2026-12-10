@@ -18,6 +18,7 @@ use SolveBeam\Twinfield\SalesInvoice\PaymentMethod;
 use SolveBeam\Twinfield\SalesInvoice\SalesInvoiceInput;
 use SolveBeam\Twinfield\SalesInvoice\SalesInvoiceNotFoundException;
 use SolveBeam\Twinfield\SalesInvoice\SalesInvoiceStatus;
+use SolveBeam\Twinfield\Tests\Support\Fixtures\Fixture;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
 use SolveBeam\Twinfield\Tests\Support\TestTokens;
 use SolveBeam\Twinfield\Twinfield;
@@ -367,7 +368,7 @@ final class SalesInvoiceResourceTest extends TestCase
 
     private function fixture(string $name): string
     {
-        return (string) file_get_contents(__DIR__ . '/../../Fixtures/soap/' . $name . '.xml');
+        return (string) file_get_contents(Fixture::dir() . '/soap/' . $name . '.xml');
     }
 
     private function xpath(string $xml): DOMXPath

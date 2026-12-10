@@ -2,7 +2,8 @@
 
 /**
  * Turns recorded responses (tests/Fixtures/raw, gitignored) into anonymized
- * fixtures (committed): XML in tests/Fixtures/soap, JSON of the REST API in tests/Fixtures/rest.
+ * fixtures in a checkout of the twinfield-fixtures repository: XML in soap/, JSON of the REST API in rest/.
+ * The checkout is next to this repository (../twinfield-fixtures), or in TWINFIELD_FIXTURES_DIR.
  *
  * Usage:
  *   composer twinfield:anonymize                # all recordings
@@ -17,9 +18,16 @@ use SolveBeam\Twinfield\Tests\Support\Fixtures\XmlAnonymizer;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+$config = Config::load();
 $rawDir = dirname(__DIR__) . '/tests/Fixtures/raw';
-$fixturesDir = dirname(__DIR__) . '/tests/Fixtures';
+$fixturesDir = $config->get('TWINFIELD_FIXTURES_DIR') ?? dirname(__DIR__, 2) . '/twinfield-fixtures';
 $filter = $argv[1] ?? '';
+
+if (!is_dir($fixturesDir . '/soap') || !is_dir($fixturesDir . '/rest')) {
+    echo sprintf('No checkout of twinfield-fixtures in %s.', $fixturesDir), PHP_EOL;
+    echo 'Clone https://github.com/solvebeam/twinfield-fixtures there, or set TWINFIELD_FIXTURES_DIR.', PHP_EOL;
+    exit(1);
+}
 
 $files = array_merge(
     glob($rawDir . '/' . $filter . '*.xml') ?: [],
@@ -33,7 +41,7 @@ if ($files === []) {
     exit(0);
 }
 
-$anonymizer = XmlAnonymizer::fromConfigDir(Config::load()->configDir);
+$anonymizer = XmlAnonymizer::fromConfigDir($config->configDir);
 $jsonAnonymizer = new JsonAnonymizer($anonymizer);
 $written = 0;
 $failed = 0;
@@ -72,6 +80,11 @@ foreach ($anonymizer->keptValues() as $value => $count) {
     echo sprintf('  %4dx  %s', $count, mb_strimwidth((string) $value, 0, 80, '…')), PHP_EOL;
 }
 
-echo PHP_EOL, sprintf('Done: %d written, %d failed. Review with: git diff tests/Fixtures', $written, $failed), PHP_EOL;
+echo PHP_EOL, sprintf(
+    'Done: %d written, %d failed. Review with: git -C %s diff',
+    $written,
+    $failed,
+    escapeshellarg($fixturesDir),
+), PHP_EOL;
 
 exit($failed > 0 ? 1 : 0);
