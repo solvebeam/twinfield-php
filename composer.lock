@@ -3871,16 +3871,16 @@
         },
         {
             "name": "solvebeam/twinfield-fixtures",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/solvebeam/twinfield-fixtures.git",
-                "reference": "20470f356cda040c9a11e478e1216ac9304509e1"
+                "reference": "644066916c4158f4b96611d24f0f222d1d71965f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/solvebeam/twinfield-fixtures/zipball/20470f356cda040c9a11e478e1216ac9304509e1",
-                "reference": "20470f356cda040c9a11e478e1216ac9304509e1",
+                "url": "https://api.github.com/repos/solvebeam/twinfield-fixtures/zipball/644066916c4158f4b96611d24f0f222d1d71965f",
+                "reference": "644066916c4158f4b96611d24f0f222d1d71965f",
                 "shasum": ""
             },
             "type": "library",
@@ -3894,7 +3894,7 @@
                     "email": "remco@solvebeam.com"
                 }
             ],
-            "description": "Anonymized responses of the Twinfield SOAP and REST APIs, for the tests of the Twinfield SDKs",
+            "description": "Anonymized responses of the Twinfield SOAP and REST APIs, for the tests of the Twinfield SDKs.",
             "homepage": "https://github.com/solvebeam/twinfield-fixtures",
             "keywords": [
                 "fixtures",
@@ -3907,7 +3907,8 @@
                 "issues": "https://github.com/solvebeam/twinfield-fixtures/issues",
                 "source": "https://github.com/solvebeam/twinfield-fixtures"
             },
-            "time": "2026-12-10T14:33:20+00:00"
+            "time": "2026-12-10T18:36:44+00:00",
+            "published-time": "2026-12-10T18:36:49+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
