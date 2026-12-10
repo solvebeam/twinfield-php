@@ -352,10 +352,38 @@ final readonly class SalesInvoiceLineInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     article?: string,
+     *     subarticle?: string|null,
+     *     id?: int|null,
+     *     quantity?: numeric-string,
+     *     units?: int|null,
+     *     unitPriceExcl?: Amount|null,
+     *     unitPriceInc?: Amount|null,
+     *     vatCode?: string|null,
+     *     allowDiscountOrPremium?: bool|null,
+     *     description?: string|null,
+     *     performance?: Performance|null,
+     *     freeTexts?: array{1: ?string, 2: ?string, 3: ?string},
+     *     dim1?: string|null,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'article' => $this->article,
+            'subarticle' => $this->subarticle,
+            'id' => $this->id,
+            'quantity' => $this->quantity,
+            'units' => $this->units,
+            'unitPriceExcl' => $this->unitPriceExcl,
+            'unitPriceInc' => $this->unitPriceInc,
+            'vatCode' => $this->vatCode,
+            'allowDiscountOrPremium' => $this->allowDiscountOrPremium,
+            'description' => $this->description,
+            'performance' => $this->performance,
+            'freeTexts' => $this->freeTexts,
+            'dim1' => $this->dim1,
+        ]);
     }
 }

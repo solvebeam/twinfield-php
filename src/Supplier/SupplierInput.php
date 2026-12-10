@@ -161,10 +161,28 @@ final readonly class SupplierInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     code?: string|null,
+     *     name?: string,
+     *     values?: array<string, ?string>,
+     *     addresses?: ?list<AddressInput>,
+     *     banks?: ?list<BankInput>,
+     *     groups?: ?list<string>,
+     *     postingRules?: ?list<PostingRuleInput>,
+     *     paymentConditions?: ?list<PaymentCondition>,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'code' => $this->code,
+            'name' => $this->name,
+            'values' => $this->values,
+            'addresses' => $this->addresses,
+            'banks' => $this->banks,
+            'groups' => $this->groups,
+            'postingRules' => $this->postingRules,
+            'paymentConditions' => $this->paymentConditions,
+        ]);
     }
 }

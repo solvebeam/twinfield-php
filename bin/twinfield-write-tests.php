@@ -19,7 +19,9 @@ $config = Config::load();
 $company = $config->company();
 $phpunitArguments = [];
 
-foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argument) {
+$argv = $_SERVER['argv'] ?? [];
+
+foreach (array_slice(is_array($argv) ? array_values(array_filter($argv, is_string(...))) : [], 1) as $argument) {
     if (str_starts_with($argument, '--company=')) {
         $company = substr($argument, strlen('--company='));
     } else {

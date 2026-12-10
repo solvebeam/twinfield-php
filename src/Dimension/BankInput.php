@@ -272,11 +272,45 @@ final readonly class BankInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     id?: int|null,
+     *     default?: bool,
+     *     ascription?: string|null,
+     *     accountNumber?: string|null,
+     *     iban?: string|null,
+     *     bic?: string|null,
+     *     nationalBankCode?: string|null,
+     *     bankName?: string|null,
+     *     bankAddress?: string|null,
+     *     bankAddressNumber?: string|null,
+     *     postcode?: string|null,
+     *     city?: string|null,
+     *     state?: string|null,
+     *     country?: string|null,
+     *     wayOfPayment?: WayOfPayment|null,
+     *     payAddress?: PayAddress|null,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'id' => $this->id,
+            'default' => $this->default,
+            'ascription' => $this->ascription,
+            'accountNumber' => $this->accountNumber,
+            'iban' => $this->iban,
+            'bic' => $this->bic,
+            'nationalBankCode' => $this->nationalBankCode,
+            'bankName' => $this->bankName,
+            'bankAddress' => $this->bankAddress,
+            'bankAddressNumber' => $this->bankAddressNumber,
+            'postcode' => $this->postcode,
+            'city' => $this->city,
+            'state' => $this->state,
+            'country' => $this->country,
+            'wayOfPayment' => $this->wayOfPayment,
+            'payAddress' => $this->payAddress,
+        ]);
     }
 
     private static function nullIfEmpty(?string $value): ?string

@@ -406,11 +406,49 @@ final readonly class SalesInvoiceInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     invoiceType?: string,
+     *     customer?: string,
+     *     invoiceNumber?: int|null,
+     *     status?: SalesInvoiceStatus,
+     *     invoiceDate?: DateTimeImmutable|null,
+     *     dueDate?: DateTimeImmutable|null,
+     *     performanceDate?: DateTimeImmutable|null,
+     *     bank?: string|null,
+     *     period?: Period|null,
+     *     periodRaiseWarning?: bool,
+     *     currency?: string|null,
+     *     paymentMethod?: PaymentMethod|null,
+     *     invoiceAddressNumber?: int|null,
+     *     deliverAddressNumber?: int|null,
+     *     headerText?: string|null,
+     *     footerText?: string|null,
+     *     lines?: list<SalesInvoiceLineInput>,
+     *     raiseWarning?: bool,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'invoiceType' => $this->invoiceType,
+            'customer' => $this->customer,
+            'invoiceNumber' => $this->invoiceNumber,
+            'status' => $this->status,
+            'invoiceDate' => $this->invoiceDate,
+            'dueDate' => $this->dueDate,
+            'performanceDate' => $this->performanceDate,
+            'bank' => $this->bank,
+            'period' => $this->period,
+            'periodRaiseWarning' => $this->periodRaiseWarning,
+            'currency' => $this->currency,
+            'paymentMethod' => $this->paymentMethod,
+            'invoiceAddressNumber' => $this->invoiceAddressNumber,
+            'deliverAddressNumber' => $this->deliverAddressNumber,
+            'headerText' => $this->headerText,
+            'footerText' => $this->footerText,
+            'lines' => $this->lines,
+            'raiseWarning' => $this->raiseWarning,
+        ]);
     }
 
     private static function intOrNull(?int $value): ?string

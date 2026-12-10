@@ -25,6 +25,8 @@ final class JsonAnonymizerTest extends TestCase
         $result = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
 
         self::assertIsArray($result);
+        self::assertIsString($result['id']);
+        self::assertIsString($result['createdAt']);
         self::assertMatchesRegularExpression(
             '~^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$~',
             $result['id'],
@@ -38,8 +40,8 @@ final class JsonAnonymizerTest extends TestCase
         self::assertStringContainsString('"translations": {}', $output, 'An empty object stays an object.');
         self::assertNull($result['none']);
         self::assertSame(
-            'https://example.twinfield.com/Api/companies/' . $result['id'] . '/x',
-            $result['_links']['self']['href'],
+            ['self' => ['href' => 'https://example.twinfield.com/Api/companies/' . $result['id'] . '/x']],
+            $result['_links'],
         );
     }
 

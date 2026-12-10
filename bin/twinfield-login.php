@@ -22,7 +22,8 @@ use SolveBeam\Twinfield\Tests\Support\Setup\SetupException;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-$arguments = $_SERVER['argv'] ?? [];
+$argv = $_SERVER['argv'] ?? [];
+$arguments = is_array($argv) ? array_values(array_filter($argv, is_string(...))) : [];
 $manual = in_array('--manual', $arguments, true);
 $scopes = in_array('--rest', $arguments, true) ? LoopbackLogin::REST_SCOPES : LoopbackLogin::SCOPES;
 

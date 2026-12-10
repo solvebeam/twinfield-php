@@ -28,7 +28,8 @@ use SolveBeam\Twinfield\Tests\Support\Environment;
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $options = getopt('', ['company:', 'quiet'], $restIndex);
-$arguments = array_slice($_SERVER['argv'] ?? [], $restIndex);
+$argv = $_SERVER['argv'] ?? [];
+$arguments = array_slice(is_array($argv) ? array_values(array_filter($argv, is_string(...))) : [], $restIndex);
 $command = array_shift($arguments) ?? 'help';
 
 if (!isset($options['quiet']) && getenv('TWINFIELD_DEBUG') === false) {
@@ -48,8 +49,8 @@ try {
             break;
 
         case 'refresh':
-            $data = $environment->session->refresh();
-            echo 'Access token refreshed, valid until ', date('Y-m-d H:i:s', (int) $data['expires']), PHP_EOL;
+            $expires = $environment->session->refresh()['expires'] ?? null;
+            echo 'Access token refreshed, valid until ', date('Y-m-d H:i:s', is_numeric($expires) ? (int) $expires : 0), PHP_EOL;
             break;
 
         case 'finder':

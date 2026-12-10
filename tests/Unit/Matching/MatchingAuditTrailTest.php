@@ -60,7 +60,7 @@ final class MatchingAuditTrailTest extends TestCase
             range(0, 199),
         );
         // `since` is inclusive: the next page repeats the events at the last timestamp (198 and 199).
-        $last = (string) $first[199]['logTimestamp'];
+        $last = $start->modify('+99 seconds')->format('Y-m-d\TH:i:s.u\Z');
         $second = [self::event(198, $last), self::event(199, $last), self::event(200, '2026-08-03T10:02:00Z')];
 
         $http = new ReplayClient(

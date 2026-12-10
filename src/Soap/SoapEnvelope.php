@@ -99,7 +99,7 @@ final readonly class SoapEnvelope implements SoapMessage
                 if (is_object($item)) {
                     $inner->appendChild($this->buildInnerElement($doc, $item, $namespace, $soapArray->elementName));
                 } else {
-                    $inner->appendChild($this->textElement($doc, $namespace, $soapArray->elementName, (string) $item));
+                    $inner->appendChild($this->textElement($doc, $namespace, $soapArray->elementName, self::text($item)));
                 }
             }
 
@@ -122,7 +122,7 @@ final readonly class SoapEnvelope implements SoapMessage
             if (is_object($value)) {
                 $inner->appendChild($this->buildInnerElement($doc, $value, $namespace, $xmlName));
             } else {
-                $inner->appendChild($this->textElement($doc, $namespace, $xmlName, (string) $value));
+                $inner->appendChild($this->textElement($doc, $namespace, $xmlName, self::text($value)));
             }
         }
 
@@ -132,6 +132,15 @@ final readonly class SoapEnvelope implements SoapMessage
     /**
      * The value argument of createElementNS() is not escaped (`&` breaks it), so set it as text.
      */
+    private static function text(mixed $value): string
+    {
+        if (!is_scalar($value)) {
+            throw new LogicException(sprintf('A SOAP element cannot hold a %s.', get_debug_type($value)));
+        }
+
+        return (string) $value;
+    }
+
     private function textElement(DOMDocument $doc, ?string $namespace, string $name, string $value): DOMElement
     {
         $element = $doc->createElementNS($namespace, $name);

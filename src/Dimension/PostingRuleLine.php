@@ -134,10 +134,26 @@ final readonly class PostingRuleLine
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     generalLedger?: string,
+     *     ratio?: ?numeric-string,
+     *     costCenter?: string|null,
+     *     project?: string|null,
+     *     vatCode?: string|null,
+     *     description?: string|null,
+     *     company?: string|null,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'generalLedger' => $this->generalLedger,
+            'ratio' => $this->ratio,
+            'costCenter' => $this->costCenter,
+            'project' => $this->project,
+            'vatCode' => $this->vatCode,
+            'description' => $this->description,
+            'company' => $this->company,
+        ]);
     }
 }

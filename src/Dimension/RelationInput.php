@@ -246,12 +246,14 @@ trait RelationInput
      */
     public function withoutPostingRule(int $id): self
     {
-        foreach ($this->postingRules ?? [] as $index => $rule) {
-            if ($rule->id === $id) {
-                $rules = $this->postingRules;
-                $rules[$index] = $rule->deleted();
+        $rules = $this->postingRules ?? [];
 
-                return $this->with(['postingRules' => $rules]);
+        foreach ($rules as $rule) {
+            if ($rule->id === $id) {
+                return $this->with(['postingRules' => array_map(
+                    static fn (PostingRuleInput $other): PostingRuleInput => $other === $rule ? $rule->deleted() : $other,
+                    $rules,
+                )]);
             }
         }
 

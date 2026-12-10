@@ -14,6 +14,7 @@
 /images             export-ignore
 /phpcs.xml.dist     export-ignore
 /phpstan.neon.dist  export-ignore
+/phpstan-examples.neon.dist export-ignore
 /phpunit.xml.dist   export-ignore
 /rector.php         export-ignore
 /tests              export-ignore

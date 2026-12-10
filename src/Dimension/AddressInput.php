@@ -261,11 +261,45 @@ final readonly class AddressInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     id?: int|null,
+     *     type?: AddressType,
+     *     default?: bool,
+     *     name?: string|null,
+     *     country?: string|null,
+     *     city?: string|null,
+     *     postcode?: string|null,
+     *     telephone?: string|null,
+     *     telefax?: string|null,
+     *     email?: string|null,
+     *     field1?: string|null,
+     *     field2?: string|null,
+     *     field3?: string|null,
+     *     field4?: string|null,
+     *     field5?: string|null,
+     *     field6?: string|null,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'id' => $this->id,
+            'type' => $this->type,
+            'default' => $this->default,
+            'name' => $this->name,
+            'country' => $this->country,
+            'city' => $this->city,
+            'postcode' => $this->postcode,
+            'telephone' => $this->telephone,
+            'telefax' => $this->telefax,
+            'email' => $this->email,
+            'field1' => $this->field1,
+            'field2' => $this->field2,
+            'field3' => $this->field3,
+            'field4' => $this->field4,
+            'field5' => $this->field5,
+            'field6' => $this->field6,
+        ]);
     }
 
     private static function nullIfEmpty(?string $value): ?string

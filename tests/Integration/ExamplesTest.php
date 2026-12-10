@@ -66,7 +66,9 @@ final class ExamplesTest extends IntegrationTestCase
             'TWINFIELD_CLIENT_SECRET' => $config->clientSecret(),
             'TWINFIELD_REDIRECT_URI' => $config->redirectUri(),
             'TWINFIELD_COMPANY' => $config->company(),
-            'TWINFIELD_REFRESH_TOKEN' => is_array($token) ? (string) ($token['refresh_token'] ?? '') : '',
+            'TWINFIELD_REFRESH_TOKEN' => is_array($token) && is_string($token['refresh_token'] ?? null)
+                ? $token['refresh_token']
+                : '',
         ];
     }
 }

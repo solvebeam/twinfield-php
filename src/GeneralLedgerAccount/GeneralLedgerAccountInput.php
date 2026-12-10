@@ -328,10 +328,26 @@ final readonly class GeneralLedgerAccountInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     type?: GeneralLedgerAccountType,
+     *     code?: string,
+     *     name?: string,
+     *     values?: array<string, ?string>,
+     *     vatCodeFixed?: bool,
+     *     childValidations?: ?list<ChildValidation>,
+     *     groups?: ?list<string>,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'type' => $this->type,
+            'code' => $this->code,
+            'name' => $this->name,
+            'values' => $this->values,
+            'vatCodeFixed' => $this->vatCodeFixed,
+            'childValidations' => $this->childValidations,
+            'groups' => $this->groups,
+        ]);
     }
 }

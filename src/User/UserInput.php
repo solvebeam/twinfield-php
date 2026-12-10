@@ -496,10 +496,18 @@ final readonly class UserInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     code?: string,
+     *     values?: array<string, ?string>,
+     *     companies?: ?list<string>,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'code' => $this->code,
+            'values' => $this->values,
+            'companies' => $this->companies,
+        ]);
     }
 }

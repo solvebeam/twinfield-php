@@ -341,28 +341,42 @@ final readonly class ArticleInput
     }
 
     /**
-     * @param array<string, mixed> $changes Property name => new value.
+     * @param array{
+     *     code?: string,
+     *     type?: ArticleType,
+     *     name?: string,
+     *     shortName?: string|null,
+     *     unitNameSingular?: string|null,
+     *     unitNamePlural?: string|null,
+     *     vatCode?: string|null,
+     *     allowChangeVatCode?: bool|null,
+     *     performanceType?: PerformanceType|null,
+     *     allowChangePerformanceType?: bool|null,
+     *     percentage?: bool|null,
+     *     allowDiscountOrPremium?: bool|null,
+     *     allowChangeUnitPrice?: bool|null,
+     *     allowDecimalQuantity?: bool|null,
+     *     entries?: array<string, SubArticleEntry>,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        $values = [...get_object_vars($this), ...$changes];
-
-        return new self(
-            $values['code'],
-            $values['type'],
-            $values['name'],
-            $values['shortName'],
-            $values['unitNameSingular'],
-            $values['unitNamePlural'],
-            $values['vatCode'],
-            $values['allowChangeVatCode'],
-            $values['performanceType'],
-            $values['allowChangePerformanceType'],
-            $values['percentage'],
-            $values['allowDiscountOrPremium'],
-            $values['allowChangeUnitPrice'],
-            $values['allowDecimalQuantity'],
-            $values['entries'],
-        );
+        return new self(...$changes + [
+            'code' => $this->code,
+            'type' => $this->type,
+            'name' => $this->name,
+            'shortName' => $this->shortName,
+            'unitNameSingular' => $this->unitNameSingular,
+            'unitNamePlural' => $this->unitNamePlural,
+            'vatCode' => $this->vatCode,
+            'allowChangeVatCode' => $this->allowChangeVatCode,
+            'performanceType' => $this->performanceType,
+            'allowChangePerformanceType' => $this->allowChangePerformanceType,
+            'percentage' => $this->percentage,
+            'allowDiscountOrPremium' => $this->allowDiscountOrPremium,
+            'allowChangeUnitPrice' => $this->allowChangeUnitPrice,
+            'allowDecimalQuantity' => $this->allowDecimalQuantity,
+            'entries' => $this->entries,
+        ]);
     }
 }

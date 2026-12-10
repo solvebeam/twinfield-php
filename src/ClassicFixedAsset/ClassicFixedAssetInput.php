@@ -363,11 +363,23 @@ final readonly class ClassicFixedAssetInput
     }
 
     /**
-     * @param array<string, mixed> $changes
+     * @param array{
+     *     code?: string|null,
+     *     name?: string,
+     *     values?: array<string, ?string>,
+     *     groups?: ?list<string>,
+     *     lockedFields?: list<ClassicFixedAssetField>,
+     * } $changes Property name => new value.
      */
     private function with(array $changes): self
     {
-        return new self(...[...get_object_vars($this), ...$changes]);
+        return new self(...$changes + [
+            'code' => $this->code,
+            'name' => $this->name,
+            'values' => $this->values,
+            'groups' => $this->groups,
+            'lockedFields' => $this->lockedFields,
+        ]);
     }
 
     /**

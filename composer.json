@@ -84,7 +84,10 @@
   },
   "scripts": {
     "phpcs": "phpcs",
-    "phpstan": "phpstan analyse --no-progress --memory-limit=1G",
+    "phpstan": [
+      "phpstan analyse --no-progress --memory-limit=1G",
+      "phpstan analyse --no-progress --memory-limit=1G --configuration=phpstan-examples.neon.dist"
+    ],
     "rector": "rector process --dry-run",
     "rector:fix": "rector process",
     "test": "phpunit --testsuite=unit",

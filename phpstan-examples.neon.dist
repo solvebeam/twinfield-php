@@ -1,0 +1,7 @@
+# The examples are code to read and copy: level 8, so they need no type checks of $_GET, $_SERVER and other mixed
+# values that would distract from what they show. The SDK itself is checked on level max (phpstan.neon.dist).
+parameters:
+  level: 8
+  phpVersion: 80300
+  paths:
+    - examples

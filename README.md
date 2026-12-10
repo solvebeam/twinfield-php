@@ -20,7 +20,7 @@
 	<a href="https://packagist.org/packages/solvebeam/twinfield"><img src="https://img.shields.io/packagist/v/solvebeam/twinfield" alt="Latest version on Packagist"></a>
 	<a href="https://packagist.org/packages/solvebeam/twinfield"><img src="https://img.shields.io/packagist/dependency-v/solvebeam/twinfield/php" alt="PHP version"></a>
 	<a href="https://github.com/solvebeam/twinfield-php/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/solvebeam/twinfield-php/tests.yml?branch=main&label=tests" alt="Tests"></a>
-	<a href="https://phpstan.org/"><img src="https://img.shields.io/badge/PHPStan-level%208-brightgreen" alt="PHPStan level 8"></a>
+	<a href="https://phpstan.org/"><img src="https://img.shields.io/badge/PHPStan-level%20max-brightgreen" alt="PHPStan level max"></a>
 	<a href="https://packagist.org/packages/solvebeam/twinfield/stats"><img src="https://img.shields.io/packagist/dt/solvebeam/twinfield" alt="Total downloads"></a>
 	<a href="LICENSE"><img src="https://img.shields.io/packagist/l/solvebeam/twinfield" alt="License"></a>
 </p>

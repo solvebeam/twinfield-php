@@ -65,20 +65,20 @@ final class Session implements AccessTokenProvider
     public function accessToken(): string
     {
         $data = $this->load();
-        $expires = (int) ($data['expires'] ?? 0);
+        $expires = self::int($data, 'expires');
 
         if (!is_string($data['access_token'] ?? null) || $expires - self::EXPIRY_MARGIN <= time()) {
             $data = $this->refresh();
         }
 
-        return (string) $data['access_token'];
+        return self::string($data, 'access_token');
     }
 
     public function clusterUrl(): string
     {
         $this->accessToken();
 
-        return rtrim((string) ($this->load()['cluster_url'] ?? ''), '/');
+        return rtrim(self::string($this->load(), 'cluster_url'), '/');
     }
 
     public function userCode(): string
@@ -95,7 +95,7 @@ final class Session implements AccessTokenProvider
 
     public function organisationCode(): string
     {
-        return (string) ($this->load()['organisation_code'] ?? '');
+        return self::string($this->load(), 'organisation_code');
     }
 
     public function organisation(): Organisation
@@ -108,7 +108,7 @@ final class Session implements AccessTokenProvider
             $data = $this->refresh();
         }
 
-        return new Organisation((string) $data['organisation_id'], (string) $data['organisation_code']);
+        return new Organisation(self::string($data, 'organisation_id'), self::string($data, 'organisation_code'));
     }
 
     /**
@@ -191,8 +191,35 @@ final class Session implements AccessTokenProvider
         }
 
         $data = json_decode((string) file_get_contents($file), true);
+        $this->data = [];
 
-        return $this->data = is_array($data) ? $data : [];
+        foreach (is_array($data) ? $data : [] as $key => $value) {
+            if (is_string($key)) {
+                $this->data[$key] = $value;
+            }
+        }
+
+        return $this->data;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function string(array $data, string $key): string
+    {
+        $value = $data[$key] ?? null;
+
+        return is_scalar($value) ? (string) $value : '';
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function int(array $data, string $key): int
+    {
+        $value = $data[$key] ?? null;
+
+        return is_numeric($value) ? (int) $value : 0;
     }
 
     /**
