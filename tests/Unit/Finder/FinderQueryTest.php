@@ -207,6 +207,43 @@ final class FinderQueryTest extends TestCase
         $query->companyReference();
     }
 
+    public function testHasNoMessagesWhenTheSearchSucceedsWithoutThem(): void
+    {
+        $page = $this->twinfield(ReplayClient::fixture('finder-users'))->finder(FinderType::Users)->get();
+
+        self::assertCount(2, $page->rows);
+        self::assertSame([], $page->messages);
+    }
+
+    public function testKeepsWarningsWithTheRows(): void
+    {
+        $xml = (string) file_get_contents(dirname(__DIR__, 2) . '/Fixtures/soap/finder-users.xml');
+        $warning = <<<'XML'
+            <SearchResult>
+              <MessageOfErrorCodes>
+                <Type>Warning</Type>
+                <Text>Optie foo wordt genegeerd.</Text>
+                <Code>OptionNotAllowed</Code>
+                <Parameters><string>foo</string></Parameters>
+              </MessageOfErrorCodes>
+            </SearchResult>
+            XML;
+        $http = new ReplayClient(ReplayClient::raw(
+            200,
+            str_replace('<SearchResult />', $warning, $xml),
+            ['Content-Type' => 'text/xml; charset=utf-8'],
+        ));
+
+        $page = $this->twinfield($http)->finder(FinderType::Users)->get();
+
+        self::assertCount(2, $page->rows);
+        self::assertCount(1, $page->messages);
+        self::assertSame(FinderMessageType::Warning, $page->messages[0]->type);
+        self::assertSame(FinderErrorCode::OptionNotAllowed, $page->messages[0]->code);
+        self::assertSame('Optie foo wordt genegeerd.', $page->messages[0]->text);
+        self::assertSame(['foo'], $page->messages[0]->parameters);
+    }
+
     public function testThrowsTheMessagesOfARefusedSearch(): void
     {
         $query = $this->twinfield(ReplayClient::fixture('finder-error-option-not-allowed'))

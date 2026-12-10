@@ -22,18 +22,23 @@ final readonly class FinderResult implements IteratorAggregate, Countable
     /**
      * @param list<string> $columns
      * @param list<list<string>> $rows
+     * @param list<FinderMessage> $messages Messages of type `Warning` or `Informational`; empty when there
+     *                                      are none. Errors throw a `FinderException`.
      */
     public function __construct(
         public int $totalRows,
         public array $columns,
         public array $rows,
+        public array $messages = [],
     ) {
     }
 
     /**
      * @internal
+     *
+     * @param list<FinderMessage> $messages
      */
-    public static function fromResponse(SearchResponse $response): self
+    public static function fromResponse(SearchResponse $response, array $messages = []): self
     {
         $data = $response->data
             ?? throw new UnexpectedResponseException('Finder response has no <data> element.');
@@ -46,6 +51,7 @@ final readonly class FinderResult implements IteratorAggregate, Countable
                 static fn ($row): array => array_values($row->items),
                 $data->items->items ?? [],
             )),
+            messages: $messages,
         );
     }
 

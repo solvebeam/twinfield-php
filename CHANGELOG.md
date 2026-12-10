@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AccessDeniedException` has the properties `status` and `wwwAuthenticate`, also for REST requests, like `AccessDeniedError` in twinfield-js.
 - `FinderMessage::$codeName`: the code as Twinfield sent it.
 - `RefreshTokenAccessTokenProvider` takes an `onRefreshToken` closure, called with the new refresh token when Twinfield rotates it, like `onRefreshToken` in twinfield-js.
+- `FinderResult::$messages`: the `Warning` and `Informational` messages of a Finder search, which were dropped. Errors still throw a `FinderException`.
 - `RateLimitRetryClient` adds up to 10% jitter to its wait, so clients that hit the rate limit at the same time do not retry at the same time. Pass `random` to make the wait predictable in tests.
 
 ### Changed

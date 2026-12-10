@@ -151,8 +151,9 @@ final readonly class FinderQuery
     public function get(): FinderResult
     {
         $response = $this->twinfield->call('finder', $this->toSearch());
+        $messages = self::messages($response);
         $errors = array_values(array_filter(
-            self::messages($response),
+            $messages,
             static fn (FinderMessage $message): bool => $message->type === FinderMessageType::Error,
         ));
 
@@ -160,7 +161,7 @@ final readonly class FinderQuery
             throw new FinderException($this->type, $errors);
         }
 
-        return FinderResult::fromResponse($response->mapTo(SearchResponse::class));
+        return FinderResult::fromResponse($response->mapTo(SearchResponse::class), $messages);
     }
 
     /**
