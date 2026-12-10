@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `InvalidatableAccessTokenProvider`, implemented by `RefreshTokenAccessTokenProvider`: when Twinfield refuses an access token before it expires (HTTP 401 or fault 354 `TokenInvalid`, e.g. a revoked token), the client calls `invalidate()` and sends the request once more with a new access token. A refused token means Twinfield did nothing, so this is safe for changes too.
 - `AccessDeniedException` has the properties `status` and `wwwAuthenticate`, also for REST requests, like `AccessDeniedError` in twinfield-js.
 - `FinderMessage::$codeName`: the code as Twinfield sent it.
 - `RefreshTokenAccessTokenProvider` takes an `onRefreshToken` closure, called with the new refresh token when Twinfield rotates it, like `onRefreshToken` in twinfield-js.

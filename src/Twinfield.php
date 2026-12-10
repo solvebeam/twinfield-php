@@ -7,6 +7,7 @@ namespace SolveBeam\Twinfield;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Http\Discovery\Psr18ClientDiscovery;
 use BackedEnum;
+use Closure;
 use InvalidArgumentException;
 use LogicException;
 use Psr\Http\Client\ClientInterface;
@@ -14,6 +15,7 @@ use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use SolveBeam\Twinfield\Authentication\AccessTokenProvider;
 use SolveBeam\Twinfield\Authentication\AuthenticationHeader;
+use SolveBeam\Twinfield\Authentication\InvalidatableAccessTokenProvider;
 use SolveBeam\Twinfield\Activity\ActivityResource;
 use SolveBeam\Twinfield\Article\ArticleResource;
 use SolveBeam\Twinfield\BankBook\BankBookResource;
@@ -77,6 +79,9 @@ use SolveBeam\Twinfield\Soap\LastRateLimit;
 use SolveBeam\Twinfield\Soap\RateLimit;
 use SolveBeam\Twinfield\Soap\SoapClient;
 use SolveBeam\Twinfield\Soap\SoapResponse;
+use SolveBeam\Twinfield\Soap\AccessDeniedException;
+use SolveBeam\Twinfield\Soap\ClassicServiceFaultException;
+use SolveBeam\Twinfield\Soap\ErrorCode;
 use SolveBeam\Twinfield\SpreadTransaction\SpreadTransactionResource;
 use SolveBeam\Twinfield\Supplier\SupplierResource;
 use SolveBeam\Twinfield\TimeEntry\TimeEntryResource;
@@ -765,17 +770,22 @@ final readonly class Twinfield
             $headers += ['Content-Type' => $body->contentType];
         }
 
-        return $this->rest->send(
-            $method,
-            $url,
-            $this->accessTokenProvider->accessToken(),
-            $headers,
-            match (true) {
-                $body === null => null,
-                $body instanceof RawBody => $body->contents,
-                default => JsonWriter::encode($body),
-            },
-            preg_replace('~^/organisations/\{organisationId\}/companies/\{companyId\}~', '', $path) ?? $path,
+        $encoded = match (true) {
+            $body === null => null,
+            $body instanceof RawBody => $body->contents,
+            default => JsonWriter::encode($body),
+        };
+        $operation = preg_replace('~^/organisations/\{organisationId\}/companies/\{companyId\}~', '', $path) ?? $path;
+
+        return $this->authorized(
+            fn (string $accessToken): RestResponse => $this->rest->send(
+                $method,
+                $url,
+                $accessToken,
+                $headers,
+                $encoded,
+                $operation,
+            ),
         );
     }
 
@@ -809,12 +819,11 @@ final readonly class Twinfield
      */
     public function call(string $service, object $body): SoapResponse
     {
-        $header = new AuthenticationHeader(
-            accessToken: $this->accessTokenProvider->accessToken(),
-            companyCode: $this->companyCode,
-        );
-
-        return $this->soap->send($this->endpoint($service), $body, $header);
+        return $this->authorized(fn (string $accessToken): SoapResponse => $this->soap->send(
+            $this->endpoint($service),
+            $body,
+            new AuthenticationHeader(accessToken: $accessToken, companyCode: $this->companyCode),
+        ));
     }
 
     /**
@@ -850,9 +859,11 @@ final readonly class Twinfield
      */
     public function query(string $service, Query $query, string $resultType): ResultElement
     {
-        $envelope = CommandQueryEnvelope::query($service, $query, $this->commandQueryAuthentication());
-
-        $response = $this->soap->sendEnvelope($this->endpoint($service, 'svc'), $envelope);
+        $companyCode = $this->commandQueryCompany();
+        $response = $this->authorized(fn (string $accessToken): SoapResponse => $this->soap->sendEnvelope(
+            $this->endpoint($service, 'svc'),
+            CommandQueryEnvelope::query($service, $query, new AuthenticationHeader($accessToken, $companyCode)),
+        ));
 
         return ResultElement::fromQueryResponse($response, $resultType);
     }
@@ -865,23 +876,59 @@ final readonly class Twinfield
      */
     public function process(string $service, Command $command): void
     {
-        $envelope = CommandQueryEnvelope::command($service, $command, $this->commandQueryAuthentication());
-
-        $this->soap->sendEnvelope($this->endpoint($service, 'svc'), $envelope);
+        $companyCode = $this->commandQueryCompany();
+        $this->authorized(fn (string $accessToken): SoapResponse => $this->soap->sendEnvelope(
+            $this->endpoint($service, 'svc'),
+            CommandQueryEnvelope::command($service, $command, new AuthenticationHeader($accessToken, $companyCode)),
+        ));
     }
 
     /**
      * Command & Query web services always work on one company.
      */
-    private function commandQueryAuthentication(): AuthenticationHeader
+    private function commandQueryCompany(): string
     {
         if ($this->companyCode === null) {
             throw new LogicException('Command & Query web services need a company: use company() first.');
         }
 
-        return new AuthenticationHeader(
-            accessToken: $this->accessTokenProvider->accessToken(),
-            companyCode: $this->companyCode,
-        );
+        return $this->companyCode;
+    }
+
+    /**
+     * Sends a request with the access token. When Twinfield refuses the token before it expired (HTTP
+     * 401 or fault 354, e.g. a revoked token) and the provider can get another one, the request is
+     * sent once more: a refused token means Twinfield did nothing, so this is safe for changes too.
+     *
+     * @template T
+     *
+     * @param Closure(string): T $send
+     *
+     * @return T
+     */
+    private function authorized(Closure $send): mixed
+    {
+        $accessToken = $this->accessTokenProvider->accessToken();
+
+        try {
+            return $send($accessToken);
+        } catch (AccessDeniedException | ClassicServiceFaultException $exception) {
+            $refused = $exception instanceof AccessDeniedException
+                ? $exception->status === 401
+                : ErrorCode::tryFrom($exception->errorCode) === ErrorCode::TokenInvalid;
+
+            if (!$refused || !$this->accessTokenProvider instanceof InvalidatableAccessTokenProvider) {
+                throw $exception;
+            }
+
+            $this->accessTokenProvider->invalidate($accessToken);
+            $fresh = $this->accessTokenProvider->accessToken();
+
+            if ($fresh === $accessToken) {
+                throw $exception;
+            }
+
+            return $send($fresh);
+        }
     }
 }

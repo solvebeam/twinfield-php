@@ -59,6 +59,22 @@ final class RefreshTokenAccessTokenProviderTest extends TestCase
         self::assertSame('access-1', $old->accessToken());
     }
 
+    public function testRefreshesAfterInvalidateAlsoWhenTheCacheHasTheRefusedToken(): void
+    {
+        $cache = new ArrayAdapter();
+        (new RefreshTokenAccessTokenProvider($this->provider($this->mock()), 'refresh-1', $cache))->accessToken();
+
+        $mock = $this->mock();
+        $tokens = new RefreshTokenAccessTokenProvider($this->provider($mock), 'refresh-1', $cache);
+
+        self::assertSame('access-1', $tokens->accessToken(), 'From the cache.');
+
+        $tokens->invalidate('access-1');
+        $tokens->accessToken();
+
+        self::assertSame(0, $mock->count(), 'Refreshed instead of using the cached, refused token.');
+    }
+
     public function testCallsOnRefreshTokenWithTheRotatedToken(): void
     {
         $stored = [];

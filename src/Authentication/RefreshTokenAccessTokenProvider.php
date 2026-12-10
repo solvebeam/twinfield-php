@@ -36,13 +36,16 @@ use SolveBeam\Twinfield\Organisation\Organisation;
  *       onRefreshToken: static fn (string $token) => $store->save($token),
  *   );
  */
-final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
+final class RefreshTokenAccessTokenProvider implements InvalidatableAccessTokenProvider
 {
     /** Refresh this many seconds before the access token expires. */
     private const int EXPIRY_MARGIN = 60;
 
     /** @var array{token: string, expires: int, clusterUrl: string, userCode: string, organisationId: string, organisationCode: string}|null */
     private ?array $current = null;
+
+    /** The access token Twinfield refused: not taken from the cache again. */
+    private ?string $rejected = null;
 
     /**
      * @param (Closure(string): void)|null $onRefreshToken Called with the new refresh token when Twinfield rotates it.
@@ -83,6 +86,19 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
     }
 
     /**
+     * Forget an access token that Twinfield refused before it expired: the next call refreshes,
+     * unless the cache has a newer access token of another process.
+     */
+    public function invalidate(string $accessToken): void
+    {
+        $this->rejected = $accessToken;
+
+        if ($this->current !== null && $this->current['token'] === $accessToken) {
+            $this->current = null;
+        }
+    }
+
+    /**
      * @return array{
      *     token: string,
      *     expires: int,
@@ -102,7 +118,13 @@ final class RefreshTokenAccessTokenProvider implements AccessTokenProvider
         $cached = $this->cache?->getItem($this->cacheKey($usedRefreshToken));
         $value = $cached?->get();
 
-        if ($cached !== null && $cached->isHit() && is_array($value) && $this->isValid($value)) {
+        if (
+            $cached !== null
+            && $cached->isHit()
+            && is_array($value)
+            && $this->isValid($value)
+            && $value['token'] !== $this->rejected
+        ) {
             /** @var array{token: string, expires: int, clusterUrl: string, userCode: string, organisationId: string, organisationCode: string} $value */
             return $this->current = $value;
         }

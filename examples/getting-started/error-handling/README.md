@@ -9,7 +9,7 @@ Twinfield reports errors in two ways:
   - `CommandQueryFaultException` (Command & Query services, `.svc`): `type` is the fault type, e.g. `PeriodServiceFault`, and `errorCode` a code within that type, e.g. `YearNotFound`. For the PeriodService, see `PeriodServiceFaultCode`.
 
   Use `errorCode` to act on an error. `errorMessage` is readable text in the language of the user, only for logging or showing to the user. A fault without such details is a plain `SoapFaultException`.
-- **Authorization errors**: HTTP 401 or 403. Without a SOAP fault in the response (Twinfield sends an HTML page for an invalid access token), the SDK throws an `AccessDeniedException`; the HTTP status is the exception code.
+- **Authorization errors**: HTTP 401 or 403. Without a SOAP fault in the response (Twinfield sends an HTML page for an invalid access token), the SDK throws an `AccessDeniedException` with the HTTP status in `status` and the `WWW-Authenticate` challenge in `wwwAuthenticate`. When Twinfield refuses an access token before it expires (HTTP 401 or fault 354, e.g. a revoked token) and the provider implements `InvalidatableAccessTokenProvider`, as `RefreshTokenAccessTokenProvider` does, the client gets a new access token and sends the request once more.
 
 Too many requests give a `RateLimitExceededException`: `concurrencyLimitExceeded` says which limit was exceeded, and `retryAfterSeconds` and the `rateLimit…` properties have the response headers. See [Rate limits](https://php.twinfield.solvebeam.com/guides/rate-limits/).
 
