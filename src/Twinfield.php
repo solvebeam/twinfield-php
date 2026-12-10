@@ -263,7 +263,8 @@ final readonly class Twinfield
             return $id;
         }
 
-        foreach ($this->offices()->list() as $office) {
+        // Without company: Twinfield refuses an unknown company code itself (359), before the check below.
+        foreach ($this->withoutCompany()->offices()->list() as $office) {
             $this->companyIds->set($office->code, $office->companyId);
         }
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `Twinfield::companyId()` lists the offices without company, so an unknown company code gives the `LogicException` "not in the offices of the user" instead of a `ClassicServiceFaultException` with code 359.
+
 ## [0.2.0] - 2026-11-12
 
 ### Changed

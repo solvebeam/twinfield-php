@@ -81,6 +81,8 @@ final class RestClientTest extends TestCase
         $twinfield->company('1000')->rest('GET', '/organisations/{organisationId}/companies/{companyId}/vat/vatcodes');
 
         self::assertCount(4, $http->requests);
+        // The lookup lists the offices without company.
+        self::assertStringNotContainsString('<CompanyCode>', (string) $http->requests[0]->getBody());
         self::assertStringContainsString(
             '/companies/f47ac10b-58cc-4372-a567-0e02b2c3d479/',
             (string) $http->requests[2]->getUri(),
