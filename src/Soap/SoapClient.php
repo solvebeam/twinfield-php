@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SolveBeam\Twinfield\Soap;
 
 use Psr\Http\Client\ClientInterface;
-use RuntimeException;
+use SolveBeam\Twinfield\UnexpectedResponseException;
 
 /**
  * Sends SOAP requests to the Twinfield web services.
@@ -58,7 +58,7 @@ final readonly class SoapClient
 
         try {
             $soapResponse = SoapResponse::fromHttpResponse($response);
-        } catch (RuntimeException $exception) {
+        } catch (UnexpectedResponseException $exception) {
             // Authorization errors come as HTTP 401/403, not always with a SOAP fault.
             if (in_array($response->getStatusCode(), [401, 403], true)) {
                 throw AccessDeniedException::fromHttpResponse($response, $exception);
@@ -69,6 +69,15 @@ final readonly class SoapClient
 
         if ($soapResponse->isFault()) {
             throw SoapFaultException::fromSoapResponse($soapResponse);
+        }
+
+        // An HTTP error without fault is no answer, even with a SOAP body.
+        if ($response->getStatusCode() >= 400) {
+            throw new UnexpectedResponseException(sprintf(
+                'Twinfield answered HTTP %d %s without SOAP fault.',
+                $response->getStatusCode(),
+                $response->getReasonPhrase(),
+            ));
         }
 
         return $soapResponse;

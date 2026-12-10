@@ -11,6 +11,7 @@ use ReflectionNamedType;
 use ReflectionParameter;
 use SolveBeam\Twinfield\Soap\SoapArray;
 use SolveBeam\Twinfield\Soap\SoapName;
+use SolveBeam\Twinfield\UnexpectedResponseException;
 
 /**
  * Maps a SOAP response element onto a response class.
@@ -45,7 +46,7 @@ final class SoapResponseMapper
         $responseAttr = $attrs[0]->newInstance();
         $responseElement = $this->findFirstElementByLocalName($element, $responseAttr->name);
         if (!$responseElement instanceof DOMElement) {
-            throw new LogicException(sprintf(
+            throw new UnexpectedResponseException(sprintf(
                 'Response element "%s" not found in SOAP response.',
                 $responseAttr->name
             ));
@@ -112,7 +113,7 @@ final class SoapResponseMapper
                     return null;
                 }
 
-                throw new LogicException(sprintf(
+                throw new UnexpectedResponseException(sprintf(
                     'Required element "%s" not found for parameter "%s" in XML.',
                     $xmlElementName,
                     $param->getName()
@@ -124,7 +125,19 @@ final class SoapResponseMapper
 
         // Primitive type
         if ($childElement === null) {
-            return $param->isDefaultValueAvailable() ? $param->getDefaultValue() : null;
+            if ($param->isDefaultValueAvailable()) {
+                return $param->getDefaultValue();
+            }
+
+            if ($type->allowsNull()) {
+                return null;
+            }
+
+            throw new UnexpectedResponseException(sprintf(
+                'Required element "%s" not found for parameter "%s" in XML.',
+                $xmlElementName,
+                $param->getName()
+            ));
         }
 
         $value = trim($childElement->textContent);
@@ -185,11 +198,20 @@ final class SoapResponseMapper
     {
         $typeName = $type instanceof ReflectionNamedType ? $type->getName() : $type;
 
+        $invalid = static fn (): UnexpectedResponseException => new UnexpectedResponseException(sprintf(
+            'Expected %s in SOAP response, got "%s".',
+            $typeName,
+            $value,
+        ));
+
         return match ($typeName) {
-            'int' => (int) $value,
-            'float' => (float) $value,
-            'bool' => $value !== '' && $value !== '0' && strtolower($value) !== 'false',
-            'string' => $value,
+            'int' => preg_match('~^-?\d+$~', $value) === 1 ? (int) $value : throw $invalid(),
+            'float' => is_numeric($value) ? (float) $value : throw $invalid(),
+            'bool' => match (strtolower($value)) {
+                'true', '1' => true,
+                'false', '0' => false,
+                default => throw $invalid(),
+            },
             default => $value,
         };
     }

@@ -20,6 +20,7 @@ use SolveBeam\Twinfield\Soap\RateLimit;
 use SolveBeam\Twinfield\Soap\RateLimitExceededException;
 use SolveBeam\Twinfield\Soap\SoapFaultException;
 use SolveBeam\Twinfield\Tests\Support\Http\ReplayClient;
+use SolveBeam\Twinfield\UnexpectedResponseException;
 
 /**
  * Full round trip through the SOAP layer on recorded fixtures, without network.
@@ -143,6 +144,41 @@ final class SoapClientTest extends TestCase
 
         $this->client(new ReplayClient(new Response(502, [], '<html>Bad Gateway</html>')))
             ->send('https://example.test/webservices/finder.asmx', new Search('DIM', '*', 0, 1, 10), $this->header());
+    }
+
+    public function testThrowsOnAnHttpErrorWithSoapBodyButWithoutFault(): void
+    {
+        $this->expectException(UnexpectedResponseException::class);
+        $this->expectExceptionMessage('Twinfield answered HTTP 500 Internal Server Error without SOAP fault.');
+
+        $this->client(ReplayClient::fixture('finder-search-dim', 500))
+            ->send('https://example.test/webservices/finder.asmx', new Search('DIM', '*', 0, 1, 10), $this->header());
+    }
+
+    public function testRefusesAMissingOrInvalidNumberInTheResponse(): void
+    {
+        $xml = (string) ReplayClient::response('finder-search-dim')->getBody();
+        $cases = [
+            '' => 'Required element "TotalRows" not found',
+            '<TotalRows>abc</TotalRows>' => 'Expected int in SOAP response, got "abc".',
+        ];
+
+        foreach ($cases as $replacement => $message) {
+            $body = str_replace('<TotalRows>2</TotalRows>', $replacement, $xml);
+
+            try {
+                $this->client(new ReplayClient(new Response(200, ['Content-Type' => 'text/xml'], $body)))
+                    ->send(
+                        'https://example.test/webservices/finder.asmx',
+                        new Search('DIM', '*', 0, 1, 10),
+                        $this->header(),
+                    )
+                    ->mapTo(SearchResponse::class);
+                self::fail('Expected an UnexpectedResponseException.');
+            } catch (UnexpectedResponseException $exception) {
+                self::assertStringContainsString($message, $exception->getMessage());
+            }
+        }
     }
 
     public function testThrowsOnRateLimit(): void

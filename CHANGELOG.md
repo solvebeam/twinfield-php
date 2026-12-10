@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Twinfield::companyId()` lists the offices without company, so an unknown company code gives the `LogicException` "not in the offices of the user" instead of a `ClassicServiceFaultException` with code 359.
 - `RefreshTokenAccessTokenProvider` caches a refreshed access token under the old and the new refresh token. It cached it under the old one only, so after Twinfield rotated the refresh token, the next request with the new one never found the cached access token.
+- A SOAP response with HTTP status 400 or higher but without SOAP fault throws an `UnexpectedResponseException` instead of counting as success.
+- A response that is not SOAP throws an `UnexpectedResponseException` instead of a plain `RuntimeException`; it still extends `RuntimeException`.
+- SOAP responses with a missing element or a value that is not a number or boolean, e.g. `<TotalRows>abc</TotalRows>`, throw an `UnexpectedResponseException` instead of being read as `0` or failing with a `TypeError` or `LogicException`.
 - The REST API readers refuse a date that does not exist, such as `2026-02-31`, with an `UnexpectedResponseException`. `DateTimeImmutable` turned it into 3 March.
 
 ## [0.2.0] - 2026-11-12

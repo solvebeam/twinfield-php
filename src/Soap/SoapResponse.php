@@ -7,7 +7,7 @@ namespace SolveBeam\Twinfield\Soap;
 use DOMDocument;
 use DOMElement;
 use Psr\Http\Message\ResponseInterface;
-use RuntimeException;
+use SolveBeam\Twinfield\UnexpectedResponseException;
 
 /**
  * Response of a SOAP web service.
@@ -31,12 +31,12 @@ final readonly class SoapResponse
         // LIBXML_PARSEHUGE: without it, libxml silently drops text over 10 MB, e.g. a large
         // ProcessXmlStringResult with browse data.
         if ($body === '' || @$xml->loadXML($body, LIBXML_NONET | LIBXML_PARSEHUGE) === false) {
-            throw new RuntimeException(self::buildNonSoapResponseMessage($response));
+            throw new UnexpectedResponseException(self::buildNonSoapResponseMessage($response));
         }
 
         $envelope = $xml->documentElement;
         if (!$envelope instanceof DOMElement || $envelope->localName !== 'Envelope') {
-            throw new RuntimeException(self::buildNonSoapResponseMessage($response));
+            throw new UnexpectedResponseException(self::buildNonSoapResponseMessage($response));
         }
 
         $body = null;
@@ -48,7 +48,7 @@ final readonly class SoapResponse
         }
 
         if (!$body instanceof DOMElement) {
-            throw new RuntimeException('SOAP response does not contain a soap:Body element.');
+            throw new UnexpectedResponseException('SOAP response does not contain a soap:Body element.');
         }
 
         return new self($response, $xml, $body);
