@@ -56,13 +56,13 @@ final readonly class RateLimitRetryClient implements ClientInterface
     ) {
         if ($maxAttempts < 1) {
             throw new InvalidArgumentException(
-                sprintf('The maximum number of attempts must be at least 1, got %d.', $maxAttempts),
+                sprintf('The maximum number of attempts must be at least 1, %d given.', $maxAttempts),
             );
         }
 
         if ($maxWaitSeconds < 0) {
             throw new InvalidArgumentException(
-                sprintf('The maximum wait must be 0 seconds or more, got %d.', $maxWaitSeconds),
+                sprintf('The maximum wait must be 0 seconds or more, %d given.', $maxWaitSeconds),
             );
         }
 

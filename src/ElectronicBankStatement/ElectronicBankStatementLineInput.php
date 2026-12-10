@@ -51,7 +51,7 @@ final readonly class ElectronicBankStatementLineInput
 
         if (!$this->value->isPositive()) {
             throw new InvalidArgumentException(sprintf(
-                'Bank statement line value must be more than zero, got %s; use pay() or receive() for the direction.',
+                'Bank statement line value must be more than zero, %s given; use pay() or receive() for the direction.',
                 $this->value,
             ));
         }

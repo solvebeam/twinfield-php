@@ -109,7 +109,7 @@ final class PayRunModification
 
         if ($discountAmount->isNegative()) {
             throw new InvalidArgumentException(sprintf(
-                'Discount amount of detail %d of summary %d must not be negative, got %s.',
+                'Discount amount of detail %d of summary %d must not be negative, %s given.',
                 $detailId,
                 $summaryId,
                 $discountAmount,

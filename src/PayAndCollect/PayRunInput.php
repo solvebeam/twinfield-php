@@ -159,7 +159,7 @@ final class PayRunInput
     public function discountDaysTolerance(int $days): self
     {
         if ($days < 0) {
-            throw new InvalidArgumentException(sprintf('Discount days tolerance must be 0 or more, got %d.', $days));
+            throw new InvalidArgumentException(sprintf('Discount days tolerance must be 0 or more, %d given.', $days));
         }
 
         $input = clone $this;

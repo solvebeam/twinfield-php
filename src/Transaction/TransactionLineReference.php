@@ -34,13 +34,13 @@ final readonly class TransactionLineReference
 
         if ($number < 1 && $number !== -1) {
             throw new InvalidArgumentException(sprintf(
-                'Transaction number must be 1 or more, or -1 for a draft, got %d.',
+                'Transaction number must be 1 or more, or -1 for a draft, %d given.',
                 $number,
             ));
         }
 
         if ($line < 1) {
-            throw new InvalidArgumentException(sprintf('Line number must be 1 or more, got %d.', $line));
+            throw new InvalidArgumentException(sprintf('Line number must be 1 or more, %d given.', $line));
         }
     }
 

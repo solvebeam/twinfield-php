@@ -91,7 +91,7 @@ final readonly class ReversalTransactionResource
     private function send(string $action, string $dayBook, int $number): XmlElement
     {
         if ($number < 1) {
-            throw new InvalidArgumentException(sprintf('Transaction number must be 1 or more, got %d.', $number));
+            throw new InvalidArgumentException(sprintf('Transaction number must be 1 or more, %d given.', $number));
         }
 
         $company = $this->twinfield->companyReference();

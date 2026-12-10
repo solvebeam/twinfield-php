@@ -324,7 +324,7 @@ final class SpreadTransactionResourceTest extends TestCase
     public function testALineNeedsAnIdFromOne(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Line id must be 1 or more, got 0.');
+        $this->expectExceptionMessage('Line ID must be 1 or more, 0 given.');
 
         new SpreadLine(0, Period::of(2026, 1), Period::of(2026, 2));
     }

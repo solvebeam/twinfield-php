@@ -32,7 +32,7 @@ final readonly class PayRunVersion
         public array $messages = [],
     ) {
         if ($touched < 0) {
-            throw new InvalidArgumentException(sprintf('Touched must be 0 or more, got %d.', $touched));
+            throw new InvalidArgumentException(sprintf('Touched must be 0 or more, %d given.', $touched));
         }
 
         if ($modifiedValue === '') {

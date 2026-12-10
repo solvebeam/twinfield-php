@@ -31,11 +31,11 @@ final readonly class MatchInputLine
         XmlValue::code($dayBook);
 
         if ($number < 1) {
-            throw new InvalidArgumentException(sprintf('Transaction number must be 1 or more, got %d.', $number));
+            throw new InvalidArgumentException(sprintf('Transaction number must be 1 or more, %d given.', $number));
         }
 
         if ($line < 1) {
-            throw new InvalidArgumentException(sprintf('Line number must be 1 or more, got %d.', $line));
+            throw new InvalidArgumentException(sprintf('Line number must be 1 or more, %d given.', $line));
         }
 
         if ($matchValue?->isZero() === true) {

@@ -85,7 +85,7 @@ final readonly class MatchingResource
         }
 
         if ($matchNumber < 1) {
-            throw new InvalidArgumentException(sprintf('Match number must be 1 or more, got %d.', $matchNumber));
+            throw new InvalidArgumentException(sprintf('Match number must be 1 or more, %d given.', $matchNumber));
         }
 
         $office = $this->twinfield->companyCode()

@@ -92,11 +92,11 @@ final readonly class TransactionBlockedValueResource
         }
 
         if ($number < 1) {
-            throw new InvalidArgumentException(sprintf('Transaction number must be positive, got %d.', $number));
+            throw new InvalidArgumentException(sprintf('Transaction number must be positive, %d given.', $number));
         }
 
         if ($line < 1) {
-            throw new InvalidArgumentException(sprintf('Transaction line id must be positive, got %d.', $line));
+            throw new InvalidArgumentException(sprintf('Transaction line id must be positive, %d given.', $line));
         }
     }
 }

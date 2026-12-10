@@ -27,7 +27,7 @@ final readonly class SpreadLine
         public Period $endPeriod,
     ) {
         if ($lineId < 1) {
-            throw new InvalidArgumentException(sprintf('Line id must be 1 or more, got %d.', $lineId));
+            throw new InvalidArgumentException(sprintf('Line ID must be 1 or more, %d given.', $lineId));
         }
 
         if ($endPeriod->isBefore($startPeriod)) {

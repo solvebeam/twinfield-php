@@ -25,7 +25,7 @@ final readonly class TimeLineInput
         public ?string $rate = null,
     ) {
         if ($duration < 1) {
-            throw new InvalidArgumentException(sprintf('Duration must be 1 or more, got %d.', $duration));
+            throw new InvalidArgumentException(sprintf('Duration must be 1 or more, %d given.', $duration));
         }
 
         if ($rate !== null) {

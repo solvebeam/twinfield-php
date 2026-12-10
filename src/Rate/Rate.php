@@ -70,7 +70,7 @@ final readonly class Rate
 
         if ($unit < 1 || $touched < 0) {
             throw new InvalidArgumentException(sprintf(
-                'Rate %s must have a unit of 1 or more and touched of 0 or more, got %d and %d.',
+                'Rate %s must have a unit of 1 or more and touched of 0 or more, %d and %d given.',
                 $code,
                 $unit,
                 $touched,

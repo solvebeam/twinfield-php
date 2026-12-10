@@ -83,7 +83,7 @@ final readonly class PayAndCollectResource
         }
 
         if ($id < 1) {
-            throw new InvalidArgumentException(sprintf('Pay run ID must be 1 or more, got %d.', $id));
+            throw new InvalidArgumentException(sprintf('Pay run ID must be 1 or more, %d given.', $id));
         }
 
         $response = $this->send(new GetRunInfo($this->office(), $payType, $id));

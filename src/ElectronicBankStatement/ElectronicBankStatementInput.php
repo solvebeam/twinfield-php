@@ -118,7 +118,7 @@ final class ElectronicBankStatementInput
         Amount|string|null $closeValue = null,
     ): self {
         if ($number !== null && $number < 1) {
-            throw new InvalidArgumentException(sprintf('Bank statement number must be 1 or more, got %d.', $number));
+            throw new InvalidArgumentException(sprintf('Bank statement number must be 1 or more, %d given.', $number));
         }
 
         $input = clone $this;

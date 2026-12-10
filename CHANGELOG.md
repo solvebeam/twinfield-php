@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Messages of invalid input end with the value and "given", e.g. `Pay run ID must be 1 or more, 0 given.`, instead of "got", like the other messages and twinfield-js.
 - A request that needs a company on a client without one, or a company that is not in the offices of the user, throws a `CompanyException` instead of a plain `LogicException`, like `CompanyError` in twinfield-js. It extends `LogicException`, so existing `catch` blocks still work.
 - The client only sends the access token to a cluster URL with `https` on `twinfield.com` or a subdomain of it, and throws an `UntrustedClusterUrlException` for another one, e.g. from a tampered token cache. Pass `isTrustedClusterUrl` to `Twinfield::create()` to allow a proxy.
 - `FinderMessage::$code` is `null` for an error code that Twinfield added after this version, instead of the search failing with an `UnexpectedResponseException` that hid the message. Its constructor also takes the code as a string.

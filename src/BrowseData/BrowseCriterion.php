@@ -53,7 +53,7 @@ final readonly class BrowseCriterion
 
         if (mb_strlen($value) > 40) {
             throw new InvalidArgumentException(sprintf(
-                '%s value of a browse criterion must be at most 40 characters, got "%s".',
+                '%s value of a browse criterion must be at most 40 characters, "%s" given.',
                 $name,
                 $value,
             ));

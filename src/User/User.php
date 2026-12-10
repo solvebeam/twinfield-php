@@ -74,7 +74,7 @@ final readonly class User
 
         if ($exchangeQuota < 0 || $fileManagerQuota < 0 || $touched < 0) {
             throw new InvalidArgumentException(sprintf(
-                'User %s must have quotas and touched of 0 or more, got %d, %d and %d.',
+                'User %s must have quotas and touched of 0 or more, %d, %d and %d given.',
                 $code,
                 $exchangeQuota,
                 $fileManagerQuota,
