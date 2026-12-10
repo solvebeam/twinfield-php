@@ -114,6 +114,15 @@ final class FixedAssetResourceTest extends TestCase
         self::assertNull($asset->lastRevaluationPeriod);
     }
 
+    public function testFindsNoAssetForAnUnknownGuid(): void
+    {
+        $fixedAssets = TestTokens::restClient(
+            new ReplayClient(ReplayClient::raw(404, '"Requested resource was not found"')),
+        )->fixedAssets();
+
+        self::assertNull($fixedAssets->find(self::ASSET_ID));
+    }
+
     public function testReadsTheHistoryOfAFixedAsset(): void
     {
         $http = ReplayClient::jsonFixture('fixed-assets-actions');

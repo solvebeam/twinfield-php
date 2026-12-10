@@ -97,6 +97,15 @@ final class LedgerAccountResourceTest extends TestCase
             ->ledgerAccounts()->get('eaa7d23d-3182-ebbc-32f3-b62b55b1e3ba');
     }
 
+    public function testFindsNoAccountForAnUnknownGuid(): void
+    {
+        $accounts = TestTokens::restClient(
+            new ReplayClient(ReplayClient::raw(404, '"Requested resource was not found"')),
+        )->ledgerAccounts();
+
+        self::assertNull($accounts->find('eaa7d23d-3182-ebbc-32f3-b62b55b1e3ba'));
+    }
+
     public function testRefusesACodeAsId(): void
     {
         $this->expectException(InvalidArgumentException::class);

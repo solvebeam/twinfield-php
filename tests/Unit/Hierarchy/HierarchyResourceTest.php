@@ -123,6 +123,13 @@ final class HierarchyResourceTest extends TestCase
         }
     }
 
+    public function testFindsNoReportingStructureForAnUnknownCode(): void
+    {
+        self::assertNull(
+            $this->twinfield(ReplayClient::fixture('hierarchies-get-unknown'))->hierarchies()->find('UNKNOWN'),
+        );
+    }
+
     public function testRefusesAnUnknownBalanceType(): void
     {
         $this->expectException(UnexpectedResponseException::class);

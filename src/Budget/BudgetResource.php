@@ -97,14 +97,36 @@ final readonly class BudgetResource
     }
 
     /**
+     * @param string $id GUID of the budget.
+     *
      * @throws NotFoundException When the company has no budget with this GUID.
      */
-    public function getById(string $id): Budget
+    public function get(string $id): Budget
     {
         return BudgetReader::budget(
             $this->twinfield->rest('GET', self::budgetPath($id))->json(),
             $this->twinfield->companyReference(),
         );
+    }
+
+    /**
+     * The budget, or null when the company has no budget with this GUID.
+     */
+    public function find(string $id): ?Budget
+    {
+        try {
+            return $this->get($id);
+        } catch (NotFoundException) {
+            return null;
+        }
+    }
+
+    /**
+     * @deprecated Use get(), which is the same.
+     */
+    public function getById(string $id): Budget
+    {
+        return $this->get($id);
     }
 
     /**
@@ -119,7 +141,7 @@ final readonly class BudgetResource
             'useSystemPeriods' => $budget->useSystemPeriods,
         ]);
 
-        return $this->getById(self::idFromLocation($response));
+        return $this->get(self::idFromLocation($response));
     }
 
     /**
@@ -133,7 +155,7 @@ final readonly class BudgetResource
             'useSystemPeriods' => $budget->useSystemPeriods,
         ]);
 
-        return $this->getById($id);
+        return $this->get($id);
     }
 
     /**

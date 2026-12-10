@@ -23,13 +23,31 @@ final class BudgetRestTest extends TestCase
     private const string ACCOUNT_ID = 'db528b85-21be-2de8-d376-f0a376a626ec';
     private const string COST_CENTER_ID = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 
+    public function testFindsABudgetOrNullForAnUnknownGuid(): void
+    {
+        $budgets = TestTokens::restClient(new ReplayClient(
+            ReplayClient::jsonResponse('budgets-get'),
+            ReplayClient::raw(404, '"Requested resource was not found"'),
+        ))->budgets();
+
+        self::assertSame('208', $budgets->find(self::BUDGET_ID)?->code);
+        self::assertNull($budgets->find(self::BUDGET_ID));
+    }
+
+    public function testStillHasGetById(): void
+    {
+        $budgets = TestTokens::restClient(new ReplayClient(ReplayClient::jsonResponse('budgets-get')))->budgets();
+
+        self::assertSame('208', $budgets->getById(self::BUDGET_ID)->code);
+    }
+
     public function testListsAndGetsBudgets(): void
     {
         $http = new ReplayClient(ReplayClient::jsonResponse('budgets-list'), ReplayClient::jsonResponse('budgets-get'));
         $budgets = TestTokens::restClient($http)->budgets();
 
         $page = $budgets->list('2*')->orderBy('code')->get();
-        $budget = $budgets->getById(self::BUDGET_ID);
+        $budget = $budgets->get(self::BUDGET_ID);
 
         self::assertCount(1, $page);
         self::assertEquals($page->items[0], $budget);

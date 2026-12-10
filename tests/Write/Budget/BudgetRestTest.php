@@ -75,7 +75,7 @@ final class BudgetRestTest extends WriteTestCase
         }
 
         $this->expectException(NotFoundException::class);
-        $budgets->getById($budget->id);
+        $budgets->get($budget->id);
     }
 
     public function testSpreadingTemplateLifecycle(): void

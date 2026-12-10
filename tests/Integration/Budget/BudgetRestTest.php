@@ -28,7 +28,7 @@ final class BudgetRestTest extends IntegrationTestCase
             self::markTestSkipped('The company has no budgets.');
         }
 
-        $budget = $budgets->getById($all[0]->id);
+        $budget = $budgets->get($all[0]->id);
 
         self::assertEquals($all[0], $budget);
 

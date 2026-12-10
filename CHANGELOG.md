@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `find()` on `BudgetResource`, `FixedAssetResource`, `HierarchyResource` and `LedgerAccountResource`: null instead of a not-found exception, like the other resources and twinfield-js.
+- `BudgetResource::get()`, the same as `getById()`, like the other REST resources.
 - `TwinfieldException`, implemented by every exception of the SDK, so one `catch` catches them all, like `TwinfieldError` in twinfield-js.
 - `InvalidatableAccessTokenProvider`, implemented by `RefreshTokenAccessTokenProvider`: when Twinfield refuses an access token before it expires (HTTP 401 or fault 354 `TokenInvalid`, e.g. a revoked token), the client calls `invalidate()` and sends the request once more with a new access token. A refused token means Twinfield did nothing, so this is safe for changes too.
 - `AccessDeniedException` has the properties `status` and `wwwAuthenticate`, also for REST requests, like `AccessDeniedError` in twinfield-js.
@@ -22,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A request that needs a company on a client without one, or a company that is not in the offices of the user, throws a `CompanyException` instead of a plain `LogicException`, like `CompanyError` in twinfield-js. It extends `LogicException`, so existing `catch` blocks still work.
 - The client only sends the access token to a cluster URL with `https` on `twinfield.com` or a subdomain of it, and throws an `UntrustedClusterUrlException` for another one, e.g. from a tampered token cache. Pass `isTrustedClusterUrl` to `Twinfield::create()` to allow a proxy.
 - `FinderMessage::$code` is `null` for an error code that Twinfield added after this version, instead of the search failing with an `UnexpectedResponseException` that hid the message. Its constructor also takes the code as a string.
+
+### Deprecated
+
+- `BudgetResource::getById()`: use `get()`.
 
 ### Removed
 

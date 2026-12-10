@@ -461,7 +461,7 @@ Every operation of the REST API needs one of the `read…`/`write…` scopes on 
 | `readBookkeepingMatches` | Matching audit trail. | `matching()->auditTrail()`, `auditTrailSince()` |
 | `readBudgets` | Budget lines, annual budgets and budget periods. | `budgets()`: lines, annual, periods, export |
 | `writeBudgets` | Change, copy, spread and import budget lines (also reads them). | `budgets()`: line methods, copy, spread, import |
-| `readBudgetScenarios` | Budgets and spreading templates. | `budgets()->list()`, `getById()`, `spreadingTemplates()` |
+| `readBudgetScenarios` | Budgets and spreading templates. | `budgets()->list()`, `get()`, `spreadingTemplates()` |
 | `writeBudgetScenarios` | Create, update and delete budgets and spreading templates (also reads them). | `budgets()->create()`, `update()`, `delete()`, `spreadingTemplates()` |
 | `readCustomers` | Changed customers, posting rules and ledger accounts. | `customers()->changes()`, `postingRules()` |
 | `readSuppliers` | Changed suppliers, posting rules and ledger accounts. | `suppliers()->changes()`, `postingRules()` |

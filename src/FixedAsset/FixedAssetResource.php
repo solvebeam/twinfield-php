@@ -60,6 +60,18 @@ final readonly class FixedAssetResource
     }
 
     /**
+     * The asset, or null when the company has no asset with this GUID.
+     */
+    public function find(string $id): ?FixedAsset
+    {
+        try {
+            return $this->get($id);
+        } catch (NotFoundException) {
+            return null;
+        }
+    }
+
+    /**
      * The history of an asset: created, activated, depreciated, …, oldest first, with the transactions
      * each action posted.
      *

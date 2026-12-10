@@ -99,6 +99,18 @@ final readonly class HierarchyResource
     }
 
     /**
+     * The reporting structure, or null when there is no reporting structure with this code.
+     */
+    public function find(string $code): ?Hierarchy
+    {
+        try {
+            return $this->get($code);
+        } catch (HierarchyNotFoundException) {
+            return null;
+        }
+    }
+
+    /**
      * Creates or replaces a reporting structure, with all nodes and access rights, and returns it
      * as Twinfield saved it. Start from `$hierarchy->edit()` to change an existing one.
      *

@@ -54,4 +54,16 @@ final readonly class LedgerAccountResource
 
         return LedgerAccountReader::read($json, $this->twinfield->companyReference());
     }
+
+    /**
+     * The account, or null when the company has no account with this GUID.
+     */
+    public function find(string $id): ?LedgerAccount
+    {
+        try {
+            return $this->get($id);
+        } catch (NotFoundException) {
+            return null;
+        }
+    }
 }
