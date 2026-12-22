@@ -1,6 +1,10 @@
 ---
 title: Development and testing
-description: Set up a local environment, run the tests and record fixtures from real responses.
+description: "Work on the Twinfield PHP SDK: set up a local environment, run the tests and record fixtures from real Twinfield responses."
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Develop and test the Twinfield PHP SDK'
 ---
 
 ## One-time setup

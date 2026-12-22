@@ -1,6 +1,10 @@
 ---
 title: REST API
 description: The Twinfield REST API next to the SOAP and XML web services - scopes, company GUIDs, paging, errors, and which endpoints the SDK supports.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield REST API in PHP: scopes and endpoints'
 ---
 
 Next to the SOAP services and the XML web services, Twinfield has a REST API with JSON: [api.accounting.twinfield.com/Api/swagger/ui/index](https://api.accounting.twinfield.com/Api/swagger/ui/index). It covers parts that the other services don't have, such as the [new fixed assets module](/guides/fixed-assets/), sales articles and changes since a moment, and Twinfield is moving more functionality to it.

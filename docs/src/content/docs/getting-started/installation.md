@@ -1,6 +1,10 @@
 ---
 title: Installation
-description: Install the SDK with Composer and pick a PSR-18 HTTP client.
+description: "Install the Twinfield PHP SDK with Composer. What you need: PHP 8.3 or newer, a PSR-18 HTTP client and a Twinfield client ID."
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Install the Twinfield PHP SDK with Composer'
 ---
 
 ## Requirements

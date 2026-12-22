@@ -584,6 +584,8 @@ The license covers the code and documentation written by SolveBeam. Material fro
 ## Links
 
 - [Changelog](CHANGELOG.md)
+- [Twinfield tools of SolveBeam](https://twinfield.solvebeam.com/): the SDKs, the command line tool and the MCP server
+- [Switch from php-twinfield](https://twinfield.solvebeam.com/php/)
 - https://oauth2-client.thephpleague.com/providers/league/
 - https://oauth2-client.thephpleague.com/providers/thirdparty/
 - https://github.com/php-fig/cache

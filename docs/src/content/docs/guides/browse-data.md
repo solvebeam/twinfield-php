@@ -1,6 +1,10 @@
 ---
 title: Browse data
-description: Get financial data out of Twinfield with browse codes, such as transaction lines and balances per general ledger account, with a fluent query and strict result rows.
+description: Read Twinfield transaction lines, open items and balances in PHP with browse codes, a fluent query and strict result rows.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield browse data in PHP: transactions and balances'
 ---
 
 Twinfield gives financial data, such as general ledger transaction lines, open items, balances and time & expenses, with **browse data**. Each kind of data is a **browse code**: a predefined definition with fields, some of which can be a selection criterion. You send a query with the fields you want and the criteria, and get all rows back.

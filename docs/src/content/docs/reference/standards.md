@@ -1,6 +1,10 @@
 ---
 title: PSR standards
-description: Which PHP-FIG standards the SDK follows and uses.
+description: Which PHP-FIG standards the Twinfield PHP SDK follows and uses, such as PSR-4 autoloading, PSR-6 caching and PSR-18 HTTP clients.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'PSR standards in the Twinfield PHP SDK'
 ---
 
 ## PSR-1 (Basic Coding Standard)

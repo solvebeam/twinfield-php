@@ -1,6 +1,10 @@
 ---
 title: Organisations and companies
 description: Which organisation and company a model belongs to, and which keys to use when you store Twinfield data, e.g. in a shadow database.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield organisations and companies in the PHP SDK'
 ---
 
 An **organisation** is the top of a Twinfield environment: usually an accountancy firm, or a business with its own Twinfield environment. An organisation has:

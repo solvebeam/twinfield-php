@@ -1,6 +1,10 @@
 ---
 title: Master data (dimensions)
-description: Search, read, create, update and delete master data such as customers, general ledger accounts, activities, projects, cost centers, fixed assets and offices, with typed models and clear errors.
+description: Search, read, create, update and delete Twinfield customers, suppliers, ledger accounts, projects and cost centers in PHP.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield customers and ledger accounts in PHP'
 ---
 
 Master data in Twinfield, such as activities, projects, customers and suppliers, are **dimensions**. Each has a dimension type, e.g. `ACT` for activities. The SDK searches them with the [Finder](https://developers.twinfield.com/documentation/api/miscellaneous/finder/) and reads and writes them with the [XML web services](/guides/process-xml/). You work with typed objects and never write XML yourself.

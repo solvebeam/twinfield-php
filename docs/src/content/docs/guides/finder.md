@@ -1,6 +1,10 @@
 ---
 title: Finder
-description: Search master data with the Twinfield Finder, with options, paging, other companies and errors.
+description: Search customers, ledger accounts and other master data in PHP with the Twinfield Finder, with options, paging, companies and errors.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield Finder in PHP: search master data'
 ---
 
 The [Finder](https://developers.twinfield.com/documentation/api/miscellaneous/finder/) (`finder.asmx`, method `Search`) searches master data by code and name: dimensions, VAT codes, currencies, periods, users and more. The resources use it for their `search()`, e.g. `$twinfield->customers()->search('10*')`. For the other Finder types, use `finder()` directly.

@@ -1,6 +1,10 @@
 ---
 title: Dimensions
 description: How Twinfield registers transactions on general ledger accounts and analyses them on three dimension levels, with relations, cost centers, projects and assets.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield dimensions explained: accounts and levels'
 ---
 
 As in most accounting packages, in Twinfield you register financial transactions on general ledger accounts and analyse them further, for example on accounts receivable (customers), accounts payable (suppliers), cost centers, projects or assets. Twinfield calls these **dimensions**. The level of a dimension determines what you can register:

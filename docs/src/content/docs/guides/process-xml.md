@@ -1,6 +1,10 @@
 ---
 title: XML web services (ProcessXml)
-description: Send XML requests to Twinfield with processXml(), read the response and handle errors and warnings.
+description: Send XML requests to the Twinfield web services from PHP with processXml(), read the response and handle errors and warnings.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield ProcessXml in PHP: XML web services'
 ---
 
 The [XML web services](https://developers.twinfield.com/documentation/api/types/xml-web-services/) take one XML document per request, e.g. `<read>`, `<list>`, `<dimension>` or `<transactions>`. The SDK sends it with `ProcessXmlString` on `processxml.asmx` and gives the response back as a DOM document.

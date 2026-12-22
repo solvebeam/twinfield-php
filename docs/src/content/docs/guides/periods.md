@@ -1,6 +1,10 @@
 ---
 title: Periods
 description: Read the years and periods of a company, find the period of a transaction, and open, close, rename and create periods and years.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield periods in PHP: read, open and close'
 ---
 
 A financial year in Twinfield is divided into periods, usually the 12 months, plus special periods for the opening balance and the year end. Every transaction is booked in a period, e.g. `2026/11`. The [periods service](https://developers.twinfield.com/documentation/api/miscellaneous/periods/) (PeriodService) reads the years and periods of a company, and opens, closes, renames and creates them.

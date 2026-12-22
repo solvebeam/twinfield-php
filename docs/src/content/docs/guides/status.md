@@ -1,6 +1,10 @@
 ---
 title: Status per resource
 description: Which resources are verified against live Twinfield, for reading and for writing, and which are only tested offline with fixtures.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield PHP SDK: what is tested live per resource'
 ---
 
 Every resource has unit tests with fixtures: recorded Twinfield responses (anonymized) or, where no live response was available yet, responses that follow the documentation or the WSDL. A fixture that follows the documentation can be wrong where Twinfield differs from its documentation, so this page shows which parts are also verified against live Twinfield.

@@ -1,6 +1,10 @@
 ---
 title: Transactions
-description: Read, create, update, post and delete bank, cash, sales, purchase and journal transactions, with exact amounts that always balance.
+description: Create, read, update, post and delete Twinfield bank, cash, sales, purchase and journal transactions in PHP, with exact amounts.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield transactions in PHP: create, read and post'
 ---
 
 Transactions are the bookings in Twinfield: bank and cash statements, sales and purchase invoices, and journal entries. The SDK reads and writes them with the [XML web services](/guides/process-xml/). You work with typed objects and never write XML yourself.

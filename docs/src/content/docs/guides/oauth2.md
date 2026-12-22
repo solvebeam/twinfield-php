@@ -1,6 +1,10 @@
 ---
 title: OAuth2 and scopes
-description: Log in with the Twinfield OAuth2 provider and request the right OpenID Connect scopes.
+description: "Log in to the Twinfield API from PHP with OAuth2: set up the provider, exchange the code for tokens and request the right scopes."
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield OAuth2 login in PHP: provider and scopes'
 ---
 
 Logging in goes through [solvebeam/oauth2-twinfield](https://github.com/solvebeam/twinfield-oauth2-php), a [league/oauth2-client](https://oauth2-client.thephpleague.com/) provider for Twinfield. It is installed with the SDK and also works on its own.

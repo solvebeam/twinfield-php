@@ -1,6 +1,10 @@
 ---
 title: Pay & Collect
 description: Payment runs and direct debit runs, from selecting the open invoices to the SEPA file, with the version check every step needs.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield Pay & Collect in PHP: SEPA payment runs'
 ---
 
 [Pay & Collect](https://developers.twinfield.com/documentation/api/miscellaneous/pay-and-collect/) creates the payments to suppliers and the direct debits from customers that Twinfield shows as betaalrun and incassorun in its interface. A run selects the open invoices, can be changed, is authorised and posted to the in-transfer ledger (tussenrekening), and gives the SEPA file for the bank.

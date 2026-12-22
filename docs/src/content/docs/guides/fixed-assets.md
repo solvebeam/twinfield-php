@@ -1,6 +1,10 @@
 ---
 title: Fixed assets
-description: The new fixed assets module of Twinfield on the REST API - assets, depreciation per regime, history, classes, groups and the reconciliation report - and how it differs from the classic module.
+description: "Read Twinfield fixed assets in PHP on the REST API: depreciation, history, classes, groups and how it differs from the classic module."
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield fixed assets in PHP with the REST API'
 ---
 
 Twinfield has two fixed assets modules, and they share no data:

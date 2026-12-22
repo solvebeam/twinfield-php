@@ -1,6 +1,10 @@
 ---
 title: Browse codes
 description: All browse codes of Twinfield with their example, browse definition and the most used fields per browse code.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield browse codes: list with fields and examples'
 ---
 
 A browse code is a predefined set of fields that Twinfield gives data for, see [Browse data](/guides/browse-data/). This page lists all browse codes of the [Twinfield documentation](https://developers.twinfield.com/documentation/api/request-data/browse-data/), each with an example, the request and response XML, and the browse definition: all fields of the code and which of them can be a criterion.

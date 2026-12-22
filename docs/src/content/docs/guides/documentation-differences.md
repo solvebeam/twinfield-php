@@ -1,6 +1,10 @@
 ---
 title: Differences with the Twinfield documentation
 description: Where live Twinfield responses differ from the API documentation, how that was found, and what the SDK does about it.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield API: where it differs from the documentation'
 ---
 
 The [Twinfield API documentation](https://developers.twinfield.com/documentation/api/) shows how requests and responses should look. Live responses don't always match it: elements are missing or extra, values are empty where the documentation shows a value, and some examples have mistakes. The SDK follows the live responses. This page records what was found, how it was checked, and how the SDK handles it, so you know why the code does what it does and what is still unverified.

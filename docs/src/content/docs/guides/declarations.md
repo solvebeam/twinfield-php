@@ -1,6 +1,10 @@
 ---
 title: Declarations
-description: List VAT, ICT and tax group returns, download them as XBRL or XML, get the payment reference and set their status.
+description: List Twinfield VAT, ICT and tax group returns in PHP, download them as XBRL or XML, get the payment reference and set their status.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield VAT returns in PHP: list and download XBRL'
 ---
 
 Twinfield prepares the VAT returns (btw-aangifte), ICT returns (opgaaf ICP) and tax group returns (fiscale eenheid) of a company. The [declarations service](https://developers.twinfield.com/documentation/api/miscellaneous/declarations/) lists them, gives them as XBRL or XML, gives the payment reference, and marks them as sent, approved or rejected.

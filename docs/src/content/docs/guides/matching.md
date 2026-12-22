@@ -1,6 +1,10 @@
 ---
 title: Matching
 description: Match existing transaction lines with each other, e.g. an invoice and its payment, fully, partly or with a discount, and undo a match by its match number.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield matching in PHP: invoices and payments'
 ---
 
 Matching is what Twinfield calls afletteren in its interface: linking transaction lines that settle each other, such as a sales invoice and the payment of it. A matched invoice is paid; its open amount is zero. The [Matching](https://developers.twinfield.com/documentation/api/miscellaneous/matching/) request matches existing lines, [Undo match](https://developers.twinfield.com/documentation/api/miscellaneous/undo-match/) undoes a match set.

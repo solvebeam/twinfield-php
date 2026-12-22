@@ -1,6 +1,10 @@
 ---
 title: Hierarchies
 description: Read hierarchies (reporting structures) with their nodes and general ledger accounts, draw them as a tree, and save, bind, unbind, hide and delete them.
+# The title in search results; the heading of the page stays short.
+head:
+  - tag: title
+    content: 'Twinfield hierarchies and reporting structures in PHP'
 ---
 
 Hierarchies are what Twinfield calls reporting structures (rapportagestructuren) in its interface. A hierarchy groups the general ledger accounts of a company in a tree of nodes, for reports such as a balance sheet, a profit and loss account or RGS (Referentie Grootboekschema). The [hierarchies service](https://developers.twinfield.com/documentation/api/miscellaneous/hierarchy/) reads, saves and hides them, and binds accounts to their nodes.
