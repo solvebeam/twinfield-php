@@ -8,6 +8,8 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { checkSearchTitles, searchTitle } from './search-titles.mjs';
+
 const docsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoDir = path.resolve(docsDir, '..');
 const examplesDir = path.join(repoDir, 'examples');
@@ -64,7 +66,7 @@ function rewriteLink(href, readmeDir) {
 	return `${repoUrl}/blob/main/${withHash}`;
 }
 
-function toPage(markdown, readmePath, order) {
+function toPage(markdown, readmePath, { order, dir }) {
 	const readmeDir = path.dirname(readmePath);
 	const relativeReadme = path.relative(repoDir, readmePath).split(path.sep).join('/');
 
@@ -77,10 +79,12 @@ function toPage(markdown, readmePath, order) {
 	const title = titleMatch[1].trim();
 	let body = markdown.replace(titleMatch[0], '');
 
-	const firstParagraph = body.split(/\n\s*\n/)[0];
+	// The first paragraph of plain text: not the warning that an example changes data, a comment, list, table, heading or code.
+	const paragraphs = body.split(/\n\s*\n/).map((paragraph) => paragraph.trim());
+	const firstParagraph = paragraphs.find((paragraph) => paragraph !== '' && !/^(>|<!--|[-*] |\||#|```)/.test(paragraph)) ?? '';
 	const description = firstParagraph
 		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-		.replace(/`/g, '')
+		.replace(/`|\*\*/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
 
@@ -105,6 +109,7 @@ function toPage(markdown, readmePath, order) {
 		description ? `description: ${JSON.stringify(description)}` : null,
 		`editUrl: ${JSON.stringify(`${repoUrl}/edit/main/${relativeReadme}`)}`,
 		order === undefined ? null : `sidebar:\n  order: ${order}`,
+		`head:\n  - tag: title\n    content: ${JSON.stringify(searchTitle(dir, title))}`,
 		'---',
 		'',
 		`<!-- Generated from ${relativeReadme} by docs/scripts/sync-examples.mjs, do not edit. -->`,
@@ -125,6 +130,7 @@ const order = [...indexMarkdown.matchAll(/^- \[[^\]]+\]\(([^)#]+)\/\)/gm)].map((
 await rm(outDir, { recursive: true, force: true });
 
 const readmes = (await findReadmes(examplesDir)).sort();
+const searchTitles = new Map();
 
 for (const readme of readmes) {
 	const relativeDir = path.relative(examplesDir, path.dirname(readme)).split(path.sep).join('/');
@@ -132,9 +138,14 @@ for (const readme of readmes) {
 	const position = order.indexOf(relativeDir);
 
 	await mkdir(path.dirname(target), { recursive: true });
-	await writeFile(target, toPage(await readFile(readme, 'utf8'), readme, position === -1 ? undefined : position));
+	const markdown = await readFile(readme, 'utf8');
+
+	await writeFile(target, toPage(markdown, readme, { order: position === -1 ? undefined : position, dir: relativeDir }));
+	searchTitles.set(relativeDir, searchTitle(relativeDir, markdown.match(/^# (.+)$/m)[1].trim()));
 
 	console.log(`${path.relative(repoDir, readme)} → ${path.relative(docsDir, target)}`);
 }
+
+checkSearchTitles(searchTitles);
 
 console.log(`Synced ${readmes.length} example pages.`);
